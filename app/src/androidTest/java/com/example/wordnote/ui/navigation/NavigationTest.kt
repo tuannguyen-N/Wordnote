@@ -2,6 +2,7 @@ package com.example.wordnote.ui.navigation
 
 import androidx.activity.ComponentActivity
 import androidx.annotation.StringRes
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -22,6 +23,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 
+private const val DECK_STUB = "deck detail"
+
 class NavigationTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -37,11 +40,12 @@ class NavigationTest {
                     wordnoteGraph(
                         tab,
                         controller,
+                        deckDetail = { _, _, _, _, _ -> Text(DECK_STUB) },
                         wordEdit = { _, _ -> },
                     ) { onAddWord, _, _ ->
                         EmptyTabScreen(
                             title = string(R.string.tab_vocabulary),
-                            emptyTitle = string(R.string.screen_unfinished),
+                            emptyTitle = "vocabulary stub",
                             onAdd = { onAddWord(null) },
                         )
                     }
@@ -72,7 +76,7 @@ class NavigationTest {
     }
 
     private fun assertDeckShown() =
-        compose.onNodeWithText(string(R.string.deck_detail_title)).assertIsDisplayed()
+        compose.onNodeWithText(DECK_STUB).assertIsDisplayed()
 
     @Test
     fun startTabIsToday_andBackThereIsNotHandled() {
@@ -117,7 +121,7 @@ class NavigationTest {
         assertDeckShown()
 
         tab(TopLevelTab.Vocabulary).performClick()
-        compose.onNodeWithText(string(R.string.deck_detail_title)).assertDoesNotExist()
+        compose.onNodeWithText(DECK_STUB).assertDoesNotExist()
     }
 
     @Test

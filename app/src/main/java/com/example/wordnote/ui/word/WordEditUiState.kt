@@ -1,5 +1,7 @@
 package com.example.wordnote.ui.word
 
+import com.example.wordnote.ui.deck.DeckNameState
+
 data class DeckOption(val id: String, val name: String)
 
 sealed interface WordEditContent {
@@ -34,6 +36,7 @@ data class WordEditUiState(
     val saveError: SaveError? = null,
     val dialog: WordEditDialog? = null,
     val exit: WordEditExit? = null,
+    val newDeck: DeckNameState? = null,
 ) {
     val canSave: Boolean
         get() = !isSaving && content is WordEditContent.Editing && content.form.text.isNotBlank()

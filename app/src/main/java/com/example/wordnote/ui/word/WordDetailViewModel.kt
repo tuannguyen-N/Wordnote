@@ -35,6 +35,7 @@ data class DeletedWord(val id: String, val text: String)
 
 data class WordDetailUiState(
     val content: WordDetailContent = WordDetailContent.Loading,
+    val isDeleting: Boolean = false,
     val deleteFailed: Boolean = false,
     val deleted: DeletedWord? = null,
 )
@@ -64,6 +65,7 @@ class WordDetailViewModel @Inject constructor(
         WordDetailUiState(
             // A deleted word is no longer observed, so keep showing it until the screen closes.
             content = deletion.shownWhileDeleting ?: content,
+            isDeleting = deletion.shownWhileDeleting != null,
             deleteFailed = deletion.failed,
             deleted = deletion.deleted,
         )

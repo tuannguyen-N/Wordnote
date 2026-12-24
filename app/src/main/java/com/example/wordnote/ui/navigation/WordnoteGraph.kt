@@ -7,7 +7,8 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import com.example.wordnote.ui.deck.DeckDetailScreen
+import com.example.wordnote.ui.deck.DeckDetailRoute
+import com.example.wordnote.ui.deck.WordPickerRoute
 import com.example.wordnote.ui.practice.PracticeScreen
 import com.example.wordnote.ui.reading.ReadingScreen
 import com.example.wordnote.ui.today.TodayScreen
@@ -19,6 +20,14 @@ typealias VocabularySlot = @Composable (
     onAddWord: (prefillText: String?) -> Unit,
     onOpenWord: (wordId: String) -> Unit,
     onOpenDeck: (deckId: String) -> Unit,
+) -> Unit
+
+typealias DeckDetailSlot = @Composable (
+    onBack: () -> Unit,
+    onDeleted: () -> Unit,
+    onAddWord: () -> Unit,
+    onPickWords: () -> Unit,
+    onOpenWord: (wordId: String) -> Unit,
 ) -> Unit
 
 typealias WordDetailSlot = @Composable (
@@ -36,6 +45,9 @@ fun NavGraphBuilder.wordnoteGraph(
     tab: TopLevelTab,
     navController: NavHostController,
     onWordDeleted: (wordId: String, word: String) -> Unit = { _, _ -> },
+    deckDetail: DeckDetailSlot = { onBack, onDeleted, onAddWord, onPickWords, onOpenWord ->
+        DeckDetailRoute(onBack, onDeleted, onAddWord, onPickWords, onOpenWord)
+    },
     wordDetail: WordDetailSlot = { onBack, onEdit, onDeleted ->
         WordDetailRoute(onBack, onEdit, onDeleted)
     },
@@ -71,12 +83,21 @@ fun NavGraphBuilder.wordnoteGraph(
 
     composable<DeckDetailDestination> { entry ->
         val deckId = entry.toRoute<DeckDetailDestination>().deckId
-        DeckDetailScreen(
-            onBack = dropUnlessResumed { navController.popBackStack() },
-            onAddWord = dropUnlessResumed {
-                navController.navigate(WordEditDestination(deckId = deckId))
+        deckDetail(
+            dropUnlessResumed { navController.popBackStack() },
+            { navController.popBackStack() },
+            dropUnlessResumed { navController.navigate(WordEditDestination(deckId = deckId)) },
+            dropUnlessResumed { navController.navigate(WordPickerDestination(deckId)) },
+            { wordId ->
+                if (entry.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    navController.navigate(WordDetailDestination(wordId))
+                }
             },
         )
+    }
+
+    composable<WordPickerDestination> {
+        WordPickerRoute(onClose = { navController.popBackStack() })
     }
 
     composable<WordDetailDestination> { entry ->

@@ -18,6 +18,9 @@ data object ReadingDestination
 data class DeckDetailDestination(val deckId: String)
 
 @Serializable
+data class WordPickerDestination(val deckId: String)
+
+@Serializable
 data class WordDetailDestination(val wordId: String)
 
 @Serializable

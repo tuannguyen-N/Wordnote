@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.wordnote.domain.model.SaveWordResult
 import com.example.wordnote.domain.repository.DeckRepository
 import com.example.wordnote.domain.repository.WordRepository
+import com.example.wordnote.ui.deck.DeckNameController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -25,7 +26,7 @@ import kotlinx.serialization.json.Json
 @HiltViewModel
 class WordEditViewModel @Inject constructor(
     private val wordRepository: WordRepository,
-    deckRepository: DeckRepository,
+    private val deckRepository: DeckRepository,
     private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -39,11 +40,18 @@ class WordEditViewModel @Inject constructor(
         .onStart { emit(emptyList()) }
         .catch { emit(emptyList()) }
 
+    private val newDeck = DeckNameController(
+        scope = viewModelScope,
+        save = deckRepository::createDeck,
+        onSaved = { deckId -> onFormChange { it.toggleDeck(deckId, true) } },
+    )
+
     val uiState: StateFlow<WordEditUiState> = combine(
         savedStateHandle.getStateFlow<String?>(KEY_FORM, null),
         status,
         decks,
-    ) { json, status, decks ->
+        newDeck.state,
+    ) { json, status, decks, newDeck ->
         val form = json?.let { Json.decodeFromString<WordForm>(it) }
         WordEditUiState(
             isEditing = wordId != null,
@@ -57,6 +65,7 @@ class WordEditViewModel @Inject constructor(
             saveError = status.saveError,
             dialog = status.dialog,
             exit = status.exit,
+            newDeck = newDeck,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -78,6 +87,12 @@ class WordEditViewModel @Inject constructor(
         status.update { it.copy(saveError = null) }
         write(KEY_FORM, change(form))
     }
+
+    fun onNewDeck() = newDeck.open()
+
+    fun onConfirmDeck(name: String) = newDeck.confirm(name)
+
+    fun onDismissDeck() = newDeck.dismiss()
 
     fun onClose() {
         if (status.value.isSaving) return

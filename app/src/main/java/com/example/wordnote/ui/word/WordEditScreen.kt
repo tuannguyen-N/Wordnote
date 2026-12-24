@@ -38,8 +38,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wordnote.R
+import com.example.wordnote.ui.component.ActionChip
 import com.example.wordnote.ui.component.ConfirmDialog
 import com.example.wordnote.ui.component.DeckChip
+import com.example.wordnote.ui.component.DeckNameDialog
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.MissingMeaningNote
 import com.example.wordnote.ui.component.MissingVietnameseWarning
@@ -81,6 +83,9 @@ fun WordEditRoute(
         onDismissDialog = viewModel::onDismissDialog,
         onOpenExisting = viewModel::onOpenExisting,
         onRetry = viewModel::retry,
+        onNewDeck = viewModel::onNewDeck,
+        onConfirmDeck = viewModel::onConfirmDeck,
+        onDismissDeck = viewModel::onDismissDeck,
     )
 }
 
@@ -94,6 +99,9 @@ fun WordEditScreen(
     onDismissDialog: () -> Unit,
     onOpenExisting: (wordId: String) -> Unit,
     onRetry: () -> Unit,
+    onNewDeck: () -> Unit,
+    onConfirmDeck: (name: String) -> Unit,
+    onDismissDeck: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxSize()) {
@@ -118,7 +126,7 @@ fun WordEditScreen(
                 EmptyState(title = stringResource(R.string.word_not_found))
 
             is WordEditContent.Editing -> {
-                Form(content, onFormChange)
+                Form(content, onFormChange, onNewDeck)
                 SaveBar(state, onSave)
             }
         }
@@ -145,12 +153,24 @@ fun WordEditScreen(
 
         null -> Unit
     }
+
+    state.newDeck?.let {
+        DeckNameDialog(
+            title = stringResource(R.string.new_deck),
+            confirmLabel = stringResource(R.string.create),
+            onConfirm = onConfirmDeck,
+            onDismiss = onDismissDeck,
+            isSaving = it.isSaving,
+            failed = it.failed,
+        )
+    }
 }
 
 @Composable
 private fun ColumnScope.Form(
     content: WordEditContent.Editing,
     onFormChange: ((WordForm) -> WordForm) -> Unit,
+    onNewDeck: () -> Unit,
 ) {
     val form = content.form
     Column(
@@ -195,29 +215,32 @@ private fun ColumnScope.Form(
             onClick = { onFormChange { it.addMeaning() } },
             modifier = inset.fillMaxWidth(),
         )
-        if (content.decks.isNotEmpty()) {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                Text(
-                    text = stringResource(R.string.decks_section),
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = inset.semantics { heading() },
-                )
-                Row(
-                    Modifier
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = Spacing.screen),
-                    horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                ) {
-                    content.decks.forEach { deck ->
-                        DeckChip(
-                            label = deck.name,
-                            selected = deck.id in form.deckIds,
-                            onSelectedChange = { selected ->
-                                onFormChange { it.toggleDeck(deck.id, selected) }
-                            },
-                        )
-                    }
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Text(
+                text = stringResource(R.string.decks_section),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = inset.semantics { heading() },
+            )
+            Row(
+                Modifier
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = Spacing.screen),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            ) {
+                content.decks.forEach { deck ->
+                    DeckChip(
+                        label = deck.name,
+                        selected = deck.id in form.deckIds,
+                        onSelectedChange = { selected ->
+                            onFormChange { it.toggleDeck(deck.id, selected) }
+                        },
+                    )
                 }
+                ActionChip(
+                    label = stringResource(R.string.new_deck),
+                    onClick = onNewDeck,
+                    icon = WordnoteIcons.Add,
+                )
             }
         }
         FormField(
@@ -405,7 +428,7 @@ private val previewDecks = listOf(DeckOption("a", "Du lịch"), DeckOption("b", 
 
 @Composable
 private fun PreviewOf(state: WordEditUiState) = ScreenPreview {
-    WordEditScreen(state, {}, {}, {}, {}, {}, {}, {})
+    WordEditScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 }
 
 @PreviewLightDark

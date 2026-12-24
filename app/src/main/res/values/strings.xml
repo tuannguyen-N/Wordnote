@@ -25,8 +25,6 @@
 
     <string name="edit_word">Sửa từ</string>
     <string name="word_detail_title">Chi tiết từ</string>
-    <string name="deck_detail_title">Chi tiết bộ</string>
-    <string name="screen_unfinished">Màn hình này chưa làm xong</string>
     <string name="today_unavailable_title">Chưa có phần ôn tập</string>
     <string name="today_unavailable_message">Bản này chưa ôn từ được.</string>
     <string name="practice_unavailable_title">Chưa có phần luyện tập</string>
@@ -87,6 +85,34 @@
     <string name="undo">Hoàn tác</string>
     <string name="undo_failed_duplicate">Không hoàn tác được vì bạn đã lưu lại từ này.</string>
     <string name="undo_failed">Không hoàn tác được.</string>
+
+    <string name="cancel">Hủy</string>
+    <string name="save">Lưu</string>
+    <string name="create">Tạo</string>
+    <string name="new_deck">Bộ mới</string>
+    <string name="no_decks">Chưa có bộ từ nào</string>
+    <string name="deck_name">Tên bộ từ</string>
+    <string name="deck_name_hint">Ví dụ: Du lịch</string>
+    <string name="rename_deck">Đổi tên bộ</string>
+    <string name="delete_deck">Xóa bộ</string>
+    <string name="delete_deck_title">Xóa bộ “%1$s”?</string>
+    <string name="delete_deck_message">Từ trong bộ vẫn được giữ lại.</string>
+    <string name="deck_load_failed">Không đọc được bộ từ này</string>
+    <string name="deck_not_found">Bộ từ này không còn nữa</string>
+    <string name="empty_deck_title">Bộ này chưa có từ</string>
+    <string name="empty_deck_message">Thêm từ mới hoặc chọn từ bạn đã lưu.</string>
+    <string name="pick_words">Chọn từ có sẵn</string>
+    <string name="nothing_to_pick">Không còn từ nào để thêm</string>
+    <string name="add_words_none">Thêm vào bộ</string>
+    <string name="add_words_failed">Không thêm được. Hãy thử lại.</string>
+    <string name="remove_from_deck">Bỏ khỏi bộ</string>
+    <string name="remove_word_from_deck">Bỏ “%1$s” khỏi bộ</string>
+    <string name="remove_from_deck_title">Bỏ khỏi bộ?</string>
+    <string name="remove_from_deck_message">“%1$s” vẫn được giữ trong từ vựng.</string>
+    <string name="remove_failed">Không bỏ được. Hãy thử lại.</string>
+    <plurals name="add_words">
+        <item quantity="other">Thêm %d từ</item>
+    </plurals>
 
     <plurals name="word_count">
         <item quantity="other">%d từ</item>

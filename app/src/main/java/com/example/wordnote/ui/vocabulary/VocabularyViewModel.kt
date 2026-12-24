@@ -4,9 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.wordnote.domain.model.DeckSummary
-import com.example.wordnote.domain.model.Word
 import com.example.wordnote.domain.repository.DeckRepository
 import com.example.wordnote.domain.repository.WordRepository
+import com.example.wordnote.ui.deck.DeckNameController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -37,10 +37,13 @@ class VocabularyViewModel @Inject constructor(
 
     private val attempt = MutableStateFlow(0)
 
+    private val newDeck = DeckNameController(viewModelScope, deckRepository::createDeck)
+
     val uiState: StateFlow<VocabularyUiState> = combine(
         search,
         filter,
         attempt.flatMapLatest { observeContent() },
+        newDeck.state,
         ::VocabularyUiState,
     ).stateIn(
         scope = viewModelScope,
@@ -55,6 +58,12 @@ class VocabularyViewModel @Inject constructor(
     fun onFilterChange(filter: VocabularyFilter) {
         savedStateHandle[KEY_FILTER] = filter.name
     }
+
+    fun onNewDeck() = newDeck.open()
+
+    fun onConfirmDeck(name: String) = newDeck.confirm(name)
+
+    fun onDismissDeck() = newDeck.dismiss()
 
     fun retry() {
         attempt.update { it + 1 }
@@ -81,14 +90,6 @@ class VocabularyViewModel @Inject constructor(
             .onStart { emit(VocabularyContent.Loading) }
             .catch { emit(VocabularyContent.Error) }
     }
-
-    private fun Word.toItem() = WordItem(
-        id = id,
-        text = text,
-        status = progress.status,
-        vietnameseMeaning = primaryMeaning?.meaningVi?.takeIf { it.isNotBlank() },
-        hasEnglishDefinition = primaryMeaning?.definitionEn?.isNotBlank() == true,
-    )
 
     private fun DeckSummary.toItem() = DeckItem(deck.id, deck.name, wordCount)
 

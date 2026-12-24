@@ -19,7 +19,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -30,6 +32,7 @@ import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.example.wordnote.R
@@ -41,6 +44,42 @@ import com.example.wordnote.ui.theme.WordnoteTextStyles
 fun WordnoteTextField(
     value: String,
     onValueChange: (String) -> Unit,
+    label: String,
+    modifier: Modifier = Modifier,
+    placeholder: String = "",
+    errorMessage: String? = null,
+    enabled: Boolean = true,
+    singleLine: Boolean = true,
+    textStyle: TextStyle = MaterialTheme.typography.bodyLarge,
+    keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    var fieldState by remember { mutableStateOf(TextFieldValue(value)) }
+    val fieldValue = fieldState.copy(text = value)
+    WordnoteTextField(
+        value = fieldValue,
+        onValueChange = {
+            fieldState = it
+            if (it.text != value) onValueChange(it.text)
+        },
+        label = label,
+        modifier = modifier,
+        placeholder = placeholder,
+        errorMessage = errorMessage,
+        enabled = enabled,
+        singleLine = singleLine,
+        textStyle = textStyle,
+        keyboardOptions = keyboardOptions,
+        keyboardActions = keyboardActions,
+        trailing = trailing,
+    )
+}
+
+@Composable
+fun WordnoteTextField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
     placeholder: String = "",
@@ -101,7 +140,7 @@ fun WordnoteTextField(
                             .weight(1f)
                             .padding(top = Spacing.m, bottom = Spacing.m, end = Spacing.m),
                     ) {
-                        if (value.isEmpty()) {
+                        if (value.text.isEmpty()) {
                             Text(
                                 text = placeholder,
                                 style = MaterialTheme.typography.bodyLarge,

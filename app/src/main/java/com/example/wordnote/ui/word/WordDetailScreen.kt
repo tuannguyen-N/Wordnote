@@ -1,5 +1,6 @@
 package com.example.wordnote.ui.word
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -61,6 +62,7 @@ fun WordDetailRoute(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
+    BackHandler(enabled = state.isDeleting) {}
     LaunchedEffect(state.deleted) {
         val deleted = state.deleted ?: return@LaunchedEffect
         viewModel.onDeletedHandled()
@@ -89,7 +91,7 @@ fun WordDetailScreen(
         ScreenHeader(
             navigationIcon = WordnoteIcons.Back,
             navigationDescription = stringResource(R.string.back),
-            onNavigate = onBack,
+            onNavigate = { if (!state.isDeleting) onBack() },
         ) {
             if (state.content is WordDetailContent.Loaded) {
                 CircleIconButton(WordnoteIcons.Edit, stringResource(R.string.edit), onEdit)

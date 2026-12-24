@@ -1,5 +1,6 @@
 package com.example.wordnote.ui.vocabulary
 
+import com.example.wordnote.domain.model.Deck
 import com.example.wordnote.domain.model.DeckSummary
 import com.example.wordnote.domain.model.RestoreWordResult
 import com.example.wordnote.domain.model.SaveDeckResult
@@ -13,6 +14,7 @@ import com.example.wordnote.domain.repository.WordRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 
@@ -21,6 +23,7 @@ class FakeWordRepository : WordRepository {
     var failing = false
     var lastQuery: WordQuery? = null
 
+    val deckMembers = MutableStateFlow(emptyMap<String, Set<String>>())
     val details = MutableStateFlow(emptyMap<String, WordDetails>())
     val drafts = mutableListOf<WordDraft>()
     var saveResult: SaveWordResult = SaveWordResult.Saved("new")
@@ -32,8 +35,9 @@ class FakeWordRepository : WordRepository {
     override fun observeWords(query: WordQuery): Flow<List<Word>> {
         if (failing) return flow { error("database") }
         if (query != WordQuery()) lastQuery = query
-        return words.map { all ->
+        return combine(words, deckMembers) { all, members ->
             all.filter { word ->
+                (query.deckId == null || word.id in members[query.deckId].orEmpty()) &&
                 word.text.contains(query.search.trim(), ignoreCase = true) &&
                     (query.status == null || word.progress.status == query.status) &&
                     (query.gap == null || word.matches(query.gap!!))
@@ -68,22 +72,44 @@ class FakeWordRepository : WordRepository {
 
 class FakeDeckRepository : DeckRepository {
     val decks = MutableStateFlow(emptyList<DeckSummary>())
-
     var failing = false
+    var gate: CompletableDeferred<Unit>? = null
+    val calls = mutableListOf<String>()
 
-    override fun observeDecks(): Flow<List<DeckSummary>> =
-        if (failing) flow { error("database") } else decks
+    override fun observeDecks(): Flow<List<DeckSummary>> = decks
 
-    override fun observeDeck(deckId: String): Flow<DeckSummary?> = error("unused")
+    override fun observeDeck(deckId: String): Flow<DeckSummary?> =
+        decks.map { all -> all.find { it.deck.id == deckId } }
 
-    override suspend fun createDeck(name: String): SaveDeckResult = error("unused")
+    override suspend fun createDeck(name: String): SaveDeckResult {
+        record("create $name")
+        val id = "deck-${decks.value.size + 1}"
+        decks.value += DeckSummary(Deck(id, name.trim()))
+        return SaveDeckResult.Saved(id)
+    }
 
-    override suspend fun renameDeck(deckId: String, name: String): SaveDeckResult = error("unused")
+    override suspend fun renameDeck(deckId: String, name: String): SaveDeckResult {
+        record("rename $deckId $name")
+        decks.value = decks.value.map {
+            if (it.deck.id == deckId) it.copy(deck = Deck(deckId, name.trim())) else it
+        }
+        return SaveDeckResult.Saved(deckId)
+    }
 
-    override suspend fun deleteDeck(deckId: String) = error("unused")
+    override suspend fun deleteDeck(deckId: String) {
+        record("delete $deckId")
+        decks.value = decks.value.filterNot { it.deck.id == deckId }
+    }
 
-    override suspend fun addWordsToDeck(deckId: String, wordIds: Set<String>) = error("unused")
+    override suspend fun addWordsToDeck(deckId: String, wordIds: Set<String>) =
+        record("add $deckId ${wordIds.sorted()}")
 
     override suspend fun removeWordsFromDeck(deckId: String, wordIds: Set<String>) =
-        error("unused")
+        record("remove $deckId ${wordIds.sorted()}")
+
+    private suspend fun record(call: String) {
+        calls += call
+        gate?.await()
+        if (failing) error("database")
+    }
 }

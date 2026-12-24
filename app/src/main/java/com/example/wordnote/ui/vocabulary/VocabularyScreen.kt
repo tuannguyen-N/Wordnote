@@ -15,6 +15,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +36,7 @@ import com.example.wordnote.R
 import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.component.AddButton
 import com.example.wordnote.ui.component.DeckCard
+import com.example.wordnote.ui.component.DeckNameDialog
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.FilterChip
 import com.example.wordnote.ui.component.PrimaryButton
@@ -62,6 +65,9 @@ fun VocabularyRoute(
         onAddWord = onAddWord,
         onOpenWord = onOpenWord,
         onOpenDeck = onOpenDeck,
+        onNewDeck = viewModel::onNewDeck,
+        onConfirmDeck = viewModel::onConfirmDeck,
+        onDismissDeck = viewModel::onDismissDeck,
     )
 }
 
@@ -74,6 +80,9 @@ fun VocabularyScreen(
     onAddWord: (prefillText: String?) -> Unit,
     onOpenWord: (wordId: String) -> Unit,
     onOpenDeck: (deckId: String) -> Unit,
+    onNewDeck: () -> Unit,
+    onConfirmDeck: (name: String) -> Unit,
+    onDismissDeck: () -> Unit,
 ) {
     // Local text state: a value echoed back through a Flow arrives late and moves the cursor.
     var searchText by rememberSaveable { mutableStateOf(state.search) }
@@ -118,7 +127,7 @@ fun VocabularyScreen(
                             )
                         }
                     }
-                    decks(content.decks, onOpenDeck)
+                    decks(content.decks, onOpenDeck, onNewDeck)
                     if (content.hasNoWords) {
                         item(key = "no-words") {
                             EmptyState(
@@ -141,6 +150,17 @@ fun VocabularyScreen(
                 .padding(end = Spacing.screen, bottom = Spacing.l),
         )
     }
+
+    state.newDeck?.let {
+        DeckNameDialog(
+            title = stringResource(R.string.new_deck),
+            confirmLabel = stringResource(R.string.create),
+            onConfirm = onConfirmDeck,
+            onDismiss = onDismissDeck,
+            isSaving = it.isSaving,
+            failed = it.failed,
+        )
+    }
 }
 
 @Composable
@@ -151,15 +171,29 @@ private fun Title() {
     )
 }
 
-private fun LazyListScope.decks(decks: List<DeckItem>, onOpenDeck: (String) -> Unit) {
-    if (decks.isEmpty()) return
+private fun LazyListScope.decks(
+    decks: List<DeckItem>,
+    onOpenDeck: (String) -> Unit,
+    onNewDeck: () -> Unit,
+) {
     item(key = "decks-header") {
         SectionHeader(
             title = stringResource(R.string.decks_section),
+            trailing = stringResource(R.string.new_deck),
+            onTrailingClick = onNewDeck,
             modifier = Modifier.padding(horizontal = Spacing.screen).padding(top = Spacing.screen),
         )
     }
     item(key = "decks") {
+        if (decks.isEmpty()) {
+            Text(
+                text = stringResource(R.string.no_decks),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = Spacing.screen, vertical = Spacing.s),
+            )
+            return@item
+        }
         LazyRow(
             contentPadding = PaddingValues(
                 start = Spacing.screen,
@@ -267,7 +301,7 @@ private val previewState = VocabularyUiState(
 
 @Composable
 private fun PreviewOf(state: VocabularyUiState) = ScreenPreview {
-    VocabularyScreen(state, {}, {}, {}, {}, {}, {})
+    VocabularyScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {})
 }
 
 @PreviewLightDark
