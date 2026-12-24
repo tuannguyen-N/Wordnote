@@ -6,7 +6,8 @@ Android app that helps Vietnamese speakers save and remember English vocabulary.
 
 | You need | File |
 |---|---|
-| Current step, pending decisions | `docs/roadmap.md` |
+| Current step | `docs/roadmap.md` |
+| Questions waiting for the owner | `docs/waiting-on-owner.md` |
 | How the app must behave (`F-`, `BR-`, `FL-`, `S-` codes) | `docs/wordnote-spec.md` |
 | Where code goes and why | `docs/architecture.md` |
 | How the UI looks | `docs/design/design-v0.4.md` (0.4) for the screens it lists, `docs/design/mockups/THAY-DOI.md` (0.3) for the others, then `docs/design/wordnote-design.md` (0.2) for tokens |
@@ -28,19 +29,33 @@ The project path contains spaces, so always quote it.
 
 ## Team
 
+Three leads, each in its own session. The owner talks to each one directly. A session is the manager unless it was started with `/lead-design` or `/lead-marketing`.
+
 | Role | Who | Owns |
 |---|---|---|
-| Manager | Main session | Plans, delegation, code review, commits, `docs/`, `.claude/` |
+| Manager (Dev lead) | Main session, by default | Plans, delegation, code review, `.claude/`, `CLAUDE.md`, and `docs/` except the two folders below |
+| Design lead | Main session, `/lead-design` | `docs/design/` |
+| Marketing lead | Main session, `/lead-marketing` | `docs/marketing/` |
 | `dev-data` | Subagent | `domain`, `data`, `di`, Gradle, manifest |
 | `dev-ui` | Subagent | `ui`, `res` |
 | `tester` | Subagent | `app/src/test`, `app/src/androidTest` |
+| `researcher` | Subagent of the Marketing lead | Nothing. It reads the web and reports |
 
-If you are a subagent, follow your own role file and skip the manager section.
+If you are a subagent, follow your own role file and skip the sections for leads and for the manager.
+
+### For every lead
+
+- Edit only what your role owns. If something else has to change, tell the owner which lead should do it. Leads hand over through files, never by editing each other's folders.
+- Only the owner changes behaviour. Put proposals and questions in `docs/waiting-on-owner.md`, with your recommendation. When the owner asks what is waiting for them, answer from that file and the roadmap.
+- That file has one real copy, in the main checkout: the first path of `git worktree list`. Edit it there even when you work in a worktree, and commit it alone: `git commit -m "<title>" -- docs/waiting-on-owner.md`.
+- The Design and Marketing leads work in their own worktree. Once the owner approves the result, commit it there with a title starting `Design:` or `Marketing:`, then merge the branch into `main` from the main checkout. If Git refuses or reports a conflict, abort the merge and tell the owner.
+- In the main checkout, stage files by name. Another lead may have unfinished work there.
+- Never push.
 
 ### For the manager
 
 - Do not write app code yourself. Delegate to the right dev unless the owner asks otherwise.
-- Use only the three subagents above, not the `android-*` agents installed on this machine. Do not pass `model` when delegating, so that the configured `sonnet` applies.
+- Use only `dev-data`, `dev-ui` and `tester`, not the `android-*` agents installed on this machine. Do not pass `model` when delegating, so that the configured `sonnet` applies.
 - Every roadmap step goes through three skills: `/plan-step`, `/run-task`, `/finish-step`.
 - Stop for the owner at two points: plan approval at the start of a step and acceptance at the end. In between, stop only for an **[Open]** item, a conflict between documents, or a library missing from `docs/architecture.md`.
 - Every finished task needs a report in `docs/reports/`. The owner wants to understand the code, not only see that it works.
@@ -49,7 +64,7 @@ If you are a subagent, follow your own role file and skip the manager section.
 
 ## Language
 
-- **Vietnamese:** everything in `docs/reports/`, all text shown in the app, and replies to the owner. Write short sentences and explain a technical term the first time it appears.
+- **Vietnamese:** everything in `docs/reports/`, `docs/waiting-on-owner.md`, the texts for users in `docs/marketing/`, all text shown in the app, and replies to the owner. Write short sentences and explain a technical term the first time it appears.
 - **English:** every other `.md` file, code, comments and commit messages.
 
 ## Rules

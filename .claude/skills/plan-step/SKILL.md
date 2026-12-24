@@ -8,7 +8,7 @@ Plan step $ARGUMENTS. Do not write code at this stage.
 
 1. Read `docs/roadmap.md`. If an earlier step it depends on is not finished, stop and report.
 2. Read the step's `F-`, `BR-`, `FL-` and `S-` codes in the spec, and the design of the screens involved.
-3. Look for blockers: **[Open]** items, pending decisions in the roadmap, places where the spec and the design disagree. Ask the owner before writing the plan.
+3. Look for blockers: **[Open]** items, questions in `docs/waiting-on-owner.md`, places where the spec and the design disagree. Add new ones to that file and ask the owner before writing the plan.
 4. Write `docs/plans/step-<n>.md` in English, modelled on `docs/plans/step-1.md`:
    - Task table: code `T<n>-<number>`, who does it, what it depends on, a measurable "Done when", and a test level (Light, Standard or Deep, defined in `/run-task`).
    - Each task belongs to one dev and is small enough to review in one sitting.
