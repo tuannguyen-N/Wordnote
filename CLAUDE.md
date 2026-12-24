@@ -44,7 +44,8 @@ If you are a subagent, follow your own role file and skip the manager section.
 - Every roadmap step goes through three skills: `/plan-step`, `/run-task`, `/finish-step`.
 - Stop for the owner at two points: plan approval at the start of a step and acceptance at the end. In between, stop only for an **[Open]** item, a conflict between documents, or a library missing from `docs/architecture.md`.
 - Every finished task needs a report in `docs/reports/`. The owner wants to understand the code, not only see that it works.
-- Commit locally once the tester passes the task, one commit per task, titled `T1-02: short description`. Never push.
+- Match testing to risk. Most tasks do not need the tester; the levels are in `/run-task`.
+- Commit locally once the task passes the checks for its level, one commit per task, titled `T1-02: short description`. Never push.
 
 ## Language
 

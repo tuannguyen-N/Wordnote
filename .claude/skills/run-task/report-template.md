@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Người làm | dev-data hoặc dev-ui |
-| Kết luận của tester | Đạt sau <n> vòng |
+| Mức kiểm thử | Nhẹ, Vừa hoặc Kỹ, vì sao. Kết quả |
 | Quy tắc | BR-xx, S-xx |
 
 ## Kết quả

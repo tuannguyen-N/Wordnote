@@ -7,7 +7,7 @@ argument-hint: "[step number]"
 Close step $ARGUMENTS.
 
 1. Every task in `docs/plans/step-<n>.md` is done and has a report. Finish missing ones with `/run-task`.
-2. Run `./gradlew assembleDebug testDebugUnitTest lintDebug`, plus the device tests if the step has screens.
+2. Run `./gradlew assembleDebug testDebugUnitTest lintDebug assembleRelease` once. Open the release build on the emulator, and run the device tests if there are any.
 3. Compare the result with the step's "Done when" in section 12 of the spec. State which parts pass and which do not.
 4. Write `docs/reports/step-<n>.md` **in Vietnamese**:
    - What the app can do now, with emulator screenshots if there are screens.

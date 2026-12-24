@@ -9,19 +9,19 @@
 
 ## Tasks
 
-| Code | Task | Who | Depends on | Done when |
-|---|---|---|---|---|
-| T1-01 | Add Room, Hilt, Navigation, DataStore, serialization | dev-data | – | Build, tests and lint pass. The app opens on an emulator. The report states the versions and why they were chosen |
-| T1-02 | Models and repository interfaces for words, meanings and decks. Word text normalisation | dev-data | T1-01 | Unit tests for BR-01, BR-02, BR-03 |
-| T1-03 | Room database and repository implementations | dev-data | T1-02 | Tests against real Room for BR-01 to BR-07. The schema is exported to a file |
-| T1-04 | Colours, type, fonts, shared components | dev-ui | T1-01 | Matches mockup 0.3, including the new dark palette. Light and dark previews exist |
-| T1-05 | 4-tab frame, routes between screens, Back behaviour | dev-ui | T1-04 | Follows section 9.3. Unfinished tabs show an empty state |
-| T1-06 | S-03 Vocabulary: list, search, filters | dev-ui | T1-03, T1-05 | F-05. When nothing is found, it offers to add the word just typed |
-| T1-07 | S-06 Add/edit word and S-05 Word detail | dev-ui | T1-06 | F-01. A duplicate opens the existing word. Delete has Undo. Leaving with unsaved changes asks first |
-| T1-08 | S-04 Deck detail; create, rename and delete decks | dev-ui | T1-07 | F-04, FL-07 |
-| T1-09 | Check the whole step on an emulator | tester | T1-08 | The full flow works offline, with 200% text, in light and dark, and TalkBack reads every label |
+| Code | Task | Who | Depends on | Test level | Done when |
+|---|---|---|---|---|---|
+| T1-01 | Add Room, Hilt, Navigation, DataStore, serialization | dev-data | – | Light | Build, tests and lint pass. The app opens on an emulator. The report states the versions and why they were chosen |
+| T1-02 | Models and repository interfaces for words, meanings and decks. Word text normalisation | dev-data | T1-01 | Light | Unit tests for BR-01, BR-02, BR-03 |
+| T1-03 | Room database and repository implementations | dev-data | T1-02 | Standard | Tests against real Room for BR-01 to BR-07. The schema is exported to a file |
+| T1-04 | Colours, type, fonts, shared components | dev-ui | T1-01 | Light | Matches mockup 0.3, including the new dark palette. Light and dark previews exist |
+| T1-05 | 4-tab frame, routes between screens, Back behaviour | dev-ui | T1-04 | Light | Follows section 9.3. Unfinished tabs show an empty state |
+| T1-06 | S-03 Vocabulary: list, search, filters | dev-ui | T1-03, T1-05 | Light | F-05. When nothing is found, it offers to add the word just typed |
+| T1-07 | S-06 Add/edit word and S-05 Word detail | dev-ui | T1-06 | Standard | F-01. A duplicate opens the existing word. Delete has Undo. Leaving with unsaved changes asks first |
+| T1-08 | S-04 Deck detail; create, rename and delete decks | dev-ui | T1-07 | Light | F-04, FL-07 |
+| T1-09 | Check the whole step on an emulator | tester | T1-08 | Standard | The full flow works offline, with 200% text, in light and dark, and TalkBack reads every label |
 
-Tasks T1-01 to T1-08 each pass the tester before they are committed.
+Only T1-03 and T1-07 go through the tester on their own, because mistakes there can lose the user's words. T1-09 checks the whole step in one pass. Levels are defined in `.claude/skills/run-task/SKILL.md`.
 
 ```mermaid
 flowchart LR

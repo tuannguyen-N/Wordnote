@@ -48,3 +48,4 @@ Screens without a design reuse components from the [design document](design/word
 |---|---|
 | 24/12/2026 | Created the roadmap, finished step 0 |
 | 24/12/2026 | Step 1 plan approved. RM-01 moved to step 6 because it does not block the work |
+| 24/12/2026 | Testing now depends on the risk of each task, at the owner's request |
