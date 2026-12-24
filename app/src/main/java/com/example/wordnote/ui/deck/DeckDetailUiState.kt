@@ -19,19 +19,11 @@ sealed interface DeckDetailContent {
     ) : DeckDetailContent
 }
 
-sealed interface DeckDialog {
-    data object Delete : DeckDialog
-
-    data class RemoveWord(val wordId: String, val word: String) : DeckDialog
-}
-
-enum class DeckError { DeleteFailed, RemoveFailed }
-
 data class DeckDetailUiState(
     val content: DeckDetailContent = DeckDetailContent.Loading,
-    val dialog: DeckDialog? = null,
+    val isConfirmingDelete: Boolean = false,
     val rename: DeckNameState? = null,
     val isDeleting: Boolean = false,
-    val error: DeckError? = null,
+    val deleteFailed: Boolean = false,
     val isDeleted: Boolean = false,
 )

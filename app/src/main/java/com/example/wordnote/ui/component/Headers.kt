@@ -8,9 +8,12 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -29,6 +32,7 @@ import com.example.wordnote.R
 import com.example.wordnote.ui.theme.MinTouchTarget
 import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTextStyles
+import com.example.wordnote.ui.theme.WordnoteTheme
 
 @Composable
 fun TabHeader(
@@ -121,7 +125,11 @@ fun SectionHeader(
     }
 }
 
-data class MenuAction(val label: String, val onClick: () -> Unit)
+data class MenuAction(
+    val label: String,
+    val onClick: () -> Unit,
+    val icon: ImageVector? = null,
+)
 
 @Composable
 fun OverflowMenu(actions: List<MenuAction>, modifier: Modifier = Modifier) {
@@ -135,12 +143,17 @@ fun OverflowMenu(actions: List<MenuAction>, modifier: Modifier = Modifier) {
         DropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            modifier = Modifier.widthIn(min = 208.dp),
+            containerColor = WordnoteTheme.colors.menu,
             shape = MaterialTheme.shapes.medium,
         ) {
             actions.forEach { action ->
                 DropdownMenuItem(
-                    text = { Text(action.label, style = MaterialTheme.typography.bodyLarge) },
+                    text = { Text(action.label, style = MaterialTheme.typography.labelLarge) },
+                    leadingIcon = action.icon?.let { icon -> { Icon(icon, null) } },
+                    colors = MenuDefaults.itemColors(
+                        leadingIconColor = MaterialTheme.colorScheme.onSurface,
+                    ),
                     onClick = {
                         open = false
                         action.onClick()

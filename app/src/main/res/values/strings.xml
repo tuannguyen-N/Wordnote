@@ -107,19 +107,26 @@
     </plurals>
     <string name="deck_load_failed">Không đọc được bộ từ này</string>
     <string name="deck_not_found">Bộ từ này không còn nữa</string>
-    <string name="empty_deck_title">Bộ này chưa có từ</string>
-    <string name="empty_deck_message">Thêm từ mới hoặc chọn từ bạn đã lưu.</string>
-    <string name="pick_words">Chọn từ có sẵn</string>
-    <string name="nothing_to_pick">Không còn từ nào để thêm</string>
-    <string name="add_words_none">Thêm vào bộ</string>
-    <string name="add_words_failed">Không thêm được. Hãy thử lại.</string>
-    <string name="remove_from_deck">Bỏ khỏi bộ</string>
-    <string name="remove_word_from_deck">Bỏ “%1$s” khỏi bộ</string>
-    <string name="remove_from_deck_title">Bỏ khỏi bộ?</string>
-    <string name="remove_from_deck_message">“%1$s” vẫn được giữ trong từ vựng.</string>
-    <string name="remove_failed">Không bỏ được. Hãy thử lại.</string>
-    <plurals name="add_words">
+    <string name="empty_deck_title">Chưa có từ nào</string>
+    <string name="empty_deck_message">Thêm từ mới vào bộ, hoặc chọn từ những từ bạn đã lưu.</string>
+    <string name="add_new_word">Thêm từ mới</string>
+    <string name="pick_words">Chọn từ đã lưu</string>
+    <string name="edit_deck_words">Thêm, bỏ từ</string>
+    <string name="pick_words_for">Chọn từ cho “%1$s”</string>
+    <string name="filter_in_deck">Trong bộ</string>
+    <string name="filter_not_in_deck">Chưa trong bộ</string>
+    <string name="nothing_to_pick_title">Chưa có từ nào để chọn</string>
+    <string name="nothing_to_pick_message">Đóng màn hình này rồi thêm từ mới vào bộ.</string>
+    <string name="discard_pick_message">Những từ bạn vừa đánh dấu sẽ không được lưu.</string>
+    <string name="changes_both">%1$s, %2$s</string>
+    <plurals name="changes_add">
         <item quantity="other">Thêm %d từ</item>
+    </plurals>
+    <plurals name="changes_remove">
+        <item quantity="other">Bỏ %d từ</item>
+    </plurals>
+    <plurals name="changes_remove_after_add">
+        <item quantity="other">bỏ %d từ</item>
     </plurals>
 
     <plurals name="word_count">

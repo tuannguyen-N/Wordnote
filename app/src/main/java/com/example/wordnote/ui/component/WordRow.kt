@@ -27,7 +27,6 @@ import com.example.wordnote.R
 import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.theme.Spacing
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WordRow(
     word: String,
@@ -37,20 +36,35 @@ fun WordRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier
+    WordSummary(
+        word = word,
+        status = status,
+        vietnameseMeaning = vietnameseMeaning,
+        hasEnglishDefinition = hasEnglishDefinition,
+        modifier = modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 72.dp)
             .padding(horizontal = Spacing.screen, vertical = 11.dp),
-        verticalArrangement = Arrangement.Center,
-    ) {
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun WordSummary(
+    word: String,
+    status: WordStatus?,
+    vietnameseMeaning: String?,
+    hasEnglishDefinition: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier, verticalArrangement = Arrangement.Center) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text(englishText(word), style = MaterialTheme.typography.titleMedium)
-            StatusLabel(status)
+            if (status != null) StatusLabel(status)
         }
         if (!vietnameseMeaning.isNullOrBlank()) {
             Text(
@@ -58,7 +72,7 @@ fun WordRow(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-        } else {
+        } else if (status != null) {
             MissingMeaningNote(
                 text = stringResource(
                     if (hasEnglishDefinition) {

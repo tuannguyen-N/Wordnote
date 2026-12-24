@@ -4,6 +4,7 @@
 
 | Báo cáo | Nội dung | Ngày | Kết luận |
 |---|---|---|---|
+| [T1-12](T1-12.md) | Chi tiết bộ và chọn từ cho bộ | 24/12/2026 | Xong |
 | [T1-11](T1-11.md) | Hộp thoại và trạng thái màn hình Từ vựng | 24/12/2026 | Xong |
 | [T1-10](T1-10.md) | Thêm và bỏ từ của bộ trong một lần lưu | 24/12/2026 | Xong |
 | [step-1](step-1.md) | Tổng kết bước 1: từ vựng và bộ từ | 24/12/2026 | Chờ nghiệm thu |

@@ -65,6 +65,7 @@ internal val WordnoteTypography = Typography(
 object WordnoteTextStyles {
     val chip = style(15, 21, FontWeight.Medium)
     val screenTitle = style(18, 24, FontWeight.SemiBold)
+    val deckTitle = style(24, 30, FontWeight.Bold, (-0.01).em)
     val headwordInput = style(22, 30, FontWeight.Bold)
     val warningBody = style(15, 22, FontWeight.Normal)
     val phonetic = style(16, 24, FontWeight.Normal).copy(fontFamily = NotoSans)

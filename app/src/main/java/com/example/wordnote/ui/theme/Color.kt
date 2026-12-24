@@ -22,6 +22,7 @@ data class WordnoteColors(
     val shade: Color,
     val group: Color,
     val dialogDim: Float,
+    val menu: Color,
 )
 
 internal val LightWordnoteColors = WordnoteColors(
@@ -39,6 +40,7 @@ internal val LightWordnoteColors = WordnoteColors(
     shade = Color(0xFFD9D9E0),
     group = Color(0xFFF1F1F4),
     dialogDim = 0.38f,
+    menu = Color(0xFFFFFFFF),
 )
 
 internal val DarkWordnoteColors = WordnoteColors(
@@ -56,6 +58,7 @@ internal val DarkWordnoteColors = WordnoteColors(
     shade = Color(0xFF4F5B64),
     group = Color(0xFF3A464E),
     dialogDim = 0.55f,
+    menu = Color(0xFF3A464E),
 )
 
 internal val LightColorScheme: ColorScheme = lightColorScheme().withWordnoteRoles(

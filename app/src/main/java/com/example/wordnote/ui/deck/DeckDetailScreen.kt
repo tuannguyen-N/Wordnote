@@ -1,20 +1,14 @@
 package com.example.wordnote.ui.deck
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,9 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
@@ -35,10 +26,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wordnote.R
 import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.component.AddButton
-import com.example.wordnote.ui.component.CircleIconButton
 import com.example.wordnote.ui.component.ConfirmDialog
-import com.example.wordnote.ui.component.DeckCoverImage
 import com.example.wordnote.ui.component.DeckNameDialog
+import com.example.wordnote.ui.component.DelayedContent
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.MenuAction
 import com.example.wordnote.ui.component.OverflowMenu
@@ -48,7 +38,6 @@ import com.example.wordnote.ui.component.ScreenHeader
 import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.SecondaryButton
 import com.example.wordnote.ui.component.SectionHeader
-import com.example.wordnote.ui.component.StatusLabel
 import com.example.wordnote.ui.component.WordRow
 import com.example.wordnote.ui.component.WordnoteIcons
 import com.example.wordnote.ui.component.wordnoteCard
@@ -85,9 +74,7 @@ fun DeckDetailRoute(
         onDismissRename = viewModel::onDismissRename,
         onAskDelete = viewModel::onAskDelete,
         onConfirmDelete = viewModel::onConfirmDelete,
-        onAskRemove = viewModel::onAskRemove,
-        onConfirmRemove = viewModel::onConfirmRemove,
-        onDismissDialog = viewModel::onDismissDialog,
+        onDismissDelete = viewModel::onDismissDelete,
     )
 }
 
@@ -104,9 +91,7 @@ fun DeckDetailScreen(
     onDismissRename: () -> Unit,
     onAskDelete: () -> Unit,
     onConfirmDelete: () -> Unit,
-    onAskRemove: (wordId: String, word: String) -> Unit,
-    onConfirmRemove: () -> Unit,
-    onDismissDialog: () -> Unit,
+    onDismissDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val loaded = state.content as? DeckDetailContent.Loaded
@@ -120,17 +105,22 @@ fun DeckDetailScreen(
                 if (loaded != null) {
                     OverflowMenu(
                         listOf(
-                            MenuAction(stringResource(R.string.rename_deck), onRename),
-                            MenuAction(stringResource(R.string.delete_deck), onAskDelete),
+                            MenuAction(
+                                stringResource(R.string.rename_deck),
+                                onRename,
+                                WordnoteIcons.Edit,
+                            ),
+                            MenuAction(
+                                stringResource(R.string.delete_deck),
+                                onAskDelete,
+                                WordnoteIcons.Delete,
+                            ),
                         ),
                     )
                 }
             }
             when (val content = state.content) {
-                DeckDetailContent.Loading -> Box(
-                    Modifier.fillMaxWidth().padding(Spacing.xxl),
-                    contentAlignment = Alignment.Center,
-                ) { CircularProgressIndicator() }
+                DeckDetailContent.Loading -> DelayedContent { DeckDetailSkeleton() }
 
                 DeckDetailContent.LoadFailed ->
                     ReadError(stringResource(R.string.deck_load_failed), onRetry)
@@ -140,15 +130,14 @@ fun DeckDetailScreen(
 
                 is DeckDetailContent.Loaded -> Deck(
                     deck = content,
-                    error = state.error,
+                    deleteFailed = state.deleteFailed,
                     onAddWord = onAddWord,
                     onPickWords = onPickWords,
                     onOpenWord = onOpenWord,
-                    onRemove = onAskRemove,
                 )
             }
         }
-        if (loaded != null) {
+        if (loaded != null && loaded.words.isNotEmpty()) {
             AddButton(
                 onClick = onAddWord,
                 modifier = Modifier
@@ -158,35 +147,21 @@ fun DeckDetailScreen(
         }
     }
 
-    when (val dialog = state.dialog) {
-        DeckDialog.Delete -> {
-            val count = loaded?.words?.size ?: 0
-            ConfirmDialog(
-                title = stringResource(R.string.delete_deck_title, loaded?.name.orEmpty()),
-                message = if (count == 0) {
-                    stringResource(R.string.delete_empty_deck_message)
-                } else {
-                    pluralStringResource(R.plurals.delete_deck_message, count, count)
-                },
-                primaryLabel = stringResource(R.string.delete_deck),
-                onPrimary = onConfirmDelete,
-                secondaryLabel = stringResource(R.string.cancel),
-                onSecondary = onDismissDialog,
-                onDismiss = onDismissDialog,
-            )
-        }
-
-        is DeckDialog.RemoveWord -> ConfirmDialog(
-            title = stringResource(R.string.remove_from_deck_title),
-            message = stringResource(R.string.remove_from_deck_message, dialog.word),
-            primaryLabel = stringResource(R.string.remove_from_deck),
-            onPrimary = onConfirmRemove,
+    if (state.isConfirmingDelete) {
+        val count = loaded?.words?.size ?: 0
+        ConfirmDialog(
+            title = stringResource(R.string.delete_deck_title, loaded?.name.orEmpty()),
+            message = if (count == 0) {
+                stringResource(R.string.delete_empty_deck_message)
+            } else {
+                pluralStringResource(R.plurals.delete_deck_message, count, count)
+            },
+            primaryLabel = stringResource(R.string.delete_deck),
+            onPrimary = onConfirmDelete,
             secondaryLabel = stringResource(R.string.cancel),
-            onSecondary = onDismissDialog,
-            onDismiss = onDismissDialog,
+            onSecondary = onDismissDelete,
+            onDismiss = onDismissDelete,
         )
-
-        null -> Unit
     }
 
     state.rename?.let {
@@ -204,40 +179,48 @@ fun DeckDetailScreen(
 @Composable
 private fun Deck(
     deck: DeckDetailContent.Loaded,
-    error: DeckError?,
+    deleteFailed: Boolean,
     onAddWord: () -> Unit,
     onPickWords: () -> Unit,
     onOpenWord: (String) -> Unit,
-    onRemove: (wordId: String, word: String) -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = Spacing.fabClearance),
+        contentPadding = PaddingValues(
+            bottom = if (deck.words.isEmpty()) Spacing.xl else Spacing.fabClearance,
+        ),
     ) {
-        item(key = "summary") { Summary(deck, error) }
-        if (deck.words.isEmpty()) {
-            item(key = "empty") {
-                EmptyState(
-                    title = stringResource(R.string.empty_deck_title),
-                    message = stringResource(R.string.empty_deck_message),
-                ) {
-                    PrimaryButton(stringResource(R.string.add_word), onAddWord)
-                    SecondaryButton(stringResource(R.string.pick_words), onPickWords)
+        item(key = "summary") {
+            Column(Modifier.padding(horizontal = Spacing.screen)) {
+                Header(deck, onAddWord, onPickWords)
+                if (deleteFailed) {
+                    Text(
+                        text = stringResource(R.string.delete_failed),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(top = Spacing.s),
+                    )
                 }
             }
-        } else {
+        }
+        if (deck.words.isNotEmpty()) {
             item(key = "words-header") {
                 SectionHeader(
                     title = stringResource(R.string.words_section),
-                    trailing = stringResource(R.string.pick_words),
+                    trailing = stringResource(R.string.edit_deck_words),
                     onTrailingClick = onPickWords,
-                    modifier = Modifier.padding(horizontal = Spacing.screen),
+                    modifier = Modifier.padding(horizontal = Spacing.screen).padding(top = 14.dp),
                 )
             }
             itemsIndexed(deck.words, key = { _, word -> word.id }) { index, word ->
                 val isFirst = index == 0
                 val isLast = index == deck.words.lastIndex
-                Row(
+                WordRow(
+                    word = word.text,
+                    status = word.status,
+                    vietnameseMeaning = word.vietnameseMeaning,
+                    hasEnglishDefinition = word.hasEnglishDefinition,
+                    onClick = { onOpenWord(word.id) },
                     modifier = Modifier
                         .padding(horizontal = Spacing.screen)
                         .wordnoteCard(isFirst, isLast)
@@ -245,85 +228,48 @@ private fun Deck(
                             top = if (isFirst) 6.dp else 0.dp,
                             bottom = if (isLast) 6.dp else 0.dp,
                         ),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    WordRow(
-                        word = word.text,
-                        status = word.status,
-                        vietnameseMeaning = word.vietnameseMeaning,
-                        hasEnglishDefinition = word.hasEnglishDefinition,
-                        onClick = { onOpenWord(word.id) },
-                        modifier = Modifier.weight(1f),
-                    )
-                    CircleIconButton(
-                        icon = WordnoteIcons.Close,
-                        contentDescription =
-                            stringResource(R.string.remove_word_from_deck, word.text),
-                        onClick = { onRemove(word.id, word.text) },
-                        modifier = Modifier.padding(end = Spacing.s),
-                    )
-                }
+                )
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Summary(deck: DeckDetailContent.Loaded, error: DeckError?) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = Spacing.screen)
-            .padding(bottom = Spacing.l),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+private fun Header(
+    deck: DeckDetailContent.Loaded,
+    onAddWord: () -> Unit,
+    onPickWords: () -> Unit,
+) {
+    val total = deck.words.size
+    DeckHeaderCard(
+        deckId = deck.deckId,
+        name = deck.name,
+        subtitle = if (total == 0) {
+            stringResource(R.string.empty_deck_title)
+        } else {
+            pluralStringResource(R.plurals.word_count, total, total)
+        },
     ) {
-        DeckCoverImage(deck.deckId, Modifier.width(160.dp))
-        Text(
-            text = deck.name,
-            style = MaterialTheme.typography.headlineMedium,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
-        )
-        val total = deck.words.size
-        Text(
-            text = pluralStringResource(R.plurals.word_count, total, total),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(Spacing.l, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(Spacing.s),
-        ) {
-            StatusCount(WordStatus.NEW, deck.newCount)
-            StatusCount(WordStatus.LEARNING, deck.learningCount)
-            StatusCount(WordStatus.MASTERED, deck.masteredCount)
-        }
-        if (error != null) {
+        if (total > 0) {
+            StatusProgress(deck.masteredCount, deck.learningCount, deck.newCount)
+        } else {
             Text(
-                text = stringResource(
-                    when (error) {
-                        DeckError.DeleteFailed -> R.string.delete_failed
-                        DeckError.RemoveFailed -> R.string.remove_failed
-                    },
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.error,
+                text = stringResource(R.string.empty_deck_message),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = Spacing.l),
+            )
+            PrimaryButton(
+                text = stringResource(R.string.add_new_word),
+                onClick = onAddWord,
+                modifier = Modifier.fillMaxWidth().padding(top = Spacing.screen),
+            )
+            SecondaryButton(
+                text = stringResource(R.string.pick_words),
+                onClick = onPickWords,
+                modifier = Modifier.fillMaxWidth().padding(top = Spacing.s),
             )
         }
-    }
-}
-
-@Composable
-private fun StatusCount(status: WordStatus, count: Int) {
-    Row(
-        modifier = Modifier.semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(Spacing.xs),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        StatusLabel(status)
-        Text(count.toString(), style = MaterialTheme.typography.titleSmall)
     }
 }
 
@@ -341,10 +287,11 @@ private val previewDeck = DeckDetailContent.Loaded(
 
 @Composable
 private fun PreviewOf(state: DeckDetailUiState) = ScreenPreview {
-    DeckDetailScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {}, {})
+    DeckDetailScreen(state, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
 }
 
 @PreviewLightDark
+@Preview(fontScale = 2f, widthDp = 360)
 @Composable
 private fun DeckDetailPreview() = PreviewOf(DeckDetailUiState(previewDeck))
 
@@ -365,12 +312,12 @@ private fun DeckDetailEmptyPreview() = PreviewOf(
 @PreviewLightDark
 @Composable
 private fun DeckDeletePreview() = PreviewOf(
-    DeckDetailUiState(previewDeck, dialog = DeckDialog.Delete),
+    DeckDetailUiState(previewDeck, isConfirmingDelete = true),
 )
 
 @PreviewLightDark
 @Composable
-private fun DeckDetailLoadingPreview() = PreviewOf(DeckDetailUiState())
+private fun DeckDetailLoadingPreview() = ScreenPreview { DeckDetailSkeleton() }
 
 @PreviewLightDark
 @Composable

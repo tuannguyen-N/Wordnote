@@ -68,10 +68,10 @@ class DeckDetailViewModel @Inject constructor(
     ) { content, status, rename ->
         DeckDetailUiState(
             content = status.shownWhileDeleting ?: content,
-            dialog = status.dialog,
+            isConfirmingDelete = status.isConfirmingDelete,
             rename = rename,
             isDeleting = status.shownWhileDeleting != null,
-            error = status.error,
+            deleteFailed = status.deleteFailed,
             isDeleted = status.isDeleted,
         )
     }.stateIn(
@@ -91,19 +91,15 @@ class DeckDetailViewModel @Inject constructor(
     fun onDismissRename() = rename.dismiss()
 
     fun onAskDelete() {
-        status.update { it.copy(dialog = DeckDialog.Delete, error = null) }
+        status.update { it.copy(isConfirmingDelete = true, deleteFailed = false) }
     }
 
-    fun onAskRemove(wordId: String, word: String) {
-        status.update { it.copy(dialog = DeckDialog.RemoveWord(wordId, word), error = null) }
-    }
-
-    fun onDismissDialog() {
-        status.update { it.copy(dialog = null) }
+    fun onDismissDelete() {
+        status.update { it.copy(isConfirmingDelete = false) }
     }
 
     fun onConfirmDelete() {
-        if (status.value.dialog != DeckDialog.Delete) return
+        if (!status.value.isConfirmingDelete) return
         val shown = uiState.value.content
         status.update { Status(shownWhileDeleting = shown) }
         viewModelScope.launch {
@@ -113,21 +109,7 @@ class DeckDetailViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                status.value = Status(error = DeckError.DeleteFailed)
-            }
-        }
-    }
-
-    fun onConfirmRemove() {
-        val dialog = status.value.dialog as? DeckDialog.RemoveWord ?: return
-        status.update { it.copy(dialog = null) }
-        viewModelScope.launch {
-            try {
-                deckRepository.changeDeckWords(deckId, remove = setOf(dialog.wordId))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                status.update { it.copy(error = DeckError.RemoveFailed) }
+                status.value = Status(deleteFailed = true)
             }
         }
     }
@@ -137,9 +119,9 @@ class DeckDetailViewModel @Inject constructor(
     }
 
     private data class Status(
-        val dialog: DeckDialog? = null,
+        val isConfirmingDelete: Boolean = false,
         val shownWhileDeleting: DeckDetailContent? = null,
         val isDeleted: Boolean = false,
-        val error: DeckError? = null,
+        val deleteFailed: Boolean = false,
     )
 }

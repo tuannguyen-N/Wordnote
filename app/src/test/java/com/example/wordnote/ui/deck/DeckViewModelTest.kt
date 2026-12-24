@@ -80,35 +80,6 @@ class DeckViewModelTest : ViewModelTestBase() {
     }
 
     @Test
-    fun removingAWordFromTheDeck_keepsTheWord() = runTest {
-        val viewModel = detail()
-
-        viewModel.onAskRemove("1", "happy")
-        viewModel.onConfirmRemove()
-
-        assertEquals(listOf("change d add=[] remove=[1]"), decks.calls)
-        assertTrue(words.deletedIds.isEmpty())
-    }
-
-    @Test
-    fun picker_listsWordsOutsideTheDeck_andAddsTheSelectionOnce() = runTest {
-        seed()
-        val saved = args
-        val first = WordPickerViewModel(words, decks, saved).also { collect(it.uiState) }
-        val content = first.uiState.value.content as WordPickerContent.Loaded
-        assertEquals(listOf("curious"), content.words.map { it.text })
-        first.onSelectedChange("2", true)
-
-        val restored = WordPickerViewModel(words, decks, saved).also { collect(it.uiState) }
-        assertEquals(setOf("2"), restored.uiState.value.selectedIds)
-        restored.onConfirm()
-        restored.onConfirm()
-
-        assertEquals(listOf("change d add=[2] remove=[]"), decks.calls)
-        assertTrue(restored.uiState.value.isDone)
-    }
-
-    @Test
     fun deckCreatedInTheEditor_isSelected_andTypedTextStays() = runTest {
         val viewModel = WordEditViewModel(words, decks, SavedStateHandle())
             .also { collect(it.uiState) }

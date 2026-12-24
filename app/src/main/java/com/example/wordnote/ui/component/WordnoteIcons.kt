@@ -15,6 +15,10 @@ object WordnoteIcons {
     val Back = icon("Back", "M19 12H5M12 19l-7-7 7-7", autoMirror = true)
     val Edit = icon("Edit", "M17 3l4 4L8 20l-5 1 1-5zM15 5l4 4")
     val More = icon("More", "M12 5v.01M12 12v.01M12 19v.01", strokeWidth = 2.5f)
+    val Delete = icon(
+        "Delete",
+        "M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5",
+    )
     val Check = icon("Check", "M20 6L9 17l-5-5", strokeWidth = 2f)
     val ExpandMore = icon("ExpandMore", "M6 9l6 6 6-6")
     val ExpandLess = icon("ExpandLess", "M6 15l6-6 6 6")
