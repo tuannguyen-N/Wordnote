@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|
 | T1-01 (done) | Add Room, Hilt, Navigation, DataStore, serialization | dev-data | – | Light | Build, tests and lint pass. The app opens on an emulator. The report states the versions and why they were chosen |
 | T1-02 (done) | Models and repository interfaces for words, meanings and decks. Word text normalisation | dev-data | T1-01 | Light | Unit tests for BR-01, BR-02, BR-03 |
-| T1-03 | Room database and repository implementations | dev-data | T1-02 | Standard | Tests against real Room for BR-01 to BR-07. The schema is exported to a file |
+| T1-03 (done) | Room database and repository implementations | dev-data | T1-02 | Standard | Tests against real Room for BR-01 to BR-07. The schema is exported to a file |
 | T1-04 (done) | Colours, type, fonts, shared components | dev-ui | T1-01 | Light | Matches mockup 0.3, including the new dark palette. Light and dark previews exist |
 | T1-05 | 4-tab frame, routes between screens, Back behaviour | dev-ui | T1-04 | Light | Follows section 9.3. Unfinished tabs show an empty state |
 | T1-06 | S-03 Vocabulary: list, search, filters | dev-ui | T1-03, T1-05 | Light | F-05. When nothing is found, it offers to add the word just typed |
