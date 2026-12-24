@@ -24,6 +24,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.example.wordnote.R
+import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.theme.Spacing
 
 /**
@@ -85,13 +86,13 @@ internal fun englishText(text: String): AnnotatedString = buildAnnotatedString {
 @Composable
 private fun WordRowSamples() {
     Column(Modifier.wordnoteCard().padding(vertical = 6.dp)) {
-        WordRow("reluctant", WordStatus.Learning, "miễn cưỡng", true, {})
-        WordRow("happy", WordStatus.Mastered, "mừng, vui, hạnh phúc", true, {})
-        WordRow("curious", WordStatus.New, null, true, {})
-        WordRow("narrow", WordStatus.New, null, false, {})
+        WordRow("reluctant", WordStatus.LEARNING, "miễn cưỡng", true, {})
+        WordRow("happy", WordStatus.MASTERED, "mừng, vui, hạnh phúc", true, {})
+        WordRow("curious", WordStatus.NEW, null, true, {})
+        WordRow("narrow", WordStatus.NEW, null, false, {})
         WordRow(
             word = "pneumonoultramicroscopicsilicovolcanoconiosis",
-            status = WordStatus.Learning,
+            status = WordStatus.LEARNING,
             vietnameseMeaning = "một bệnh phổi do hít phải bụi silic rất mịn từ núi lửa",
             hasEnglishDefinition = true,
             onClick = {},

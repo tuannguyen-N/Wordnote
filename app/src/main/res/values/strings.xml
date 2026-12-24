@@ -23,6 +23,15 @@
     <string name="expand_meaning">Mở nghĩa</string>
     <string name="collapse_meaning">Thu gọn nghĩa</string>
 
+    <string name="edit_word">Sửa từ</string>
+    <string name="word_detail_title">Chi tiết từ</string>
+    <string name="deck_detail_title">Chi tiết bộ</string>
+    <string name="screen_unfinished">Màn hình này chưa làm xong</string>
+    <string name="today_unavailable_title">Chưa có phần ôn tập</string>
+    <string name="today_unavailable_message">Bản này chưa ôn từ được.</string>
+    <string name="practice_unavailable_title">Chưa có phần luyện tập</string>
+    <string name="reading_unavailable_title">Chưa có phần đọc</string>
+
     <plurals name="word_count">
         <item quantity="other">%d từ</item>
     </plurals>

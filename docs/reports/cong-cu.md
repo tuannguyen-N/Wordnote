@@ -20,8 +20,8 @@ Mỗi khi dự án dùng thêm thứ gì mới, nó được ghi vào đây. Phi
 | KSP | Sinh mã từ annotation khi biên dịch | Room và Hilt cần nó | Các dòng `ksp(...)` trong [app/build.gradle.kts](../../app/build.gradle.kts) |
 | Hilt | Tự tạo đối tượng và đưa tới nơi cần | ViewModel nhận kho dữ liệu mà không phải tự tạo | [WordnoteApplication.kt](../../app/src/main/java/com/example/wordnote/WordnoteApplication.kt) |
 | Room | Lớp Kotlin nằm trên SQLite, kiểm tra câu SQL lúc biên dịch | Lưu từ, bộ, tiến độ | [data/local](../../app/src/main/java/com/example/wordnote/data/local) |
-| Navigation Compose | Quản lý chuyển màn hình và nút Back | 4 tab và 16 màn hình | Đã thêm, dùng từ T1-05 |
-| kotlinx.serialization | Đổi qua lại giữa JSON và lớp Kotlin | Tham số điều hướng, dữ liệu từ điển | Đã thêm, dùng từ T1-05 |
+| Navigation Compose | Quản lý chuyển màn hình và nút Back | 4 tab và 16 màn hình | [ui/navigation](../../app/src/main/java/com/example/wordnote/ui/navigation) |
+| kotlinx.serialization | Đổi qua lại giữa JSON và lớp Kotlin | Tham số điều hướng, dữ liệu từ điển | [ui/navigation](../../app/src/main/java/com/example/wordnote/ui/navigation) |
 | DataStore | Lưu vài giá trị đơn lẻ | Cài đặt | Đã thêm, chưa dùng |
 | Lifecycle cho Compose | Nối ViewModel và Flow với màn hình | Màn hình tự cập nhật và ngừng nghe khi bị ẩn | Đã thêm, dùng từ T1-06 |
 

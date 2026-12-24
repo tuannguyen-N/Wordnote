@@ -1,0 +1,127 @@
+package com.example.wordnote.ui.navigation
+
+import androidx.activity.ComponentActivity
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.navigation.NavHostController
+import com.example.wordnote.R
+import com.example.wordnote.ui.theme.WordnoteTheme
+import org.junit.Assert.assertFalse
+import org.junit.Rule
+import org.junit.Test
+
+/** Section 9.3 of the spec. */
+class NavigationTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val controllers = mutableMapOf<TopLevelTab, NavHostController>()
+
+    @Composable
+    private fun App() {
+        WordnoteTheme {
+            WordnoteApp(
+                graph = { tab, controller ->
+                    controllers[tab] = controller
+                    wordnoteGraph(tab, controller)
+                },
+            )
+        }
+    }
+
+    private fun start() = compose.setContent { App() }
+
+    private fun string(@StringRes id: Int) = compose.activity.getString(id)
+
+    private fun tab(tab: TopLevelTab) = compose.onNode(
+        hasText(string(tab.labelRes)) and
+            SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab),
+    )
+
+    private fun back() {
+        // BackHandler is enabled by recomposition, so a tap just before must settle first.
+        compose.waitForIdle()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+    }
+
+    private fun openDeck(tab: TopLevelTab) {
+        compose.runOnUiThread { controllers.getValue(tab).navigate(DeckDetailRoute("deck")) }
+        compose.waitForIdle()
+    }
+
+    private fun assertDeckShown() =
+        compose.onNodeWithText(string(R.string.deck_detail_title)).assertIsDisplayed()
+
+    @Test
+    fun startTabIsToday_andBackThereIsNotHandled() {
+        start()
+
+        tab(TopLevelTab.Today).assertIsSelected()
+        compose.runOnUiThread {
+            assertFalse(compose.activity.onBackPressedDispatcher.hasEnabledCallbacks())
+        }
+    }
+
+    @Test
+    fun backAtRootOfAnotherTab_goesToToday() {
+        start()
+        tab(TopLevelTab.Reading).performClick()
+
+        back()
+
+        tab(TopLevelTab.Today).assertIsSelected()
+    }
+
+    @Test
+    fun addWord_hidesTheBar_andBackReturnsToTheTab() {
+        start()
+        tab(TopLevelTab.Vocabulary).performClick()
+        compose.onNodeWithContentDescription(string(R.string.add_word)).performClick()
+
+        tab(TopLevelTab.Vocabulary).assertDoesNotExist()
+        back()
+
+        tab(TopLevelTab.Vocabulary).assertIsSelected()
+    }
+
+    @Test
+    fun eachTabKeepsItsBackStack_andTappingItAgainReturnsToRoot() {
+        start()
+        tab(TopLevelTab.Vocabulary).performClick()
+        openDeck(TopLevelTab.Vocabulary)
+
+        tab(TopLevelTab.Today).performClick()
+        tab(TopLevelTab.Vocabulary).performClick()
+        assertDeckShown()
+
+        tab(TopLevelTab.Vocabulary).performClick()
+        compose.onNodeWithText(string(R.string.deck_detail_title)).assertDoesNotExist()
+    }
+
+    @Test
+    fun hiddenTabKeepsItsBackStack_afterTwoRecreations() {
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent { App() }
+        tab(TopLevelTab.Vocabulary).performClick()
+        openDeck(TopLevelTab.Vocabulary)
+        tab(TopLevelTab.Today).performClick()
+
+        restoration.emulateSavedInstanceStateRestore()
+        restoration.emulateSavedInstanceStateRestore()
+        tab(TopLevelTab.Vocabulary).performClick()
+
+        assertDeckShown()
+    }
+}

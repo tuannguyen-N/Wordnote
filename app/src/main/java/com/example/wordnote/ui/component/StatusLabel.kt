@@ -21,10 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import com.example.wordnote.R
+import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.theme.Spacing
-
-/** Learning state of a word, as the UI shows it. Screens map the domain value to this. */
-enum class WordStatus { New, Learning, Mastered }
 
 /** Shape and text together, so the state never depends on colour (empty, half, ticked circle). */
 @Composable
@@ -38,9 +36,9 @@ fun StatusLabel(status: WordStatus, modifier: Modifier = Modifier) {
         Text(
             text = stringResource(
                 when (status) {
-                    WordStatus.New -> R.string.status_new
-                    WordStatus.Learning -> R.string.status_learning
-                    WordStatus.Mastered -> R.string.status_mastered
+                    WordStatus.NEW -> R.string.status_new
+                    WordStatus.LEARNING -> R.string.status_learning
+                    WordStatus.MASTERED -> R.string.status_mastered
                 },
             ),
             style = MaterialTheme.typography.bodyMedium,
@@ -59,10 +57,10 @@ private fun StatusIcon(status: WordStatus) {
             val topLeft = Offset(3.5f, 3.5f)
             val circle = Size(17f, 17f)
             val stroke = Stroke(width = 2f, cap = StrokeCap.Round, join = StrokeJoin.Round)
-            if (status == WordStatus.Mastered) drawArc(color, 0f, 360f, true, topLeft, circle)
-            if (status == WordStatus.Learning) drawArc(color, -90f, 180f, true, topLeft, circle)
+            if (status == WordStatus.MASTERED) drawArc(color, 0f, 360f, true, topLeft, circle)
+            if (status == WordStatus.LEARNING) drawArc(color, -90f, 180f, true, topLeft, circle)
             drawArc(color, 0f, 360f, false, topLeft, circle, style = stroke)
-            if (status == WordStatus.Mastered) {
+            if (status == WordStatus.MASTERED) {
                 val tick = Path().apply {
                     moveTo(8.2f, 12.3f)
                     relativeLineTo(2.6f, 2.6f)
