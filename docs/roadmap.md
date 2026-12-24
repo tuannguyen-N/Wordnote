@@ -2,7 +2,7 @@
 
 The only place that records project **progress**. The manager updates it after every task. The content and "Done when" of each step come from [section 12 of the spec](wordnote-spec.md#12-build-order) and are not repeated here.
 
-**Now:** Step 1 is reopened to rebuild its screens after design 0.4. See the [plan](plans/step-1.md#rebuild-after-design-04).
+**Now:** Step 1 is rebuilt after design 0.4 and awaits the owner's acceptance. See the [report](reports/step-1.md).
 
 ## Progress
 
@@ -11,7 +11,7 @@ Statuses: Not started, Awaiting plan approval, In progress, Awaiting acceptance,
 | Step | What the user gets | Features | Depends on | Status |
 |---|---|---|---|---|
 | 0 | Workflow, documents and agents ready | – | – | Done, [report](reports/step-0.md) |
-| 1 | Save, find and edit words and decks | F-01, F-04, F-05 | 0 | In progress |
+| 1 | Save, find and edit words and decks | F-01, F-04, F-05 | 0 | Awaiting acceptance |
 | 2 | Today's review, Flashcard, Typing, extra practice | F-06 to F-09 | 1 | Not started |
 | 3 | Type a word and get its definition, hear it spoken | F-02, F-03 | 1 | Not started |
 | 4 | Read a passage and save words from it | F-10, F-11 | 3 | Not started |
