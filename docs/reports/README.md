@@ -4,6 +4,7 @@
 
 | Báo cáo | Nội dung | Ngày | Kết luận |
 |---|---|---|---|
+| [T1-01](T1-01.md) | Thêm Room, Hilt, Navigation, DataStore, serialization | 24/12/2026 | Xong |
 | [step-0](step-0.md) | Thiết lập quy trình, agent và tài liệu | 24/12/2026 | Xong |
 
 ## Có gì trong thư mục này

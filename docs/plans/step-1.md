@@ -11,7 +11,7 @@
 
 | Code | Task | Who | Depends on | Test level | Done when |
 |---|---|---|---|---|---|
-| T1-01 | Add Room, Hilt, Navigation, DataStore, serialization | dev-data | – | Light | Build, tests and lint pass. The app opens on an emulator. The report states the versions and why they were chosen |
+| T1-01 (done) | Add Room, Hilt, Navigation, DataStore, serialization | dev-data | – | Light | Build, tests and lint pass. The app opens on an emulator. The report states the versions and why they were chosen |
 | T1-02 | Models and repository interfaces for words, meanings and decks. Word text normalisation | dev-data | T1-01 | Light | Unit tests for BR-01, BR-02, BR-03 |
 | T1-03 | Room database and repository implementations | dev-data | T1-02 | Standard | Tests against real Room for BR-01 to BR-07. The schema is exported to a file |
 | T1-04 | Colours, type, fonts, shared components | dev-ui | T1-01 | Light | Matches mockup 0.3, including the new dark palette. Light and dark previews exist |

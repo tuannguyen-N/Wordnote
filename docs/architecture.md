@@ -73,6 +73,8 @@ sequenceDiagram
 | AD-05 | Never upgrade AGP, Kotlin, the Compose BOM, minSdk or targetSdk on our own | The owner configures them (OD-04). A new library must have a compatible version; if there is none, stop and report |
 | AD-06 | The review-schedule numbers live in one file in `domain/study` | Required by the spec, so they are easy to tune after real use |
 
+Supporting libraries needed by the decisions above: KSP (code generation for Room and Hilt), `hilt-lifecycle-viewmodel-compose` (`hiltViewModel()`), `lifecycle-viewmodel-compose` and `lifecycle-runtime-compose` (ViewModel and state in Compose), `room-testing` and `kotlinx-coroutines-test` (tests only).
+
 The manager must add any other library to this table before it is used.
 
 ## 5. Tests

@@ -17,17 +17,18 @@ Mỗi khi dự án dùng thêm thứ gì mới, nó được ghi vào đây. Phi
 | Espresso, Compose UI Test | Bấm và đọc màn hình bằng mã | Kiểm tra luồng trên máy ảo | `app/src/androidTest` |
 | Android Lint | Dò lỗi thường gặp mà trình biên dịch bỏ qua | Bắt lỗi dùng sai API, thiếu nhãn | `./gradlew lintDebug` |
 | R8 (`optimization`) | Bỏ mã thừa và làm nhỏ app khi phát hành | Đã bật sẵn cho bản release | [app/build.gradle.kts](../../app/build.gradle.kts) |
+| KSP | Sinh mã từ annotation khi biên dịch | Room và Hilt cần nó | Các dòng `ksp(...)` trong [app/build.gradle.kts](../../app/build.gradle.kts) |
+| Hilt | Tự tạo đối tượng và đưa tới nơi cần | ViewModel nhận kho dữ liệu mà không phải tự tạo | [WordnoteApplication.kt](../../app/src/main/java/com/example/wordnote/WordnoteApplication.kt) |
+| Room | Lớp Kotlin nằm trên SQLite, kiểm tra câu SQL lúc biên dịch | Lưu từ, bộ, tiến độ | Đã thêm, dùng từ T1-03 |
+| Navigation Compose | Quản lý chuyển màn hình và nút Back | 4 tab và 16 màn hình | Đã thêm, dùng từ T1-05 |
+| kotlinx.serialization | Đổi qua lại giữa JSON và lớp Kotlin | Tham số điều hướng, dữ liệu từ điển | Đã thêm, dùng từ T1-05 |
+| DataStore | Lưu vài giá trị đơn lẻ | Cài đặt | Đã thêm, chưa dùng |
+| Lifecycle cho Compose | Nối ViewModel và Flow với màn hình | Màn hình tự cập nhật và ngừng nghe khi bị ẩn | Đã thêm, dùng từ T1-06 |
 
 ## Đã chọn, chưa thêm vào dự án
 
 | Tên | Là gì | Sẽ dùng cho | Bước |
 |---|---|---|---|
-| Room | Lớp Kotlin nằm trên SQLite, kiểm tra câu SQL lúc biên dịch | Lưu từ, bộ, tiến độ | 1 |
-| KSP | Công cụ sinh mã từ annotation khi biên dịch | Room và Hilt cần nó | 1 |
-| Hilt | Tự tạo và đưa các đối tượng tới nơi cần | ViewModel nhận kho dữ liệu mà không phải tự tạo | 1 |
-| Navigation Compose | Quản lý chuyển màn hình và nút Back | 4 tab và 16 màn hình | 1 |
-| kotlinx.serialization | Đổi qua lại giữa JSON và lớp Kotlin | Tham số điều hướng, dữ liệu từ điển | 1, 3 |
-| DataStore | Lưu vài giá trị đơn lẻ | Cài đặt | 1, dùng nhiều ở 6 |
 | Retrofit | Biến lời gọi mạng thành hàm Kotlin | Gọi FreeDictionaryAPI.com | 3 |
 
 ## Công cụ của Claude Code

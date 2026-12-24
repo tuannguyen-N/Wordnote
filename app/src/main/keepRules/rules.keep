@@ -10,3 +10,10 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# Keep every Kotlin standard library class in its original package.
+# With optimization.packageScope, R8 (AGP 9.5.3) repackaged
+# kotlin.sequences.SequencesKt___SequencesJvmKt but left its package-private
+# superclass in kotlin.sequences, so the release app crashed at launch with
+# IllegalAccessError. Shrinking, optimization and class renaming stay enabled.
+-keeppackagenames kotlin.**
