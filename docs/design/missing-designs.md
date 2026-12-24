@@ -1,5 +1,7 @@
 # Screens without a design
 
+> **24/12/2026:** every item below now has a draft in [design-v0.4.md](design-v0.4.md), waiting for the owner's review. This list closes when the draft is approved.
+
 Checked on 24/12/2026 against the screen list and special states in the [spec](../wordnote-spec.md) (sections 9.2 and 9.4) and the [mockups 0.3](mockups/index.html). The second mockup set, `mockups-taste`, covers no additional screens.
 
 Already designed: S-02, S-03, S-06, S-09, S-13, S-15, B-02, B-03.

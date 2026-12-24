@@ -1,0 +1,40 @@
+import * as K from './kit.mjs';
+import { deckHero } from './step1.mjs';
+const { ic, ib, pic, pic03, sys, gest, dock, subBar, chip, btn, over, cover } = K;
+
+/* S-01 */
+const steps = (n) => `<div role="progressbar" aria-label="Bước ${n} trong 3" aria-valuemin="1" aria-valuemax="3" aria-valuenow="${n}" style="display:flex;gap:6px;height:8px;padding:0 24px;margin:8px 0 12px">${[1, 2, 3].map((i) => `<i style="flex:0 0 32px;border-radius:4px;background:${i <= n ? 'var(--on)' : 'var(--high)'}"></i>`).join('')}</div>`;
+const page = (n, body, foot) => `${sys}${steps(n)}<main class="scroll" style="padding:0 24px 16px;display:flex;flex-direction:column">${body}</main><div class="foot">${foot}</div>${gest}`;
+const big = (t) => `<h1 style="font-size:2rem;line-height:1.2;letter-spacing:-.02em">${t}</h1>`;
+const s01a = (d) => page(1, `<div style="flex:1;min-height:180px;display:grid;place-items:center">${pic03('moon', d, 'width:100%;max-height:100%')}</div>${big('Lưu từ bạn gặp, ôn trước khi quên')}<p class="sub" style="margin-top:12px">Wordnote xếp lịch để mỗi từ quay lại đúng lúc. Mọi thứ nằm trên máy của bạn, không cần tài khoản.</p><div style="height:20px"></div>`, btn('Bắt đầu'));
+const s01b = page(2, `<div style="padding-top:20px">${big('Mỗi ngày học mấy từ mới?')}<p class="sub" style="margin-top:12px">Từ cũ đến hạn được ôn thêm, không tính vào số này.</p></div>
+<div style="flex:1;min-height:220px;display:grid;place-items:center"><div style="display:grid;place-content:center;justify-items:center;width:min(100%,264px);aspect-ratio:1;border-radius:50%;background:var(--lowest)"><span class="num" style="font-size:min(6.5rem,112px);line-height:1.1">10</span><span class="sub">từ mới mỗi ngày</span></div></div>
+<div role="radiogroup" aria-label="Số từ mới mỗi ngày" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(72px,5.2rem),1fr));gap:8px">${[5, 10, 15, 20].map((n) => `<button role="radio" aria-checked="${n === 10}" class="chip ${n === 10 ? 'sel' : ''}" style="min-height:56px;padding:8px 4px;border-radius:28px;font-size:1.0625rem">${n === 10 ? ic('check', 'sm') : ''}${n}</button>`).join('')}</div><p class="cap" style="text-align:center;margin-top:14px">Đổi lại được trong Cài đặt.</p>`, btn('Tiếp'));
+const D = [['borrow', 'mượn'], ['choose', 'chọn'], ['early', 'sớm'], ['forget', 'quên'], ['hungry', 'đói'], ['quiet', 'yên tĩnh']];
+const rows = (l) => l.map(([w, m]) => `<div class="pairrow"><b lang="en">${w}</b><span>${m}</span></div>`).join('');
+const s01c = page(3, `<div style="padding-top:20px">${big('Thử ôn ngay với bộ từ mẫu')}<p class="sub" style="margin-top:12px">20 từ thông dụng, có sẵn nghĩa tiếng Việt. Không thích thì xóa được.</p></div>
+<section class="card" style="padding:14px 20px 10px 14px;margin-top:28px"><div class="row">${cover('plant', 112)}<div class="grow"><h2>Bộ từ mẫu</h2><p class="sub">20 từ</p></div></div><div style="padding:10px 0 0 8px">${rows(D.slice(0, 4))}<p class="cap" style="padding:8px 0 10px">và 16 từ khác</p></div></section>`, btn('Thêm bộ từ mẫu') + btn('Bỏ qua, tôi tự thêm từ', 'text wide'));
+
+/* S-07 */
+const s07 = (added) => `${sys}${subBar('back', 'Quay lại')}<main class="scroll">${deckHero('plant', 'Bộ từ mẫu', added ? '20 từ, đã thêm' : '20 từ thông dụng', added ? `<p class="sub" style="margin-top:14px">Các từ này đã có trong từ vựng của bạn.</p>${btn('Mở bộ từ', 'tonal wide" style="margin-top:18px')}` : `<p class="sub" style="margin-top:14px">Bạn đã có 3 từ. Nghĩa và tiến độ của 3 từ đó giữ nguyên.</p>${btn('Thêm vào từ vựng', 'primary wide" style="margin-top:18px')}`)}
+<div class="sec" style="margin-top:14px"><h2>Xem trước</h2></div><div class="card" style="padding:10px 20px">${[...D, ['remember', 'nhớ'], ['weather', 'thời tiết']].map(([w, m], i) => `<div class="trio"><div class="pairrow"><b lang="en">${w}</b><span>${m}</span></div>${!added && [0, 4, 5].includes(i) ? `<span class="st" style="font-size:.8125rem">${ic('check', 'sm')}Đã có</span>` : ''}</div>`).join('')}</div></main>${dock('vocab')}`;
+
+/* S-16 */
+const set = (t, v, i = 'right') => `<button style="display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;text-align:left"><span class="grow">${t}</span><span style="display:flex;align-items:center;gap:6px;color:var(--on-var);text-align:right">${v}${i ? ic(i, 'sm') : ''}</span></button>`;
+const block = (t, body) => `<h2 style="font-size:1.0625rem;margin:18px 0 8px">${t}</h2><section class="card" style="border-radius:24px;padding:4px 14px 4px 20px">${body}</section>`;
+const theme = `<div role="radiogroup" aria-label="Giao diện" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 6px 10px 0">${[['phone', 'Theo máy', 1], ['sun', 'Sáng'], ['moon', 'Tối']].map(([i, t, on]) => `<button role="radio" aria-checked="${!!on}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;padding:8px 4px;border-radius:18px;font-size:.9375rem;font-weight:${on ? 600 : 500};background:var(${on ? '--high' : '--container'})">${ic(on ? 'check' : i)}${t}</button>`).join('')}</div>`;
+const s16 = `${sys}${subBar('back', 'Quay lại', 'Cài đặt')}<main class="scroll">${block('Học tập', set('Từ mới mỗi ngày', '10'))}${block('Pomodoro', set('Tập trung', '25 phút') + set('Nghỉ ngắn', '5 phút') + set('Nghỉ dài', '15 phút') + set('Nghỉ dài sau', '4 chặng'))}${block('Giao diện', theme)}${block('Thông tin', set('Nguồn dữ liệu từ điển', '') + set('Chính sách quyền riêng tư', '', 'link') + set('Phiên bản', '1.0', ''))}</main>${gest}`;
+const pickRow = (t, on) => `<button role="radio" aria-checked="${!!on}" style="display:flex;align-items:center;gap:14px;width:100%;min-height:52px;text-align:left;font-weight:${on ? 600 : 400}"><span class="radio ${on ? 'on' : ''}"></span>${t}</button>`;
+const s16pick = over(s16, `<section class="dlg" role="dialog" aria-modal="true"><h2>Từ mới mỗi ngày</h2><p>Áp dụng ngay cho lượt ôn hôm nay.</p><div role="radiogroup" style="margin-top:12px">${pickRow('5 từ')}${pickRow('10 từ', 1)}${pickRow('15 từ')}${pickRow('20 từ')}</div><div class="acts" style="margin-top:12px">${btn('Xong')}</div></section>`);
+const s16src = `${sys}${subBar('back', 'Quay lại', 'Nguồn dữ liệu từ điển')}<main class="scroll"><p>Định nghĩa, phiên âm và nghĩa tiếng Việt lấy từ FreeDictionaryAPI.com, dựa trên dữ liệu của Wiktionary.</p><section class="card" style="border-radius:24px;padding:4px 14px 4px 20px;margin-top:20px">${set('FreeDictionaryAPI.com', '', 'link')}${set('Wiktionary', '', 'link')}${set('Giấy phép CC BY-SA 4.0', '', 'link')}</section><h2 style="font-size:1.0625rem;margin:28px 0 6px">Khi bạn tra từ</h2><p class="sub">Wordnote chỉ gửi đi từ bạn tra. Bài đọc, ghi chú và tiến độ học không rời khỏi máy.</p><h2 style="font-size:1.0625rem;margin:24px 0 6px">Nội dung khác</h2><p class="sub">Bài đọc trong thư viện, bộ từ mẫu và tranh minh họa do Wordnote tự soạn. Font Be Vietnam Pro và Noto Sans dùng giấy phép OFL.</p></main>${gest}`;
+
+export default [
+  ['s01-gioi-thieu', 'S-01 Khởi đầu, bước 1', s01a, 'Một ý, một nút. Nói rõ dữ liệu nằm trên máy và không cần tài khoản.'],
+  ['s01-so-tu-moi', 'S-01 Khởi đầu, bước 2', s01b, 'Con số lớn trong vòng tròn, giống mặt trước Flashcard. Nói trước là từ cũ ôn riêng, để không bất ngờ khi số từ mỗi ngày nhiều hơn.'],
+  ['s01-bo-mau', 'S-01 Khởi đầu, bước 3', s01c, 'Cho xem vài từ thật trước khi chọn. "Bỏ qua" luôn thấy được.'],
+  ['s07-bo-tu-mau', 'S-07 Bộ từ mẫu', s07(false), 'Dùng lại thẻ đầu trang của Chi tiết bộ. Đánh dấu từ bạn đã có và nói rõ chúng được giữ nguyên (FL-07).'],
+  ['s07-da-them', 'S-07 Đã thêm', s07(true), 'Nút đổi thành "Mở bộ từ" để không thêm hai lần.'],
+  ['s16-cai-dat', 'S-16 Cài đặt', s16, 'Bốn nhóm vừa một màn hình. Giá trị hiện tại nằm ngay trên dòng.'],
+  ['s16-chon-so', 'S-16 Chọn giá trị', s16pick, 'Một kiểu hộp chọn cho mọi con số. Với Pomodoro, câu phụ là "Áp dụng từ chặng kế tiếp" (BR-50).'],
+  ['s16-nguon-du-lieu', 'S-16 Nguồn dữ liệu', s16src, 'Ghi công nguồn, giấy phép và nói rõ app gửi gì ra ngoài.'],
+];
