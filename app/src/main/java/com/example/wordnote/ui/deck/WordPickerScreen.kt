@@ -49,6 +49,7 @@ import com.example.wordnote.ui.component.ConfirmDialog
 import com.example.wordnote.ui.component.DelayedContent
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.FilterChip
+import com.example.wordnote.ui.component.HeightAware
 import com.example.wordnote.ui.component.PrimaryButton
 import com.example.wordnote.ui.component.ReadError
 import com.example.wordnote.ui.component.ScreenHeader
@@ -104,7 +105,7 @@ fun WordPickerScreen(
     var searchText by rememberSaveable { mutableStateOf(state.search) }
     val content = state.content
 
-    Column(modifier.fillMaxSize()) {
+    val header = @Composable {
         ScreenHeader(
             navigationIcon = WordnoteIcons.Close,
             navigationDescription = stringResource(R.string.close),
@@ -115,36 +116,48 @@ fun WordPickerScreen(
                 null
             },
         )
-        when (content) {
-            WordPickerContent.Loading -> DelayedContent {
-                WordListSkeleton(Modifier.loadingSemantics())
-            }
+    }
 
-            WordPickerContent.LoadFailed ->
-                ReadError(stringResource(R.string.vocabulary_error_title), onRetry)
+    HeightAware(modifier) { pinned ->
+        Column(Modifier.fillMaxSize()) {
+            val hasList = content is WordPickerContent.Loaded && !content.hasNoWords
+            if (!hasList || pinned.header) header()
+            when (content) {
+                WordPickerContent.Loading -> DelayedContent {
+                    WordListSkeleton(Modifier.loadingSemantics())
+                }
 
-            WordPickerContent.NotFound ->
-                EmptyState(title = stringResource(R.string.deck_not_found))
+                WordPickerContent.LoadFailed ->
+                    ReadError(stringResource(R.string.vocabulary_error_title), onRetry)
 
-            is WordPickerContent.Loaded -> if (content.hasNoWords) {
-                EmptyState(
-                    title = stringResource(R.string.nothing_to_pick_title),
-                    message = stringResource(R.string.nothing_to_pick_message),
-                )
-            } else {
-                Words(
-                    content = content,
-                    query = searchText,
-                    filter = state.filter,
-                    onQueryChange = {
-                        searchText = it
-                        onSearchChange(it)
-                    },
-                    onFilterChange = onFilterChange,
-                    onCheckedChange = onCheckedChange,
-                    modifier = Modifier.weight(1f),
-                )
-                SaveBar(content, state.isSaving, state.saveFailed, onSave)
+                WordPickerContent.NotFound ->
+                    EmptyState(title = stringResource(R.string.deck_not_found))
+
+                is WordPickerContent.Loaded -> if (content.hasNoWords) {
+                    EmptyState(
+                        title = stringResource(R.string.nothing_to_pick_title),
+                        message = stringResource(R.string.nothing_to_pick_message),
+                    )
+                } else {
+                    val saveBar = @Composable {
+                        SaveBar(content, state.isSaving, state.saveFailed, onSave)
+                    }
+                    Words(
+                        content = content,
+                        query = searchText,
+                        filter = state.filter,
+                        onQueryChange = {
+                            searchText = it
+                            onSearchChange(it)
+                        },
+                        onFilterChange = onFilterChange,
+                        onCheckedChange = onCheckedChange,
+                        header = header.takeUnless { pinned.header },
+                        footer = saveBar.takeUnless { pinned.footer },
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (pinned.footer) saveBar()
+                }
             }
         }
     }
@@ -170,13 +183,16 @@ private fun Words(
     onQueryChange: (String) -> Unit,
     onFilterChange: (PickerFilter) -> Unit,
     onCheckedChange: (wordId: String, checked: Boolean) -> Unit,
+    header: (@Composable () -> Unit)?,
+    footer: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val focusManager = LocalFocusManager.current
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(bottom = Spacing.m),
+        contentPadding = PaddingValues(bottom = if (footer == null) Spacing.m else 0.dp),
     ) {
+        if (header != null) item(key = "header") { header() }
         item(key = "search") {
             SearchField(
                 query = query,
@@ -226,6 +242,7 @@ private fun Words(
                     .padding(top = if (isFirst) 6.dp else 0.dp, bottom = if (isLast) 6.dp else 0.dp),
             )
         }
+        if (footer != null) item(key = "footer") { footer() }
     }
 }
 

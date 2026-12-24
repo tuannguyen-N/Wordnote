@@ -4,16 +4,17 @@
 |---|---|
 | Kết luận | Đạt điều kiện hoàn thành, chờ bạn nghiệm thu |
 | Điều kiện trong tài liệu | Lưu, tìm, sửa và xóa được từ và bộ từ khi không có mạng |
-| Kiểm tra cuối bước | 62 unit test và 30 test trên máy ảo đều qua. Lint 0 lỗi, 16 cảnh báo. Bản release mở được, lưu được từ và giữ được sau khi tắt hẳn |
+| Kiểm tra cuối bước | 72 unit test và 32 test trên máy ảo đều qua. Lint 0 lỗi, 15 cảnh báo. Bản release mở được, lưu được từ và giữ được sau khi tắt hẳn |
+| Thiết kế | Các màn hình đã làm lại theo thiết kế 0.4 (T1-10 đến T1-14) |
 
 ## App làm được gì
 
-| Từ vựng | Chi tiết bộ, giao diện tối | Chi tiết từ | Sửa từ |
+| Chi tiết bộ | Chọn từ cho bộ | Chi tiết từ, giao diện tối | Sửa từ |
 |---|---|---|---|
-| ![Từ vựng](images/step-1/s03-light.png) | ![Bộ từ](images/step-1/s04-dark.png) | ![Chi tiết từ](images/step-1/s05-light.png) | ![Sửa từ](images/step-1/s06-edit-light.png) |
+| ![Chi tiết bộ](images/T1-12/chi-tiet-bo.png) | ![Chọn từ](images/T1-12/chon-tu.png) | ![Chi tiết từ](images/T1-13/chi-tiet-tu-toi.png) | ![Sửa từ](images/T1-13/sua-tu.png) |
 
 - Thêm, sửa, xem, xóa từ, có Hoàn tác. Từ trùng được phát hiện.
-- Tạo, đổi tên, xóa bộ từ. Một từ nằm được trong nhiều bộ.
+- Tạo, đổi tên, xóa bộ từ. Một từ nằm được trong nhiều bộ. Thêm và bỏ từ của bộ trên một màn hình.
 - Tìm theo từ hoặc nghĩa, lọc theo trạng thái và theo từ thiếu nghĩa.
 - Giao diện sáng và tối.
 
@@ -68,18 +69,19 @@ Muốn sửa gì thì tìm ở đâu:
 | Database cần lên phiên bản 2 để có cột cho lịch ôn | Bước 2 |
 | Chỉ hoàn tác được từ xóa sau cùng | Khi bạn thấy cần |
 | Từ trùng khi thêm từ một bộ không tự vào bộ đó | Khi bạn thấy cần |
-| Ba chỗ chưa đẹp ở chữ to 200%, xem [T1-09](T1-09.md) | Bước 6 |
+| "Luyện bộ này" ở Chi tiết bộ chưa có | Bước 2 |
+| Khi chưa có từ và chưa có bộ, chỉ tạo được bộ từ màn hình Thêm từ | Khi bạn thấy cần |
 | Font phiên âm nặng 2 MB, có thể cắt bớt | Bước 6 |
 | Chưa nghe thử bằng TalkBack thật | Bước 6 |
 
 ## Bạn tự thử
 
 1. Tắt mạng rồi mở app.
-2. Ở tab Từ vựng, tạo bộ "Du lịch".
-3. Mở bộ, bấm + và thêm `itinerary`, nghĩa "lịch trình chuyến đi".
+2. Ở tab Từ vựng, thêm một từ. Ngay trong màn hình đó, bấm "Bộ mới" và tạo bộ "Du lịch".
+3. Mở bộ, bấm + và thêm `itinerary`, nghĩa "lịch trình chuyến đi". Sau đó thử "Thêm, bỏ từ".
 4. Thêm lại `Itinerary` để thấy app báo trùng.
 5. Tìm bằng nghĩa: gõ "lịch".
 6. Xóa từ, bấm Hoàn tác.
 7. Tắt hẳn app rồi mở lại. Mọi thứ phải còn nguyên.
 
-Từng việc: [T1-01](T1-01.md), [T1-02](T1-02.md), [T1-03](T1-03.md), [T1-04](T1-04.md), [T1-05](T1-05.md), [T1-06](T1-06.md), [T1-07](T1-07.md), [T1-08](T1-08.md), [T1-09](T1-09.md).
+Từng việc: [T1-01](T1-01.md), [T1-02](T1-02.md), [T1-03](T1-03.md), [T1-04](T1-04.md), [T1-05](T1-05.md), [T1-06](T1-06.md), [T1-07](T1-07.md), [T1-08](T1-08.md), [T1-09](T1-09.md), [T1-10](T1-10.md), [T1-11](T1-11.md), [T1-12](T1-12.md), [T1-13](T1-13.md), [T1-14](T1-14.md).

@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -45,6 +47,7 @@ import com.example.wordnote.ui.component.DeckChip
 import com.example.wordnote.ui.component.DeckNameDialog
 import com.example.wordnote.ui.component.DelayedContent
 import com.example.wordnote.ui.component.EmptyState
+import com.example.wordnote.ui.component.HeightAware
 import com.example.wordnote.ui.component.PrimaryButton
 import com.example.wordnote.ui.component.ReadError
 import com.example.wordnote.ui.component.ScreenHeader
@@ -123,27 +126,43 @@ fun WordEditScreen(
     meaningActions: MeaningActions = MeaningActions(),
     onFocusHandled: () -> Unit = {},
 ) {
-    Column(modifier.fillMaxSize()) {
+    val header = @Composable {
         ScreenHeader(
             navigationIcon = WordnoteIcons.Close,
             navigationDescription = stringResource(R.string.close),
             onNavigate = onClose,
             title = stringResource(if (state.isEditing) R.string.edit_word else R.string.add_word),
         )
-        when (val content = state.content) {
-            WordEditContent.Loading -> DelayedContent {
-                WordListSkeleton(Modifier.loadingSemantics())
-            }
+    }
+    val saveBar = @Composable { SaveBar(state, onSave) }
 
-            WordEditContent.LoadFailed ->
-                ReadError(stringResource(R.string.word_load_failed), onRetry)
+    HeightAware(modifier) { pinned ->
+        Column(Modifier.fillMaxSize()) {
+            val content = state.content
+            if (content !is WordEditContent.Editing || pinned.header) header()
+            when (content) {
+                WordEditContent.Loading -> DelayedContent {
+                    WordListSkeleton(Modifier.loadingSemantics())
+                }
 
-            WordEditContent.NotFound ->
-                EmptyState(title = stringResource(R.string.word_not_found))
+                WordEditContent.LoadFailed ->
+                    ReadError(stringResource(R.string.word_load_failed), onRetry)
 
-            is WordEditContent.Editing -> {
-                Form(content, onFormChange, onNewDeck, meaningActions, onFocusHandled)
-                SaveBar(state, onSave)
+                WordEditContent.NotFound ->
+                    EmptyState(title = stringResource(R.string.word_not_found))
+
+                is WordEditContent.Editing -> {
+                    Form(
+                        content = content,
+                        onFormChange = onFormChange,
+                        onNewDeck = onNewDeck,
+                        meaningActions = meaningActions,
+                        onFocusHandled = onFocusHandled,
+                        header = header.takeUnless { pinned.header },
+                        footer = saveBar.takeUnless { pinned.footer },
+                    )
+                    if (pinned.footer) saveBar()
+                }
             }
         }
     }
@@ -187,10 +206,13 @@ private fun ColumnScope.Form(
     onNewDeck: () -> Unit,
     meaningActions: MeaningActions,
     onFocusHandled: () -> Unit,
+    header: (@Composable () -> Unit)?,
+    footer: (@Composable () -> Unit)?,
 ) {
     val form = content.form
     val scrollState = rememberScrollState()
     val vietnameseFocus = remember { FocusRequester() }
+    var formTop by remember { mutableIntStateOf(0) }
     var decksTop by remember { mutableStateOf<Int?>(null) }
     val keyboard = LocalSoftwareKeyboardController.current
 
@@ -202,7 +224,9 @@ private fun ColumnScope.Form(
             }
 
             WordEditFocus.Decks ->
-                scrollState.scrollTo(snapshotFlow { decksTop }.filterNotNull().first())
+                scrollState.scrollTo(
+                    formTop + snapshotFlow { decksTop }.filterNotNull().first(),
+                )
 
             null -> return@LaunchedEffect
         }
@@ -212,51 +236,58 @@ private fun ColumnScope.Form(
     Column(
         Modifier
             .weight(1f)
-            .verticalScroll(scrollState)
-            .padding(horizontal = Spacing.screen)
-            .padding(bottom = Spacing.xl),
+            .verticalScroll(scrollState),
     ) {
-        FormField(
-            value = form.text,
-            onValueChange = { text -> onFormChange { it.copy(text = text) } },
-            label = stringResource(R.string.field_word),
-            textStyle = WordnoteTextStyles.headwordInput,
-            keyboardOptions = englishKeyboard(KeyboardCapitalization.None),
-        )
-        SectionHeader(
-            title = stringResource(R.string.meanings_section),
-            modifier = Modifier.padding(vertical = Spacing.s),
-        )
-        Meanings(content, onFormChange, meaningActions, vietnameseFocus)
-        SecondaryButton(
-            text = stringResource(R.string.add_meaning),
-            onClick = meaningActions.onAdd,
-            modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
-            icon = WordnoteIcons.Add,
-        )
-        Decks(
-            content = content,
-            onFormChange = onFormChange,
-            onNewDeck = onNewDeck,
-            modifier = Modifier.onPlaced { decksTop = it.positionInParent().y.toInt() },
-        )
-        FormField(
-            value = form.ipa,
-            onValueChange = { ipa -> onFormChange { it.copy(ipa = ipa) } },
-            label = stringResource(R.string.field_phonetic),
-            placeholder = stringResource(R.string.field_phonetic_hint),
-            modifier = Modifier.padding(top = Spacing.xl),
-            textStyle = WordnoteTextStyles.phonetic,
-            keyboardOptions = englishKeyboard(KeyboardCapitalization.None),
-        )
-        FormField(
-            value = form.note,
-            onValueChange = { note -> onFormChange { it.copy(note = note) } },
-            label = stringResource(R.string.field_note),
-            placeholder = stringResource(R.string.field_note_hint),
-            modifier = Modifier.padding(top = Spacing.screen),
-            singleLine = false,
-        )
+        header?.invoke()
+        Column(
+            Modifier
+                .onPlaced { formTop = it.positionInParent().y.toInt() }
+                .padding(horizontal = Spacing.screen)
+                .padding(bottom = if (footer == null) Spacing.xl else 0.dp),
+        ) {
+            FormField(
+                value = form.text,
+                onValueChange = { text -> onFormChange { it.copy(text = text) } },
+                label = stringResource(R.string.field_word),
+                textStyle = WordnoteTextStyles.headwordInput,
+                keyboardOptions = englishKeyboard(KeyboardCapitalization.None),
+            )
+            SectionHeader(
+                title = stringResource(R.string.meanings_section),
+                modifier = Modifier.padding(vertical = Spacing.s),
+            )
+            Meanings(content, onFormChange, meaningActions, vietnameseFocus)
+            SecondaryButton(
+                text = stringResource(R.string.add_meaning),
+                onClick = meaningActions.onAdd,
+                modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
+                icon = WordnoteIcons.Add,
+            )
+            Decks(
+                content = content,
+                onFormChange = onFormChange,
+                onNewDeck = onNewDeck,
+                modifier = Modifier.onPlaced { decksTop = it.positionInParent().y.toInt() },
+            )
+            FormField(
+                value = form.ipa,
+                onValueChange = { ipa -> onFormChange { it.copy(ipa = ipa) } },
+                label = stringResource(R.string.field_phonetic),
+                placeholder = stringResource(R.string.field_phonetic_hint),
+                modifier = Modifier.padding(top = Spacing.xl),
+                textStyle = WordnoteTextStyles.phonetic,
+                keyboardOptions = englishKeyboard(KeyboardCapitalization.None),
+            )
+            FormField(
+                value = form.note,
+                onValueChange = { note -> onFormChange { it.copy(note = note) } },
+                label = stringResource(R.string.field_note),
+                placeholder = stringResource(R.string.field_note_hint),
+                modifier = Modifier.padding(top = Spacing.screen),
+                singleLine = false,
+            )
+        }
+        footer?.invoke()
     }
 }
 
