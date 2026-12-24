@@ -1,0 +1,108 @@
+package com.example.wordnote.ui.component
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.dp
+import com.example.wordnote.R
+import com.example.wordnote.ui.theme.Spacing
+
+/**
+ * A word in a list: the word, its status and the Vietnamese meaning of its primary meaning.
+ *
+ * When `vietnameseMeaning` is blank the row says why: "Chưa có nghĩa tiếng Việt" if there is an
+ * English definition, "Thiếu nghĩa" if there is neither (BR-02).
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun WordRow(
+    word: String,
+    status: WordStatus,
+    vietnameseMeaning: String?,
+    hasEnglishDefinition: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 72.dp)
+            .padding(horizontal = Spacing.screen, vertical = 11.dp),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(englishText(word), style = MaterialTheme.typography.titleMedium)
+            StatusLabel(status)
+        }
+        if (!vietnameseMeaning.isNullOrBlank()) {
+            Text(
+                text = vietnameseMeaning,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            MissingMeaningNote(
+                text = stringResource(
+                    if (hasEnglishDefinition) {
+                        R.string.missing_vietnamese
+                    } else {
+                        R.string.missing_meaning
+                    },
+                ),
+            )
+        }
+    }
+}
+
+/** Marks text as English so that TalkBack reads it with an English voice. */
+internal fun englishText(text: String): AnnotatedString = buildAnnotatedString {
+    withStyle(SpanStyle(localeList = LocaleList("en"))) { append(text) }
+}
+
+@Composable
+private fun WordRowSamples() {
+    Column(Modifier.wordnoteCard().padding(vertical = 6.dp)) {
+        WordRow("reluctant", WordStatus.Learning, "miễn cưỡng", true, {})
+        WordRow("happy", WordStatus.Mastered, "mừng, vui, hạnh phúc", true, {})
+        WordRow("curious", WordStatus.New, null, true, {})
+        WordRow("narrow", WordStatus.New, null, false, {})
+        WordRow(
+            word = "pneumonoultramicroscopicsilicovolcanoconiosis",
+            status = WordStatus.Learning,
+            vietnameseMeaning = "một bệnh phổi do hít phải bụi silic rất mịn từ núi lửa",
+            hasEnglishDefinition = true,
+            onClick = {},
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+private fun WordRowPreview() = ComponentPreview { WordRowSamples() }
+
+@Preview(fontScale = 2f, widthDp = 360)
+@Composable
+private fun WordRowLargeTextPreview() = ComponentPreview { WordRowSamples() }

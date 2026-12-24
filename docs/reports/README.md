@@ -4,6 +4,7 @@
 
 | Báo cáo | Nội dung | Ngày | Kết luận |
 |---|---|---|---|
+| [T1-04](T1-04.md) | Màu, font và thành phần giao diện dùng chung | 24/12/2026 | Xong |
 | [T1-02](T1-02.md) | Mô hình và interface cho từ, nghĩa, bộ từ | 24/12/2026 | Xong |
 | [T1-01](T1-01.md) | Thêm Room, Hilt, Navigation, DataStore, serialization | 24/12/2026 | Xong |
 | [step-0](step-0.md) | Thiết lập quy trình, agent và tài liệu | 24/12/2026 | Xong |

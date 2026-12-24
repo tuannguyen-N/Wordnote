@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The OFL licence texts ship with the fonts, so resource shrinking must not remove them. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/ofl_be_vietnam_pro,@raw/ofl_noto_sans" />
