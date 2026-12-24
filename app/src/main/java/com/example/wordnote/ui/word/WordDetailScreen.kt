@@ -42,7 +42,7 @@ import com.example.wordnote.ui.component.LabelChip
 import com.example.wordnote.ui.component.MeaningCard
 import com.example.wordnote.ui.component.MenuAction
 import com.example.wordnote.ui.component.OverflowMenu
-import com.example.wordnote.ui.component.PrimaryButton
+import com.example.wordnote.ui.component.ReadError
 import com.example.wordnote.ui.component.ScreenHeader
 import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.StatusLabel
@@ -105,9 +105,7 @@ fun WordDetailScreen(
             ) { CircularProgressIndicator() }
 
             WordDetailContent.LoadFailed ->
-                EmptyState(title = stringResource(R.string.word_load_failed)) {
-                    PrimaryButton(stringResource(R.string.retry), onRetry)
-                }
+                ReadError(stringResource(R.string.word_load_failed), onRetry)
 
             WordDetailContent.NotFound ->
                 EmptyState(title = stringResource(R.string.word_not_found))

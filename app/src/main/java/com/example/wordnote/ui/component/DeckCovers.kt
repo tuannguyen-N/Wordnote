@@ -2,10 +2,7 @@ package com.example.wordnote.ui.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.addPathNodes
-import androidx.compose.ui.unit.dp
 import com.example.wordnote.ui.theme.WordnoteTheme
 
 
@@ -13,26 +10,10 @@ import com.example.wordnote.ui.theme.WordnoteTheme
 internal fun deckCover(deckId: String): ImageVector {
     val colors = WordnoteTheme.colors
     return remember(deckId, colors) {
-        val builder = ImageVector.Builder(
-            name = "DeckCover",
-            defaultWidth = 100.dp,
-            defaultHeight = 84.dp,
-            viewportWidth = 100f,
-            viewportHeight = 84f,
-        )
-        DeckCovers.all[deckId.hashCode().mod(DeckCovers.all.size)].forEach { (ink, pathData) ->
-            val color = when (ink) {
-                Ink.Ink -> colors.ink
-                Ink.Paper -> colors.paper
-                Ink.Shade -> colors.shade
-            }
-            builder.addPath(pathData = addPathNodes(pathData), fill = SolidColor(color))
-        }
-        builder.build()
+        val paths = DeckCovers.all[deckId.hashCode().mod(DeckCovers.all.size)]
+        Drawing(width = 100f, height = 84f, paths = paths).toImageVector("DeckCover", colors)
     }
 }
-
-private enum class Ink { Ink, Paper, Shade }
 
 private object DeckCovers {
     private val paperPlane = listOf(

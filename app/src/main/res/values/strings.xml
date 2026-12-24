@@ -35,13 +35,18 @@
     <string name="filter_all">Tất cả</string>
     <string name="filter_missing_vietnamese">Chưa có nghĩa Việt</string>
     <string name="vocabulary_empty_title">Chưa có từ nào</string>
-    <string name="vocabulary_empty_message">Lưu từ đầu tiên của bạn.</string>
+    <string name="vocabulary_empty_message">Gặp từ mới ở đâu thì lưu lại ở đây.</string>
     <string name="search_empty_title">Không tìm thấy từ nào</string>
     <string name="filter_empty_title">Không có từ nào trong mục này</string>
+    <string name="search_word_empty_title">Không tìm thấy “%1$s”</string>
+    <string name="search_empty_message">Từ này chưa có trong từ vựng của bạn.</string>
+    <string name="search_empty_filtered_message">Không có từ nào khớp trong bộ lọc đang chọn.</string>
     <string name="add_typed_word">Thêm “%1$s”</string>
     <string name="clear_filter">Bỏ bộ lọc</string>
     <string name="vocabulary_error_title">Không đọc được danh sách từ</string>
     <string name="retry">Thử lại</string>
+    <string name="read_error_message">Hãy thử lại. Nếu vẫn lỗi, đóng ứng dụng rồi mở lại.</string>
+    <string name="loading">Đang tải</string>
 
     <string name="save_word">Lưu từ</string>
     <string name="field_word">Từ tiếng Anh</string>
@@ -72,9 +77,10 @@
     <string name="discard_message">Những gì bạn vừa nhập sẽ không được lưu.</string>
     <string name="discard_confirm">Bỏ thay đổi</string>
     <string name="keep_editing">Sửa tiếp</string>
-    <string name="duplicate_title">Từ này đã được lưu</string>
-    <string name="duplicate_message">“%1$s” đã có trong từ vựng. Nếu mở từ đã lưu, những gì bạn vừa nhập sẽ không được lưu.</string>
+    <string name="duplicate_title">Bạn đã lưu từ này</string>
+    <string name="duplicate_message">Mở từ đã lưu để thêm nghĩa hoặc bộ. Phần bạn vừa nhập sẽ không được giữ.</string>
     <string name="duplicate_open">Mở từ đã lưu</string>
+    <string name="duplicate_back">Quay lại sửa</string>
 
     <string name="delete_word">Xóa từ</string>
     <string name="delete_failed">Không xóa được. Hãy thử lại.</string>
@@ -88,7 +94,6 @@
 
     <string name="cancel">Hủy</string>
     <string name="save">Lưu</string>
-    <string name="create">Tạo</string>
     <string name="new_deck">Bộ mới</string>
     <string name="no_decks">Chưa có bộ từ nào</string>
     <string name="deck_name">Tên bộ từ</string>
@@ -96,7 +101,10 @@
     <string name="rename_deck">Đổi tên bộ</string>
     <string name="delete_deck">Xóa bộ</string>
     <string name="delete_deck_title">Xóa bộ “%1$s”?</string>
-    <string name="delete_deck_message">Từ trong bộ vẫn được giữ lại.</string>
+    <string name="delete_empty_deck_message">Bộ này chưa có từ nào. Từ vựng của bạn không đổi.</string>
+    <plurals name="delete_deck_message">
+        <item quantity="other">%d từ trong bộ vẫn được giữ lại trong từ vựng.</item>
+    </plurals>
     <string name="deck_load_failed">Không đọc được bộ từ này</string>
     <string name="deck_not_found">Bộ từ này không còn nữa</string>
     <string name="empty_deck_title">Bộ này chưa có từ</string>

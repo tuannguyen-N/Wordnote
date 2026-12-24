@@ -1,6 +1,7 @@
 package com.example.wordnote.ui.word
 
 import com.example.wordnote.ui.deck.DeckNameState
+import com.example.wordnote.ui.vocabulary.WordItem
 
 data class DeckOption(val id: String, val name: String)
 
@@ -17,7 +18,11 @@ sealed interface WordEditContent {
 sealed interface WordEditDialog {
     data object Discard : WordEditDialog
 
-    data class Duplicate(val existingWordId: String, val word: String) : WordEditDialog
+    data class Duplicate(
+        val existingWordId: String,
+        val word: String,
+        val saved: WordItem? = null,
+    ) : WordEditDialog
 }
 
 enum class SaveError { Failed, WordGone }

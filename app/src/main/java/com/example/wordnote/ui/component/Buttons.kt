@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -44,9 +45,11 @@ fun PrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    icon: ImageVector? = null,
 ) {
     FilledButton(
         text = text,
+        icon = icon,
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
@@ -151,6 +154,7 @@ private fun FilledButton(
     modifier: Modifier,
     enabled: Boolean,
     colors: ButtonColors,
+    icon: ImageVector? = null,
 ) {
     Button(
         onClick = onClick,
@@ -160,6 +164,9 @@ private fun FilledButton(
         colors = colors,
         contentPadding = PaddingValues(horizontal = Spacing.xl, vertical = Spacing.m),
     ) {
+        if (icon != null) {
+            Icon(icon, contentDescription = null, Modifier.padding(end = Spacing.s))
+        }
         Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
     }
 }

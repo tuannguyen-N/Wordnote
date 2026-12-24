@@ -35,6 +35,7 @@ import com.example.wordnote.R
 import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.PrimaryButton
+import com.example.wordnote.ui.component.ReadError
 import com.example.wordnote.ui.component.ScreenHeader
 import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.SearchField
@@ -91,9 +92,7 @@ fun WordPickerScreen(
             ) { CircularProgressIndicator() }
 
             WordPickerContent.LoadFailed ->
-                EmptyState(title = stringResource(R.string.vocabulary_error_title)) {
-                    PrimaryButton(stringResource(R.string.retry), onRetry)
-                }
+                ReadError(stringResource(R.string.vocabulary_error_title), onRetry)
 
             is WordPickerContent.Loaded -> if (content.nothingToAdd) {
                 EmptyState(title = stringResource(R.string.nothing_to_pick))

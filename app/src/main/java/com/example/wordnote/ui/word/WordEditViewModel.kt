@@ -7,6 +7,7 @@ import com.example.wordnote.domain.model.SaveWordResult
 import com.example.wordnote.domain.repository.DeckRepository
 import com.example.wordnote.domain.repository.WordRepository
 import com.example.wordnote.ui.deck.DeckNameController
+import com.example.wordnote.ui.vocabulary.toItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -129,17 +130,28 @@ class WordEditViewModel @Inject constructor(
             }
             when (result) {
                 is SaveWordResult.Saved -> close(WordEditExit.Close)
-                is SaveWordResult.Duplicate -> status.update {
-                    it.copy(
-                        isSaving = false,
-                        dialog = WordEditDialog.Duplicate(result.existingWordId, form.text.trim()),
-                    )
-                }
+                is SaveWordResult.Duplicate -> showDuplicate(result.existingWordId, form.text.trim())
 
                 SaveWordResult.BlankText -> status.update { it.copy(isSaving = false) }
                 SaveWordResult.NotFound -> fail(SaveError.WordGone)
                 null -> fail(SaveError.Failed)
             }
+        }
+    }
+
+    private suspend fun showDuplicate(existingWordId: String, word: String) {
+        val saved = try {
+            wordRepository.observeWord(existingWordId).first()?.word?.toItem()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            null
+        }
+        status.update {
+            it.copy(
+                isSaving = false,
+                dialog = WordEditDialog.Duplicate(existingWordId, word, saved),
+            )
         }
     }
 

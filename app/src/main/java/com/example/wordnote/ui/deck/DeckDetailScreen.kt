@@ -43,6 +43,7 @@ import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.MenuAction
 import com.example.wordnote.ui.component.OverflowMenu
 import com.example.wordnote.ui.component.PrimaryButton
+import com.example.wordnote.ui.component.ReadError
 import com.example.wordnote.ui.component.ScreenHeader
 import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.SecondaryButton
@@ -132,9 +133,7 @@ fun DeckDetailScreen(
                 ) { CircularProgressIndicator() }
 
                 DeckDetailContent.LoadFailed ->
-                    EmptyState(title = stringResource(R.string.deck_load_failed)) {
-                        PrimaryButton(stringResource(R.string.retry), onRetry)
-                    }
+                    ReadError(stringResource(R.string.deck_load_failed), onRetry)
 
                 DeckDetailContent.NotFound ->
                     EmptyState(title = stringResource(R.string.deck_not_found))
@@ -160,21 +159,30 @@ fun DeckDetailScreen(
     }
 
     when (val dialog = state.dialog) {
-        DeckDialog.Delete -> ConfirmDialog(
-            title = stringResource(R.string.delete_deck_title, loaded?.name.orEmpty()),
-            message = stringResource(R.string.delete_deck_message),
-            confirmLabel = stringResource(R.string.delete_deck),
-            onConfirm = onConfirmDelete,
-            dismissLabel = stringResource(R.string.cancel),
-            onDismiss = onDismissDialog,
-        )
+        DeckDialog.Delete -> {
+            val count = loaded?.words?.size ?: 0
+            ConfirmDialog(
+                title = stringResource(R.string.delete_deck_title, loaded?.name.orEmpty()),
+                message = if (count == 0) {
+                    stringResource(R.string.delete_empty_deck_message)
+                } else {
+                    pluralStringResource(R.plurals.delete_deck_message, count, count)
+                },
+                primaryLabel = stringResource(R.string.delete_deck),
+                onPrimary = onConfirmDelete,
+                secondaryLabel = stringResource(R.string.cancel),
+                onSecondary = onDismissDialog,
+                onDismiss = onDismissDialog,
+            )
+        }
 
         is DeckDialog.RemoveWord -> ConfirmDialog(
             title = stringResource(R.string.remove_from_deck_title),
             message = stringResource(R.string.remove_from_deck_message, dialog.word),
-            confirmLabel = stringResource(R.string.remove_from_deck),
-            onConfirm = onConfirmRemove,
-            dismissLabel = stringResource(R.string.cancel),
+            primaryLabel = stringResource(R.string.remove_from_deck),
+            onPrimary = onConfirmRemove,
+            secondaryLabel = stringResource(R.string.cancel),
+            onSecondary = onDismissDialog,
             onDismiss = onDismissDialog,
         )
 
@@ -184,7 +192,6 @@ fun DeckDetailScreen(
     state.rename?.let {
         DeckNameDialog(
             title = stringResource(R.string.rename_deck),
-            confirmLabel = stringResource(R.string.save),
             onConfirm = onConfirmRename,
             onDismiss = onDismissRename,
             initialName = loaded?.name.orEmpty(),

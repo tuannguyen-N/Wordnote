@@ -107,6 +107,33 @@ class WordEditViewModelTest : ViewModelTestBase() {
     }
 
     @Test
+    fun br01_duplicateDialogShowsTheSavedWord() = runTest {
+        words.saveResult = SaveWordResult.Duplicate("1")
+        words.details.value = mapOf("1" to happy)
+        val viewModel = viewModel()
+        viewModel.onFormChange { it.copy(text = "happy") }
+
+        viewModel.onSave()
+
+        val dialog = viewModel.uiState.value.dialog as WordEditDialog.Duplicate
+        assertEquals("happy", dialog.saved?.text)
+        assertEquals("vui", dialog.saved?.vietnameseMeaning)
+    }
+
+    @Test
+    fun br01_duplicateDialogStillOpensWhenTheSavedWordCannotBeRead() = runTest {
+        words.saveResult = SaveWordResult.Duplicate("1")
+        val viewModel = viewModel()
+        viewModel.onFormChange { it.copy(text = "happy") }
+        words.readFailing = true
+
+        viewModel.onSave()
+
+        assertEquals(WordEditDialog.Duplicate("1", "happy"), viewModel.uiState.value.dialog)
+        assertTrue(viewModel.uiState.value.canSave)
+    }
+
+    @Test
     fun unsavedChanges_askBeforeClosing() = runTest {
         val viewModel = editing()
 

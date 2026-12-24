@@ -1,12 +1,14 @@
 package com.example.wordnote.ui.vocabulary
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
@@ -14,7 +16,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,12 +25,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.wordnote.R
@@ -37,14 +43,20 @@ import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.component.AddButton
 import com.example.wordnote.ui.component.DeckCard
 import com.example.wordnote.ui.component.DeckNameDialog
+import com.example.wordnote.ui.component.DelayedContent
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.FilterChip
+import com.example.wordnote.ui.component.IllustratedEmptyCard
+import com.example.wordnote.ui.component.Illustration
+import com.example.wordnote.ui.component.Illustrations
 import com.example.wordnote.ui.component.PrimaryButton
+import com.example.wordnote.ui.component.ReadError
 import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.SearchField
 import com.example.wordnote.ui.component.SectionHeader
 import com.example.wordnote.ui.component.TabHeader
 import com.example.wordnote.ui.component.WordRow
+import com.example.wordnote.ui.component.WordnoteIcons
 import com.example.wordnote.ui.component.WordnoteTextButton
 import com.example.wordnote.ui.component.wordnoteCard
 import com.example.wordnote.ui.theme.Spacing
@@ -88,21 +100,25 @@ fun VocabularyScreen(
     var searchText by rememberSaveable { mutableStateOf(state.search) }
     val focusManager = LocalFocusManager.current
 
-    Box(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val isShort = maxHeight < with(LocalDensity.current) { 16.sp.toDp() } * 24
         when (val content = state.content) {
             VocabularyContent.Loading -> Column {
                 Title()
-                Box(
-                    Modifier.fillMaxWidth().padding(Spacing.xxl),
-                    contentAlignment = Alignment.Center,
-                ) { CircularProgressIndicator() }
+                DelayedContent {
+                    VocabularySkeleton(
+                        query = searchText,
+                        onQueryChange = {
+                            searchText = it
+                            onSearchChange(it)
+                        },
+                    )
+                }
             }
 
             VocabularyContent.Error -> Column {
                 Title()
-                EmptyState(title = stringResource(R.string.vocabulary_error_title)) {
-                    PrimaryButton(stringResource(R.string.retry), onRetry)
-                }
+                ReadError(stringResource(R.string.vocabulary_error_title), onRetry)
             }
 
             is VocabularyContent.Loaded -> {
@@ -127,34 +143,44 @@ fun VocabularyScreen(
                             )
                         }
                     }
-                    decks(content.decks, onOpenDeck, onNewDeck)
-                    if (content.hasNoWords) {
-                        item(key = "no-words") {
-                            EmptyState(
-                                title = stringResource(R.string.vocabulary_empty_title),
-                                message = stringResource(R.string.vocabulary_empty_message),
-                            ) {
-                                PrimaryButton(stringResource(R.string.add_word), { onAddWord(null) })
+                    when {
+                        content.hasNoWords -> {
+                            item(key = "no-words") { NoWords(onAddWord) }
+                            if (content.decks.isNotEmpty()) {
+                                decks(content.decks, onOpenDeck, onNewDeck)
                             }
                         }
-                    } else {
-                        words(content, state.filter, onFilterChange, onAddWord, onOpenWord)
+
+                        content.searchFoundNothing -> item(key = "nothing-found") {
+                            NothingFound(
+                                content = content,
+                                showIllustration = !isShort,
+                                onFilterChange = onFilterChange,
+                                onAddWord = onAddWord,
+                            )
+                        }
+
+                        else -> {
+                            decks(content.decks, onOpenDeck, onNewDeck)
+                            words(content, state.filter, onFilterChange, onOpenWord)
+                        }
                     }
                 }
             }
         }
-        AddButton(
-            onClick = { onAddWord(null) },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = Spacing.screen, bottom = Spacing.l),
-        )
+        if (state.content.showsAddButton) {
+            AddButton(
+                onClick = { onAddWord(null) },
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = Spacing.screen, bottom = Spacing.l),
+            )
+        }
     }
 
     state.newDeck?.let {
         DeckNameDialog(
             title = stringResource(R.string.new_deck),
-            confirmLabel = stringResource(R.string.create),
             onConfirm = onConfirmDeck,
             onDismiss = onDismissDeck,
             isSaving = it.isSaving,
@@ -162,6 +188,16 @@ fun VocabularyScreen(
         )
     }
 }
+
+private val VocabularyContent.Loaded.searchFoundNothing: Boolean
+    get() = words.isEmpty() && search.isNotBlank()
+
+private val VocabularyContent.showsAddButton: Boolean
+    get() = when (this) {
+        VocabularyContent.Loading -> true
+        VocabularyContent.Error -> false
+        is VocabularyContent.Loaded -> !hasNoWords && !searchFoundNothing
+    }
 
 @Composable
 private fun Title() {
@@ -214,7 +250,6 @@ private fun LazyListScope.words(
     content: VocabularyContent.Loaded,
     selectedFilter: VocabularyFilter,
     onFilterChange: (VocabularyFilter) -> Unit,
-    onAddWord: (String?) -> Unit,
     onOpenWord: (String) -> Unit,
 ) {
     item(key = "words-header") {
@@ -241,7 +276,7 @@ private fun LazyListScope.words(
         }
     }
     if (content.words.isEmpty()) {
-        item(key = "nothing-found") { NothingFound(content, onFilterChange, onAddWord) }
+        item(key = "filter-empty") { FilterEmpty(onFilterChange) }
     } else {
         itemsIndexed(content.words, key = { _, word -> "word-${word.id}" }) { index, word ->
             val isFirst = index == 0
@@ -262,26 +297,87 @@ private fun LazyListScope.words(
 }
 
 @Composable
+private fun NoWords(onAddWord: (String?) -> Unit) {
+    IllustratedEmptyCard(
+        drawing = Illustrations.notebook,
+        title = stringResource(R.string.vocabulary_empty_title),
+        message = stringResource(R.string.vocabulary_empty_message),
+        modifier = Modifier.padding(horizontal = Spacing.screen).padding(top = Spacing.s),
+    ) {
+        PrimaryButton(
+            text = stringResource(R.string.add_word),
+            onClick = { onAddWord(null) },
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
 private fun NothingFound(
     content: VocabularyContent.Loaded,
+    showIllustration: Boolean,
     onFilterChange: (VocabularyFilter) -> Unit,
     onAddWord: (String?) -> Unit,
 ) {
     val typed = content.search.trim()
-    EmptyState(
-        title = stringResource(
-            if (typed.isEmpty()) R.string.filter_empty_title else R.string.search_empty_title,
-        ),
+    val filtered = content.filter != VocabularyFilter.All
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.xxl)
+            .padding(top = if (showIllustration) 36.dp else Spacing.l),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        if (typed.isNotEmpty()) {
-            PrimaryButton(stringResource(R.string.add_typed_word, typed), { onAddWord(typed) })
+        if (showIllustration) {
+            val drawing = Illustrations.search
+            Illustration(
+                drawing = drawing,
+                modifier = Modifier
+                    .padding(bottom = Spacing.screen)
+                    .width(148.dp)
+                    .aspectRatio(drawing.width / drawing.height),
+            )
         }
-        if (content.filter != VocabularyFilter.All) {
+        Text(
+            text = stringResource(R.string.search_word_empty_title, typed),
+            style = MaterialTheme.typography.titleLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(
+            text = stringResource(
+                if (filtered) {
+                    R.string.search_empty_filtered_message
+                } else {
+                    R.string.search_empty_message
+                },
+            ),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        PrimaryButton(
+            text = stringResource(R.string.add_typed_word, typed),
+            onClick = { onAddWord(typed) },
+            modifier = Modifier.padding(top = Spacing.screen),
+            icon = WordnoteIcons.Add,
+        )
+        if (filtered) {
             WordnoteTextButton(
                 stringResource(R.string.clear_filter),
                 { onFilterChange(VocabularyFilter.All) },
             )
         }
+    }
+}
+
+@Composable
+private fun FilterEmpty(onFilterChange: (VocabularyFilter) -> Unit) {
+    EmptyState(title = stringResource(R.string.filter_empty_title)) {
+        WordnoteTextButton(
+            stringResource(R.string.clear_filter),
+            { onFilterChange(VocabularyFilter.All) },
+        )
     }
 }
 
@@ -323,14 +419,30 @@ private fun VocabularyNothingFoundPreview() = PreviewOf(
     VocabularyUiState(
         search = "serendipity",
         content = VocabularyContent.Loaded(
-            emptyList(), emptyList(), "serendipity", VocabularyFilter.New, false,
+            emptyList(), emptyList(), "serendipity", VocabularyFilter.All, false,
         ),
     ),
 )
 
 @PreviewLightDark
 @Composable
-private fun VocabularyLoadingPreview() = PreviewOf(VocabularyUiState())
+private fun VocabularyFilterEmptyPreview() = PreviewOf(
+    VocabularyUiState(
+        filter = VocabularyFilter.Mastered,
+        content = VocabularyContent.Loaded(
+            emptyList(), emptyList(), "", VocabularyFilter.Mastered, false,
+        ),
+    ),
+)
+
+@PreviewLightDark
+@Composable
+private fun VocabularyLoadingPreview() = ScreenPreview {
+    Column {
+        Title()
+        VocabularySkeleton(query = "", onQueryChange = {})
+    }
+}
 
 @PreviewLightDark
 @Composable

@@ -82,6 +82,7 @@ fun WordnoteTextField(
     onValueChange: (TextFieldValue) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
+    fieldModifier: Modifier = Modifier,
     placeholder: String = "",
     errorMessage: String? = null,
     enabled: Boolean = true,
@@ -108,7 +109,7 @@ fun WordnoteTextField(
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
-            modifier = Modifier
+            modifier = fieldModifier
                 .fillMaxWidth()
                 .semantics {
                     contentDescription = label

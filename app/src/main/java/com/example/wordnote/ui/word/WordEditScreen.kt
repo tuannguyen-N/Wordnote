@@ -46,6 +46,7 @@ import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.MissingMeaningNote
 import com.example.wordnote.ui.component.MissingVietnameseWarning
 import com.example.wordnote.ui.component.PrimaryButton
+import com.example.wordnote.ui.component.ReadError
 import com.example.wordnote.ui.component.ScreenHeader
 import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.SecondaryButton
@@ -118,9 +119,7 @@ fun WordEditScreen(
             ) { CircularProgressIndicator() }
 
             WordEditContent.LoadFailed ->
-                EmptyState(title = stringResource(R.string.word_load_failed)) {
-                    PrimaryButton(stringResource(R.string.retry), onRetry)
-                }
+                ReadError(stringResource(R.string.word_load_failed), onRetry)
 
             WordEditContent.NotFound ->
                 EmptyState(title = stringResource(R.string.word_not_found))
@@ -136,18 +135,17 @@ fun WordEditScreen(
         WordEditDialog.Discard -> ConfirmDialog(
             title = stringResource(R.string.discard_title),
             message = stringResource(R.string.discard_message),
-            confirmLabel = stringResource(R.string.discard_confirm),
-            onConfirm = onDiscard,
-            dismissLabel = stringResource(R.string.keep_editing),
+            primaryLabel = stringResource(R.string.keep_editing),
+            onPrimary = onDismissDialog,
+            secondaryLabel = stringResource(R.string.discard_confirm),
+            onSecondary = onDiscard,
             onDismiss = onDismissDialog,
         )
 
-        is WordEditDialog.Duplicate -> ConfirmDialog(
-            title = stringResource(R.string.duplicate_title),
-            message = stringResource(R.string.duplicate_message, dialog.word),
-            confirmLabel = stringResource(R.string.duplicate_open),
-            onConfirm = { onOpenExisting(dialog.existingWordId) },
-            dismissLabel = stringResource(R.string.keep_editing),
+        is WordEditDialog.Duplicate -> DuplicateDialog(
+            word = dialog.word,
+            saved = dialog.saved,
+            onOpen = { onOpenExisting(dialog.existingWordId) },
             onDismiss = onDismissDialog,
         )
 
@@ -157,7 +155,6 @@ fun WordEditScreen(
     state.newDeck?.let {
         DeckNameDialog(
             title = stringResource(R.string.new_deck),
-            confirmLabel = stringResource(R.string.create),
             onConfirm = onConfirmDeck,
             onDismiss = onDismissDeck,
             isSaving = it.isSaving,

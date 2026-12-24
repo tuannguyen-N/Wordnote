@@ -20,6 +20,8 @@ data class WordnoteColors(
     val ink: Color,
     val paper: Color,
     val shade: Color,
+    val group: Color,
+    val dialogDim: Float,
 )
 
 internal val LightWordnoteColors = WordnoteColors(
@@ -35,6 +37,8 @@ internal val LightWordnoteColors = WordnoteColors(
     ink = Color(0xFF232327),
     paper = Color(0xFFFFFFFF),
     shade = Color(0xFFD9D9E0),
+    group = Color(0xFFF1F1F4),
+    dialogDim = 0.38f,
 )
 
 internal val DarkWordnoteColors = WordnoteColors(
@@ -50,6 +54,8 @@ internal val DarkWordnoteColors = WordnoteColors(
     ink = Color(0xFFDCD2C1),
     paper = Color(0xFF2A343B),
     shade = Color(0xFF4F5B64),
+    group = Color(0xFF3A464E),
+    dialogDim = 0.55f,
 )
 
 internal val LightColorScheme: ColorScheme = lightColorScheme().withWordnoteRoles(
@@ -62,7 +68,7 @@ internal val LightColorScheme: ColorScheme = lightColorScheme().withWordnoteRole
     outline = Color(0xFF7C7C86),
     primary = Color(0xFF29292D),
     onPrimary = Color(0xFFFFFFFF),
-    error = Color(0xFFB3261E),
+    error = Color(0xFFB8371F),
     onError = Color(0xFFFFFFFF),
 )
 
@@ -76,7 +82,7 @@ internal val DarkColorScheme: ColorScheme = darkColorScheme().withWordnoteRoles(
     outline = Color(0xFF8A949B),
     primary = Color(0xFFDCD2C1),
     onPrimary = Color(0xFF1E2029),
-    error = Color(0xFFF2B8B5),
+    error = Color(0xFFFFB3A3),
     onError = Color(0xFF1E2029),
 )
 

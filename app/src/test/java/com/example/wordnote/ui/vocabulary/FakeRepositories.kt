@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.map
 class FakeWordRepository : WordRepository {
     val words = MutableStateFlow(emptyList<Word>())
     var failing = false
+    var readFailing = false
     var lastQuery: WordQuery? = null
 
     val deckMembers = MutableStateFlow(emptyMap<String, Set<String>>())
@@ -46,7 +47,7 @@ class FakeWordRepository : WordRepository {
     }
 
     override fun observeWord(wordId: String): Flow<WordDetails?> =
-        if (failing) flow { error("database") } else details.map { it[wordId] }
+        if (failing || readFailing) flow { error("database") } else details.map { it[wordId] }
 
     override suspend fun findWordByText(text: String): Word? = error("unused")
 
