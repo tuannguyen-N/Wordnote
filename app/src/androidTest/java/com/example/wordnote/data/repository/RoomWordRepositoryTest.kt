@@ -134,7 +134,6 @@ class RoomWordRepositoryTest : RepositoryTestBase() {
 
         save(WordDraft(id = id, text = "apple", meanings = listOf(first)))
         assertEquals(first, details(id)!!.word.primaryMeaning)
-        // Marked as deleted, not removed.
         assertEquals(2, count("meanings"))
     }
 
@@ -274,7 +273,6 @@ class RoomWordRepositoryTest : RepositoryTestBase() {
         val deckId = createDeck("A")
         val id = save("apple", vi)
         val before = details(id)!!
-        // The membership is written last, after the word and its meanings.
         database.openHelper.writableDatabase.execSQL(
             "CREATE TRIGGER fail_membership BEFORE INSERT ON word_decks " +
                 "BEGIN SELECT RAISE(ABORT, 'forced failure'); END",

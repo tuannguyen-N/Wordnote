@@ -12,7 +12,6 @@ import java.time.LocalDate
 import java.util.Locale
 import kotlinx.serialization.json.Json
 
-/** Vietnamese alphabetical order, so that "Đ" does not sort after "Z". */
 internal fun vietnameseOrder(): Comparator<String> {
     val collator = Collator.getInstance(Locale.forLanguageTag("vi"))
     return Comparator { a, b -> collator.compare(a, b) }
@@ -40,7 +39,6 @@ internal fun WordWithRelations.toDomain() = Word(
     ),
 )
 
-/** The decks the word is currently in. */
 internal fun WordWithRelations.liveDecks(): List<Deck> = memberships
     .filter { it.membership.deletedAt == null && it.deck.deletedAt == null }
     .map { Deck(it.deck.id, it.deck.name) }

@@ -5,7 +5,6 @@ data class Deck(
     val name: String,
 )
 
-/** A deck with its number of words by status. */
 data class DeckSummary(
     val deck: Deck,
     val newCount: Int = 0,

@@ -51,7 +51,6 @@ class RoomDeckRepository @Inject constructor(
         }
     }
 
-    // BR-05: only the deck is marked; its words are not touched.
     override suspend fun deleteDeck(deckId: String) = database.withTransaction {
         decks.getLive(deckId)?.let {
             val now = clock.millis()

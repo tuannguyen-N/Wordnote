@@ -14,7 +14,7 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
-    // No destructive fallback: a schema change without a migration must fail, not erase words.
+    // No destructive migration fallback: it would erase the user's words.
     @Provides
     @Singleton
     fun database(@ApplicationContext context: Context): WordnoteDatabase =

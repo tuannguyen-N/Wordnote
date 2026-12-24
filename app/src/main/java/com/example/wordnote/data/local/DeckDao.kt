@@ -37,11 +37,9 @@ interface DeckDao {
     @Update
     suspend fun update(deck: DeckEntity)
 
-    /** Includes removed memberships. */
     @Query("SELECT * FROM word_decks WHERE wordId = :wordId")
     suspend fun getMembershipsOfWord(wordId: String): List<WordDeckEntity>
 
-    /** Includes a removed membership. */
     @Query("SELECT * FROM word_decks WHERE wordId = :wordId AND deckId = :deckId")
     suspend fun getMembership(wordId: String, deckId: String): WordDeckEntity?
 

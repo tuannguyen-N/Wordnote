@@ -31,7 +31,6 @@ class WordTextTest {
 
     @Test
     fun br01_normalize_treatsComposedAndDecomposedLettersAsTheSame() {
-        // "Đề" as two code points, and as "Đ", "e" and two combining marks.
         assertEquals(
             normalizeWordText("\u0110\u1EC1"),
             normalizeWordText("\u0110e\u0302\u0300"),

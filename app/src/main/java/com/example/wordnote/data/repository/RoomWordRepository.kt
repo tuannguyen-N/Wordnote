@@ -30,8 +30,6 @@ class RoomWordRepository @Inject constructor(
     private val words = database.wordDao()
     private val decks = database.deckDao()
 
-    // Filtered in Kotlin: SQLite ignores letter case only for ASCII, and the status and
-    // missing-meaning rules then live in one place, the domain.
     override fun observeWords(query: WordQuery): Flow<List<Word>> =
         words.observeAll().map { rows ->
             rows.filter { row -> query.deckId == null || row.liveDecks().any { it.id == query.deckId } }
@@ -98,7 +96,6 @@ class RoomWordRepository @Inject constructor(
         val word = words.get(wordId)
         if (word != null && word.deletedAt == null) {
             val now = clock.millis()
-            // Only the word is marked. Its meanings, memberships and progress stay for undo.
             words.update(word.copy(deletedAt = now, updatedAt = now))
         }
     }
@@ -113,11 +110,9 @@ class RoomWordRepository @Inject constructor(
         RestoreWordResult.Restored
     }
 
-    /** Must run inside a transaction. */
     private suspend fun saveMeanings(wordId: String, meanings: List<Meaning>, now: Long) {
         val stored = words.getMeanings(wordId).associateBy { it.id }.toMutableMap()
         val kept = meanings.mapIndexed { position, meaning ->
-            // An id that is not one of this word's meanings, or is used twice, makes a new row.
             val old = stored.remove(meaning.id)
             val row = MeaningEntity(
                 id = old?.id ?: newId(),
@@ -130,7 +125,6 @@ class RoomWordRepository @Inject constructor(
                 createdAt = old?.createdAt ?: now,
                 updatedAt = now,
             )
-            // Leave an unchanged meaning's updatedAt alone.
             if (old != null && row.copy(updatedAt = old.updatedAt) == old) old else row
         }
         val removed = stored.values
@@ -139,7 +133,6 @@ class RoomWordRepository @Inject constructor(
         words.upsertMeanings(kept + removed)
     }
 
-    /** Must run inside a transaction. Unknown and deleted deck ids are ignored. */
     private suspend fun saveDecks(wordId: String, deckIds: Set<String>, now: Long) {
         val stored = decks.getMembershipsOfWord(wordId).associateBy { it.deckId }
         for (deckId in deckIds) {
@@ -152,7 +145,6 @@ class RoomWordRepository @Inject constructor(
             }
         }
         for (old in stored.values) {
-            // A deleted deck is never offered to the user, so its memberships are left alone.
             if (old.deletedAt == null && old.deckId !in deckIds && decks.getLive(old.deckId) != null) {
                 decks.upsertMembership(old.copy(deletedAt = now, updatedAt = now))
             }
