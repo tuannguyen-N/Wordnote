@@ -41,7 +41,7 @@ Wordnote is an Android app that helps Vietnamese speakers save English words and
 | Storage | On the device, no account. The data is designed so that sync can be added later |
 | Passages | Pasted by the user, and a library built into the app |
 | Review method | Spaced repetition |
-| Games in the first version | Flashcard and Typing only |
+| Games in the first version | Flashcard and Typing. Đánh trùm is also decided for this version, but planning and building it wait for the owner's go-ahead (MK-03) |
 | Pomodoro | A separate tool that does not know what the user is studying |
 | Grouping | A word can belong to several decks but has only one learning progress |
 | Words without a Vietnamese meaning | Still reviewed if they have an English definition |
@@ -246,7 +246,7 @@ So that sync can be added later without reworking the data, every entity the use
 
 Source: `GET https://freedictionaryapi.com/api/v1/entries/en/{word}?translations=true`. **[Decided, for now]**
 
-- **BR-08. Missing Vietnamese warning. [Decided]** Vietnamese belongs to each meaning, not to the whole word. A meaning without it shows "Chưa có nghĩa tiếng Việt" right there. If the primary meaning lacks it, show a warning with a field for the user to type one, but never block saving.
+- **BR-08. Missing Vietnamese warning. [Decided]** Vietnamese belongs to each meaning, not to the whole word. A meaning without it shows "Chưa có nghĩa tiếng Việt" right there. If the primary meaning lacks it, show a warning with a field for the user to type one, but never block saving. Exception: in B-03 a word without a Vietnamese meaning shows its English definition, at most two lines, with no warning.
 - **BR-09. Choosing a meaning.** Keep the dictionary's order. Show the first 5 meanings of each part of speech and a button for more (*run* has 70 meanings). Do not move meanings that have Vietnamese to the top, because they may be minor ones: *run* has only "chảy", which matches the sense "to flow".
 
 API behaviour to handle, checked on 24/12/2026:
@@ -346,7 +346,7 @@ The principle is **[Decided]**: practising a word that is not due never shifts i
 - **BR-50.** By default, 25 minutes of focus, a 5-minute short break, and a 15-minute long break after 4 phases. Can be changed in Settings and applies from the next phase.
 - **BR-51.** When a phase ends, notify the user and wait for them to start the next one.
 - **BR-52.** There is only one timer. It stays correct when the user leaves the app, turns off the screen, or the system closes the app. Compute the remaining time from the end time; do not count down in memory.
-- **BR-53.** While the timer runs or is paused, a small bar sits above the navigation bar on all 4 tabs. During a study session or while reading, hide it; the end of a phase only sends a notification and never interrupts the user.
+- **BR-53. [Decided]** While the timer runs or is paused, a round button in the top corner of Vocabulary, Practice and Reading shows its progress and opens S-15. Today shows the same state on its Pomodoro card. When a phase ends, the button stays and becomes a check mark on a dark disc until the user starts the next phase or finishes; the card on Today changes too. During a study session or while reading, hide the button; the end of a phase only sends a notification and never interrupts the user.
 - **BR-54.** Only a focus phase that runs to the end counts as completed.
 
 ## 8. Business flows

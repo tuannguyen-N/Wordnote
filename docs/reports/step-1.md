@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Kết luận | Đạt điều kiện hoàn thành, chờ bạn nghiệm thu |
+| Kết luận | Hoàn thành, bạn nghiệm thu ngày 24/12/2026 |
 | Điều kiện trong tài liệu | Lưu, tìm, sửa và xóa được từ và bộ từ khi không có mạng |
 | Kiểm tra cuối bước | 72 unit test và 32 test trên máy ảo đều qua. Lint 0 lỗi, 15 cảnh báo. Bản release mở được, lưu được từ và giữ được sau khi tắt hẳn |
 | Thiết kế | Các màn hình đã làm lại theo thiết kế 0.4 (T1-10 đến T1-14) |
