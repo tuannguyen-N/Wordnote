@@ -12,4 +12,3 @@ paths:
 - Get the time from the clock in `domain/time`. Do not call `LocalDate.now()` or `System.currentTimeMillis()` directly.
 - The review-schedule numbers live in one file in `domain/study`.
 - Expected failures (duplicate word, no network, not found) are return types, not exceptions.
-- Comment only to give a reason or a rule code, such as `// BR-12`. Do not restate the code.
