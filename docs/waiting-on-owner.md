@@ -8,6 +8,7 @@ Việc cần sớm nhất ở trên.
 
 | Mã | Từ | Cần bạn quyết | Đề xuất của lead | Cần trước |
 |---|---|---|---|---|
+| DV-01 | Dev | Duyệt kế hoạch bước 2 và ba quy tắc nhỏ trong đó (nghĩa giống nhau, che đáp án, giới hạn của nguồn "Chờ ôn"). Xem `docs/plans/step-2.md` | Duyệt như trong kế hoạch | Bước 2 |
 | RM-01 | Marketing | Tên package chính thức, thay cho `com.example.wordnote`? Google Play không nhận tên bắt đầu bằng `com.example`, và không đổi được sau khi phát hành. Đến lúc đó chỉ cần đổi `applicationId` | Chưa có, Lead Marketing sẽ đề xuất cùng tên app | Bước 6 |
 | OD-07 | Dev | FreeDictionaryAPI.com có cho dùng trong app đã phát hành không? Trang của họ không nói rõ về mục đích thương mại | Bạn gửi câu hỏi cho họ trước khi phát hành | Bước 6 |
 | MK-03 | Marketing | Khi nào Dev được bắt đầu làm trò Đánh trùm? **Dev chưa lập kế hoạch và chưa viết code cho trò này khi bạn chưa ra chỉ thị**, kể cả khi thiết kế đã duyệt | Sau khi bạn duyệt thiết kế của Lead Design và phần Gõ chữ (F-08) đã xong | Trước khi phát hành |
@@ -18,10 +19,7 @@ Việc cần sớm nhất ở trên.
 
 | Mã | Quyết định | Ngày | Cần sửa ở đâu |
 |---|---|---|---|
-| MK-01 | Đưa trò Đánh trùm vào bản đầu tiên. Design làm trước. **Dev tạm dừng, chờ chỉ thị của bạn (MK-03)**. Điền vào câu, Nghe và gõ để dự phòng | 24/12/2026 | Spec mục 2, 4.1, 4.2 và roadmap, ghi kèm "chờ chỉ thị của chủ dự án". Lead Design: thêm màn hình của trò chơi, theo `docs/marketing/research/review-games.md` |
-| RM-03 | Trong B-03, từ chưa có nghĩa tiếng Việt hiện định nghĩa tiếng Anh, tối đa hai dòng, không kèm cảnh báo | 24/12/2026 | Spec BR-08: thêm ngoại lệ cho B-03 |
-| RM-04 | Pomodoro thu nhỏ là nút tròn ở góc trên, trên Từ vựng, Luyện tập và Đọc. Hôm nay dùng thẻ Pomodoro có sẵn. Không làm thanh nhỏ | 24/12/2026 | Spec BR-53 |
-| DS-01 | Hết chặng Pomodoro mà chưa bấm bước tiếp thì nút tròn vẫn hiện, đổi thành dấu tích trên nền đậm. Thẻ trên Hôm nay cũng đổi theo | 24/12/2026 | Spec BR-53 |
+| MK-01 | Đưa trò Đánh trùm vào bản đầu tiên. Dev chờ chỉ thị ở MK-03. Đã ghi vào spec và roadmap | 24/12/2026 | Lead Design: thêm màn hình của trò chơi, theo `docs/marketing/research/review-games.md` |
 
 ## Cách dùng, dành cho các lead
 
