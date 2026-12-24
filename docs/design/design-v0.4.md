@@ -5,7 +5,7 @@
 | Status | **Waiting for the owner's review.** Until it is approved, do not build from it |
 | Date | 24/12/2026 |
 | Adds | 57 screens and states that mockup 0.3 does not have |
-| Mockups | Open [mockups-v0.4/index.html](mockups-v0.4/index.html). It explains each screen in Vietnamese. Images, light and dark side by side: `screens-v0.4/<name>.png` |
+| Mockups | Open [mockups-v0.4/index.html](mockups-v0.4/index.html). It explains each screen in Vietnamese. Images, light and dark side by side: `mockups-v0.4/screens/<name>.png` |
 
 Colours, type, spacing and shapes are unchanged: [wordnote-design.md](wordnote-design.md) for light and [THAY-DOI.md](mockups/THAY-DOI.md) for dark. Every screen in mockup 0.3 stays as it is. This document records only new decisions. Behaviour still comes from the [spec](../wordnote-spec.md).
 

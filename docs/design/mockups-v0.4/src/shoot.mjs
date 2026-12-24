@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 const run = promisify(execFile), chrome = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const dir = new URL('../', import.meta.url), out = fileURLToPath(new URL('../../screens-v0.4/', import.meta.url)), tmp = mkdtempSync(`${tmpdir()}/wn-`);
+const dir = new URL('../', import.meta.url), out = fileURLToPath(new URL('../screens/', import.meta.url)), tmp = mkdtempSync(`${tmpdir()}/wn-`);
 mkdirSync(out, { recursive: true });
 const want = process.argv.slice(2);
 const names = readdirSync(dir).filter((f) => f.endsWith('.html') && f !== 'index.html' && !f.endsWith('-toi.html')).map((f) => f.slice(0, -5)).filter((f) => !want.length || want.some((w) => f.startsWith(w)));
