@@ -1,21 +1,18 @@
 package com.example.wordnote.ui.word
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,14 +21,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
@@ -42,20 +43,21 @@ import com.example.wordnote.ui.component.ActionChip
 import com.example.wordnote.ui.component.ConfirmDialog
 import com.example.wordnote.ui.component.DeckChip
 import com.example.wordnote.ui.component.DeckNameDialog
+import com.example.wordnote.ui.component.DelayedContent
 import com.example.wordnote.ui.component.EmptyState
-import com.example.wordnote.ui.component.MissingMeaningNote
-import com.example.wordnote.ui.component.MissingVietnameseWarning
 import com.example.wordnote.ui.component.PrimaryButton
 import com.example.wordnote.ui.component.ReadError
 import com.example.wordnote.ui.component.ScreenHeader
 import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.SecondaryButton
+import com.example.wordnote.ui.component.SectionHeader
+import com.example.wordnote.ui.component.WordListSkeleton
 import com.example.wordnote.ui.component.WordnoteIcons
-import com.example.wordnote.ui.component.WordnoteTextButton
-import com.example.wordnote.ui.component.WordnoteTextField
-import com.example.wordnote.ui.component.wordnoteCard
+import com.example.wordnote.ui.component.loadingSemantics
 import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTextStyles
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 
 @Composable
 fun WordEditRoute(
@@ -87,8 +89,22 @@ fun WordEditRoute(
         onNewDeck = viewModel::onNewDeck,
         onConfirmDeck = viewModel::onConfirmDeck,
         onDismissDeck = viewModel::onDismissDeck,
+        meaningActions = MeaningActions(
+            onOpen = viewModel::onOpenMeaning,
+            onAdd = viewModel::onAddMeaning,
+            onRemove = viewModel::onRemoveMeaning,
+            onToggleExamples = viewModel::onToggleExamples,
+        ),
+        onFocusHandled = viewModel::onFocusHandled,
     )
 }
+
+data class MeaningActions(
+    val onOpen: (key: String) -> Unit = {},
+    val onAdd: () -> Unit = {},
+    val onRemove: (key: String) -> Unit = {},
+    val onToggleExamples: () -> Unit = {},
+)
 
 @Composable
 fun WordEditScreen(
@@ -104,6 +120,8 @@ fun WordEditScreen(
     onConfirmDeck: (name: String) -> Unit,
     onDismissDeck: () -> Unit,
     modifier: Modifier = Modifier,
+    meaningActions: MeaningActions = MeaningActions(),
+    onFocusHandled: () -> Unit = {},
 ) {
     Column(modifier.fillMaxSize()) {
         ScreenHeader(
@@ -113,10 +131,9 @@ fun WordEditScreen(
             title = stringResource(if (state.isEditing) R.string.edit_word else R.string.add_word),
         )
         when (val content = state.content) {
-            WordEditContent.Loading -> Box(
-                Modifier.fillMaxWidth().padding(Spacing.xxl),
-                contentAlignment = Alignment.Center,
-            ) { CircularProgressIndicator() }
+            WordEditContent.Loading -> DelayedContent {
+                WordListSkeleton(Modifier.loadingSemantics())
+            }
 
             WordEditContent.LoadFailed ->
                 ReadError(stringResource(R.string.word_load_failed), onRetry)
@@ -125,7 +142,7 @@ fun WordEditScreen(
                 EmptyState(title = stringResource(R.string.word_not_found))
 
             is WordEditContent.Editing -> {
-                Form(content, onFormChange, onNewDeck)
+                Form(content, onFormChange, onNewDeck, meaningActions, onFocusHandled)
                 SaveBar(state, onSave)
             }
         }
@@ -168,219 +185,168 @@ private fun ColumnScope.Form(
     content: WordEditContent.Editing,
     onFormChange: ((WordForm) -> WordForm) -> Unit,
     onNewDeck: () -> Unit,
+    meaningActions: MeaningActions,
+    onFocusHandled: () -> Unit,
 ) {
     val form = content.form
+    val scrollState = rememberScrollState()
+    val vietnameseFocus = remember { FocusRequester() }
+    var decksTop by remember { mutableStateOf<Int?>(null) }
+    val keyboard = LocalSoftwareKeyboardController.current
+
+    LaunchedEffect(content.focus) {
+        when (content.focus) {
+            WordEditFocus.VietnameseMeaning -> {
+                vietnameseFocus.requestFocus()
+                keyboard?.show()
+            }
+
+            WordEditFocus.Decks ->
+                scrollState.scrollTo(snapshotFlow { decksTop }.filterNotNull().first())
+
+            null -> return@LaunchedEffect
+        }
+        onFocusHandled()
+    }
+
     Column(
         Modifier
             .weight(1f)
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scrollState)
+            .padding(horizontal = Spacing.screen)
             .padding(bottom = Spacing.xl),
-        verticalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
-        val inset = Modifier.padding(horizontal = Spacing.screen)
         FormField(
             value = form.text,
             onValueChange = { text -> onFormChange { it.copy(text = text) } },
             label = stringResource(R.string.field_word),
-            modifier = inset,
             textStyle = WordnoteTextStyles.headwordInput,
             keyboardOptions = englishKeyboard(KeyboardCapitalization.None),
+        )
+        SectionHeader(
+            title = stringResource(R.string.meanings_section),
+            modifier = Modifier.padding(vertical = Spacing.s),
+        )
+        Meanings(content, onFormChange, meaningActions, vietnameseFocus)
+        SecondaryButton(
+            text = stringResource(R.string.add_meaning),
+            onClick = meaningActions.onAdd,
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.m),
+            icon = WordnoteIcons.Add,
+        )
+        Decks(
+            content = content,
+            onFormChange = onFormChange,
+            onNewDeck = onNewDeck,
+            modifier = Modifier.onPlaced { decksTop = it.positionInParent().y.toInt() },
         )
         FormField(
             value = form.ipa,
             onValueChange = { ipa -> onFormChange { it.copy(ipa = ipa) } },
             label = stringResource(R.string.field_phonetic),
             placeholder = stringResource(R.string.field_phonetic_hint),
-            modifier = inset,
+            modifier = Modifier.padding(top = Spacing.xl),
             textStyle = WordnoteTextStyles.phonetic,
             keyboardOptions = englishKeyboard(KeyboardCapitalization.None),
         )
-        form.meanings.forEachIndexed { index, meaning ->
-            key(meaning.key) {
-                MeaningFields(
-                    meaning = meaning,
-                    index = index,
-                    canRemove = form.meanings.size > 1,
-                    showPrimaryWarning = form.text.isNotBlank(),
-                    onFormChange = onFormChange,
-                    modifier = inset,
-                )
-            }
-        }
-        SecondaryButton(
-            text = stringResource(R.string.add_meaning),
-            onClick = { onFormChange { it.addMeaning() } },
-            modifier = inset.fillMaxWidth(),
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-            Text(
-                text = stringResource(R.string.decks_section),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = inset.semantics { heading() },
-            )
-            Row(
-                Modifier
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = Spacing.screen),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                content.decks.forEach { deck ->
-                    DeckChip(
-                        label = deck.name,
-                        selected = deck.id in form.deckIds,
-                        onSelectedChange = { selected ->
-                            onFormChange { it.toggleDeck(deck.id, selected) }
-                        },
-                    )
-                }
-                ActionChip(
-                    label = stringResource(R.string.new_deck),
-                    onClick = onNewDeck,
-                    icon = WordnoteIcons.Add,
-                )
-            }
-        }
         FormField(
             value = form.note,
             onValueChange = { note -> onFormChange { it.copy(note = note) } },
             label = stringResource(R.string.field_note),
             placeholder = stringResource(R.string.field_note_hint),
-            modifier = inset,
+            modifier = Modifier.padding(top = Spacing.screen),
             singleLine = false,
         )
+    }
+}
+
+@Composable
+private fun Meanings(
+    content: WordEditContent.Editing,
+    onFormChange: ((WordForm) -> WordForm) -> Unit,
+    actions: MeaningActions,
+    vietnameseFocus: FocusRequester,
+) {
+    val form = content.form
+    val openRequester = remember { BringIntoViewRequester() }
+    var shownKey by rememberSaveable { mutableStateOf(content.openMeaningKey) }
+    LaunchedEffect(content.openMeaningKey) {
+        if (shownKey == content.openMeaningKey) return@LaunchedEffect
+        shownKey = content.openMeaningKey
+        withFrameNanos {}
+        openRequester.bringIntoView()
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        form.meanings.forEach { meaning ->
+            key(meaning.key) {
+                val isPrimary = meaning.key == form.primary.key
+                val makePrimary = { onFormChange { it.makePrimary(meaning.key) } }
+                if (meaning.key == content.openMeaningKey || form.meanings.size == 1) {
+                    OpenMeaningCard(
+                        meaning = meaning,
+                        isPrimary = isPrimary,
+                        hasSeveral = form.meanings.size > 1,
+                        showPrimaryWarning = form.text.isNotBlank(),
+                        examplesOpen = content.examplesOpen,
+                        onChange = { change ->
+                            onFormChange { it.updateMeaning(meaning.key, change) }
+                        },
+                        onMakePrimary = makePrimary,
+                        onRemove = { actions.onRemove(meaning.key) },
+                        onToggleExamples = actions.onToggleExamples,
+                        vietnameseFocus = vietnameseFocus,
+                        modifier = Modifier.bringIntoViewRequester(openRequester),
+                    )
+                } else {
+                    FoldedMeaningCard(
+                        meaning = meaning,
+                        isPrimary = isPrimary,
+                        onMakePrimary = makePrimary,
+                        onOpen = { actions.onOpen(meaning.key) },
+                    )
+                }
+            }
+        }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun MeaningFields(
-    meaning: MeaningForm,
-    index: Int,
-    canRemove: Boolean,
-    showPrimaryWarning: Boolean,
+private fun Decks(
+    content: WordEditContent.Editing,
     onFormChange: ((WordForm) -> WordForm) -> Unit,
+    onNewDeck: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val isPrimary = index == 0
-    fun update(change: (MeaningForm) -> MeaningForm) {
-        onFormChange { it.updateMeaning(meaning.key, change) }
-    }
-    Column(
-        modifier
-            .fillMaxWidth()
-            .wordnoteCard()
-            .padding(Spacing.l),
-        verticalArrangement = Arrangement.spacedBy(Spacing.m),
-    ) {
+    Column(modifier.padding(top = Spacing.xl)) {
         Text(
-            text = if (isPrimary) {
-                stringResource(R.string.primary_meaning)
-            } else {
-                stringResource(R.string.meaning_number, index + 1)
-            },
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.semantics { heading() },
+            text = stringResource(R.string.decks_section),
+            style = MaterialTheme.typography.titleSmall,
+            modifier = Modifier
+                .padding(bottom = Spacing.s)
+                .semantics { heading() },
         )
-        FormField(
-            value = meaning.meaningVi,
-            onValueChange = { value -> update { it.copy(meaningVi = value) } },
-            label = stringResource(R.string.field_vietnamese),
-            placeholder = stringResource(R.string.field_vietnamese_hint),
-            singleLine = false,
-        )
-        if (meaning.meaningVi.isBlank()) {
-            if (isPrimary && showPrimaryWarning) {
-                MissingVietnameseWarning(
-                    message = stringResource(
-                        if (meaning.definitionEn.isBlank()) {
-                            R.string.warning_not_studiable
-                        } else {
-                            R.string.warning_still_studiable
-                        },
-                    ),
-                )
-            } else if (!isPrimary && !meaning.isBlank) {
-                MissingMeaningNote(stringResource(R.string.missing_vietnamese), showIcon = false)
-            }
-        }
-        FormField(
-            value = meaning.partOfSpeech,
-            onValueChange = { value -> update { it.copy(partOfSpeech = value) } },
-            label = stringResource(R.string.field_part_of_speech),
-            placeholder = stringResource(R.string.field_part_of_speech_hint),
-        )
-        FormField(
-            value = meaning.definitionEn,
-            onValueChange = { value -> update { it.copy(definitionEn = value) } },
-            label = stringResource(R.string.field_definition),
-            placeholder = stringResource(R.string.field_definition_hint),
-            singleLine = false,
-            keyboardOptions = englishKeyboard(KeyboardCapitalization.Sentences, ImeAction.Default),
-        )
-        FormField(
-            value = meaning.examples,
-            onValueChange = { value -> update { it.copy(examples = value) } },
-            label = stringResource(R.string.field_examples),
-            placeholder = stringResource(R.string.field_examples_hint),
-            singleLine = false,
-            keyboardOptions = englishKeyboard(KeyboardCapitalization.Sentences, ImeAction.Default),
-        )
-        if (canRemove) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                if (!isPrimary) {
-                    WordnoteTextButton(
-                        text = stringResource(R.string.make_primary),
-                        onClick = { onFormChange { it.makePrimary(meaning.key) } },
-                    )
-                }
-                WordnoteTextButton(
-                    text = stringResource(R.string.remove_meaning),
-                    onClick = { onFormChange { it.removeMeaning(meaning.key) } },
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s),
+        ) {
+            content.decks.forEach { deck ->
+                DeckChip(
+                    label = deck.name,
+                    selected = deck.id in content.form.deckIds,
+                    onSelectedChange = { selected ->
+                        onFormChange { it.toggleDeck(deck.id, selected) }
+                    },
                 )
             }
+            ActionChip(
+                label = stringResource(R.string.new_deck),
+                onClick = onNewDeck,
+                icon = WordnoteIcons.Add,
+            )
         }
     }
 }
-
-@Composable
-private fun FormField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: String,
-    modifier: Modifier = Modifier,
-    placeholder: String = "",
-    singleLine: Boolean = true,
-    textStyle: TextStyle = MaterialTheme.typography.bodyLarge,
-    keyboardOptions: KeyboardOptions = KeyboardOptions(
-        capitalization = KeyboardCapitalization.Sentences,
-        imeAction = if (singleLine) ImeAction.Next else ImeAction.Default,
-    ),
-) {
-    // Local text state: a value echoed back through a Flow arrives late and moves the cursor.
-    var text by remember { mutableStateOf(value) }
-    WordnoteTextField(
-        value = text,
-        onValueChange = {
-            text = it
-            onValueChange(it)
-        },
-        label = label,
-        modifier = modifier,
-        placeholder = placeholder,
-        singleLine = singleLine,
-        textStyle = textStyle,
-        keyboardOptions = keyboardOptions,
-    )
-}
-
-private fun englishKeyboard(
-    capitalization: KeyboardCapitalization,
-    imeAction: ImeAction = ImeAction.Next,
-) = KeyboardOptions(
-    capitalization = capitalization,
-    autoCorrectEnabled = false,
-    imeAction = imeAction,
-)
 
 @Composable
 private fun SaveBar(state: WordEditUiState, onSave: () -> Unit) {

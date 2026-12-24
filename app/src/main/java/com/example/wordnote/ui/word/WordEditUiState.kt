@@ -12,7 +12,13 @@ sealed interface WordEditContent {
 
     data object NotFound : WordEditContent
 
-    data class Editing(val form: WordForm, val decks: List<DeckOption>) : WordEditContent
+    data class Editing(
+        val form: WordForm,
+        val decks: List<DeckOption>,
+        val openMeaningKey: String = form.primary.key,
+        val examplesOpen: Boolean = false,
+        val focus: WordEditFocus? = null,
+    ) : WordEditContent
 }
 
 sealed interface WordEditDialog {

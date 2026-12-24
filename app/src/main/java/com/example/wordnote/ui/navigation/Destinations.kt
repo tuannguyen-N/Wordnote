@@ -28,4 +28,5 @@ data class WordEditDestination(
     val wordId: String? = null,
     val prefillText: String? = null,
     val deckId: String? = null,
+    val focus: String? = null,
 )

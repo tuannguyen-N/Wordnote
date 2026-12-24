@@ -32,6 +32,7 @@ class WordEditViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val wordId: String? = savedStateHandle["wordId"]
+    private val focus = savedStateHandle.get<String>("focus")?.let(WordEditFocus::valueOf)
 
     private val status = MutableStateFlow(Status())
     private var closed = false
@@ -47,17 +48,32 @@ class WordEditViewModel @Inject constructor(
         onSaved = { deckId -> onFormChange { it.toggleDeck(deckId, true) } },
     )
 
+    private val sections = combine(
+        savedStateHandle.getStateFlow<String?>(KEY_OPEN_MEANING, null),
+        savedStateHandle.getStateFlow(KEY_EXAMPLES_OPEN, false),
+        savedStateHandle.getStateFlow(KEY_FOCUS_HANDLED, false),
+        ::Sections,
+    )
+
     val uiState: StateFlow<WordEditUiState> = combine(
         savedStateHandle.getStateFlow<String?>(KEY_FORM, null),
         status,
         decks,
         newDeck.state,
-    ) { json, status, decks, newDeck ->
+        sections,
+    ) { json, status, decks, newDeck, sections ->
         val form = json?.let { Json.decodeFromString<WordForm>(it) }
         WordEditUiState(
             isEditing = wordId != null,
             content = if (form != null) {
-                WordEditContent.Editing(form, decks)
+                WordEditContent.Editing(
+                    form = form,
+                    decks = decks,
+                    openMeaningKey = form.meanings.find { it.key == sections.openMeaningKey }?.key
+                        ?: form.primary.key,
+                    examplesOpen = sections.examplesOpen,
+                    focus = focus.takeUnless { sections.focusHandled },
+                )
             } else {
                 status.loadFailure ?: WordEditContent.Loading
             },
@@ -85,8 +101,40 @@ class WordEditViewModel @Inject constructor(
 
     fun onFormChange(change: (WordForm) -> WordForm) {
         val form = read(KEY_FORM) ?: return
+        if (savedStateHandle.get<String>(KEY_OPEN_MEANING) == null) {
+            savedStateHandle[KEY_OPEN_MEANING] = form.primary.key
+        }
         status.update { it.copy(saveError = null) }
         write(KEY_FORM, change(form))
+    }
+
+    fun onOpenMeaning(key: String) {
+        savedStateHandle[KEY_OPEN_MEANING] = key
+        savedStateHandle[KEY_EXAMPLES_OPEN] = false
+    }
+
+    fun onAddMeaning() {
+        onFormChange { it.addMeaning() }
+        read(KEY_FORM)?.let { onOpenMeaning(it.meanings.last().key) }
+    }
+
+    fun onRemoveMeaning(key: String) {
+        val before = read(KEY_FORM) ?: return
+        val index = before.meanings.indexOfFirst { it.key == key }
+        if (index < 0 || before.meanings.size == 1) return
+        onFormChange { it.removeMeaning(key) }
+        read(KEY_FORM)?.let {
+            onOpenMeaning(it.meanings[(index - 1).coerceAtLeast(0)].key)
+        }
+    }
+
+    fun onToggleExamples() {
+        savedStateHandle[KEY_EXAMPLES_OPEN] =
+            savedStateHandle.get<Boolean>(KEY_EXAMPLES_OPEN) != true
+    }
+
+    fun onFocusHandled() {
+        savedStateHandle[KEY_FOCUS_HANDLED] = true
     }
 
     fun onNewDeck() = newDeck.open()
@@ -209,6 +257,12 @@ class WordEditViewModel @Inject constructor(
         savedStateHandle[key] = Json.encodeToString(form)
     }
 
+    private data class Sections(
+        val openMeaningKey: String?,
+        val examplesOpen: Boolean,
+        val focusHandled: Boolean,
+    )
+
     private data class Status(
         val loadFailure: WordEditContent? = null,
         val isSaving: Boolean = false,
@@ -220,5 +274,8 @@ class WordEditViewModel @Inject constructor(
     private companion object {
         const val KEY_FORM = "form"
         const val KEY_ORIGINAL = "original"
+        const val KEY_OPEN_MEANING = "openMeaning"
+        const val KEY_EXAMPLES_OPEN = "examplesOpen"
+        const val KEY_FOCUS_HANDLED = "focusHandled"
     }
 }

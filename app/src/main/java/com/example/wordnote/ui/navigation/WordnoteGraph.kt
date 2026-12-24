@@ -14,6 +14,7 @@ import com.example.wordnote.ui.reading.ReadingScreen
 import com.example.wordnote.ui.today.TodayScreen
 import com.example.wordnote.ui.vocabulary.VocabularyRoute
 import com.example.wordnote.ui.word.WordDetailRoute
+import com.example.wordnote.ui.word.WordEditFocus
 import com.example.wordnote.ui.word.WordEditRoute
 
 typealias VocabularySlot = @Composable (
@@ -32,7 +33,7 @@ typealias DeckDetailSlot = @Composable (
 
 typealias WordDetailSlot = @Composable (
     onBack: () -> Unit,
-    onEdit: () -> Unit,
+    onEdit: (focus: WordEditFocus?) -> Unit,
     onDeleted: (wordId: String, word: String) -> Unit,
 ) -> Unit
 
@@ -104,7 +105,13 @@ fun NavGraphBuilder.wordnoteGraph(
         val wordId = entry.toRoute<WordDetailDestination>().wordId
         wordDetail(
             dropUnlessResumed { navController.popBackStack() },
-            dropUnlessResumed { navController.navigate(WordEditDestination(wordId = wordId)) },
+            { focus ->
+                if (entry.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    navController.navigate(
+                        WordEditDestination(wordId = wordId, focus = focus?.name),
+                    )
+                }
+            },
             { id, word ->
                 onWordDeleted(id, word)
                 navController.popBackStack()

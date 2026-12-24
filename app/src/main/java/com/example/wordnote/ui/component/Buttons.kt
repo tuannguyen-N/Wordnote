@@ -66,9 +66,11 @@ fun SecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    icon: ImageVector? = null,
 ) {
     FilledButton(
         text = text,
+        icon = icon,
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,

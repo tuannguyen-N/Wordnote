@@ -1,6 +1,7 @@
 package com.example.wordnote.ui.word
 
 import androidx.lifecycle.SavedStateHandle
+import com.example.wordnote.domain.model.Meaning
 import com.example.wordnote.domain.model.SaveWordResult
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.test.TestScope
@@ -72,6 +73,49 @@ class WordEditViewModelTest : ViewModelTestBase() {
         viewModel.onSave()
 
         assertEquals(listOf("m2"), words.drafts.single().meanings.map { it.id })
+    }
+
+    @Test
+    fun theOpenMeaningFollowsAddAndDelete_butNotMakePrimary() = runTest {
+        val viewModel = editing()
+        fun open() = (viewModel.uiState.value.content as WordEditContent.Editing).openMeaningKey
+        val (first, second) = viewModel.form.meanings.map { it.key }
+        assertEquals(first, open())
+
+        viewModel.onFormChange { it.makePrimary(second) }
+        assertEquals(first, open())
+        assertEquals(listOf(first, second), viewModel.form.meanings.map { it.key })
+
+        viewModel.onAddMeaning()
+        assertEquals(viewModel.form.meanings.last().key, open())
+
+        viewModel.onRemoveMeaning(open())
+        assertEquals(second, open())
+    }
+
+    @Test
+    fun br07_partOfSpeechIsStoredAsPlainText() = runTest {
+        words.details.value = mapOf(
+            "1" to happy.copy(
+                word = happy.word.copy(meanings = listOf(Meaning("m1", "thán từ", "ôi"))),
+            ),
+        )
+        val viewModel = viewModel(SavedStateHandle(mapOf("wordId" to "1")))
+        fun meaning() = viewModel.form.meanings.single()
+        fun change(change: (MeaningForm) -> MeaningForm) =
+            viewModel.onFormChange { it.updateMeaning(meaning().key, change) }
+        assertTrue(meaning().isOtherPartOfSpeech)
+
+        change { it.togglePartOfSpeech(PartOfSpeech.Noun) }
+        assertEquals("danh từ", meaning().partOfSpeech)
+        assertFalse(meaning().isOtherPartOfSpeech)
+
+        change { it.togglePartOfSpeech(PartOfSpeech.Noun) }
+        assertEquals("", meaning().partOfSpeech)
+
+        change { it.toggleOtherPartOfSpeech() }
+        assertTrue(meaning().isOtherPartOfSpeech)
+        assertNull(meaning().selectedPartOfSpeech)
     }
 
     @Test

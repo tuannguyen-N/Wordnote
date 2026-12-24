@@ -16,20 +16,19 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import com.example.wordnote.R
 import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTextStyles
 import com.example.wordnote.ui.theme.WordnoteTheme
 
 @Composable
-fun MissingVietnameseWarning(
+fun WarningBlock(
+    title: String,
+    message: String,
     modifier: Modifier = Modifier,
-    message: String? = null,
-    input: (@Composable () -> Unit)? = null,
+    action: (@Composable () -> Unit)? = null,
 ) {
     val colors = WordnoteTheme.colors
     Column(
@@ -44,22 +43,20 @@ fun MissingVietnameseWarning(
                 Icon(WordnoteIcons.Warning, contentDescription = null)
                 Column {
                     Text(
-                        text = stringResource(R.string.missing_vietnamese),
+                        text = title,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
                     )
-                    if (message != null) {
-                        Text(
-                            text = message,
-                            style = WordnoteTextStyles.warningBody,
-                            modifier = Modifier.padding(top = Spacing.xs),
-                        )
-                    }
+                    Text(
+                        text = message,
+                        style = WordnoteTextStyles.warningBody,
+                        modifier = Modifier.padding(top = Spacing.xs),
+                    )
                 }
             }
-            if (input != null) {
-                Column(Modifier.padding(top = 14.dp)) { input() }
-            }
+        }
+        if (action != null) {
+            Column(Modifier.padding(start = 34.dp, top = Spacing.m)) { action() }
         }
     }
 }
@@ -68,7 +65,6 @@ fun MissingVietnameseWarning(
 internal fun MissingMeaningNote(
     text: String,
     modifier: Modifier = Modifier,
-    showIcon: Boolean = true,
 ) {
     val color = MaterialTheme.colorScheme.onSurfaceVariant
     Row(
@@ -76,9 +72,7 @@ internal fun MissingMeaningNote(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (showIcon) {
-            Icon(WordnoteIcons.Warning, null, Modifier.size(18.dp), tint = color)
-        }
+        Icon(WordnoteIcons.Warning, null, Modifier.size(18.dp), tint = color)
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,
@@ -90,19 +84,6 @@ internal fun MissingMeaningNote(
 
 @PreviewLightDark
 @Composable
-private fun MissingVietnameseWarningPreview() = ComponentPreview {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        MissingVietnameseWarning()
-        MissingVietnameseWarning(
-            message = "Từ điển chỉ có định nghĩa tiếng Anh cho nghĩa chính. " +
-                "Bạn vẫn lưu và ôn được.",
-        ) {
-            WordnoteTextField(
-                value = "",
-                onValueChange = {},
-                label = "Nghĩa tiếng Việt (không bắt buộc)",
-                placeholder = "Ví dụ: tò mò",
-            )
-        }
-    }
+private fun WarningBlockPreview() = ComponentPreview {
+    WarningBlock("Chưa có nghĩa tiếng Việt", "Bạn vẫn ôn được bằng định nghĩa tiếng Anh.")
 }

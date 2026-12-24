@@ -21,10 +21,8 @@
     <string name="edit">Sửa</string>
     <string name="more_options">Tùy chọn khác</string>
     <string name="expand_meaning">Mở nghĩa</string>
-    <string name="collapse_meaning">Thu gọn nghĩa</string>
 
     <string name="edit_word">Sửa từ</string>
-    <string name="word_detail_title">Chi tiết từ</string>
     <string name="today_unavailable_title">Chưa có phần ôn tập</string>
     <string name="today_unavailable_message">Bản này chưa ôn từ được.</string>
     <string name="practice_unavailable_title">Chưa có phần luyện tập</string>
@@ -53,7 +51,6 @@
     <string name="field_phonetic">Phiên âm</string>
     <string name="field_phonetic_hint">Ví dụ: /ˈkjʊə.ɹi.əs/</string>
     <string name="field_part_of_speech">Từ loại</string>
-    <string name="field_part_of_speech_hint">Ví dụ: tính từ</string>
     <string name="field_vietnamese">Nghĩa tiếng Việt</string>
     <string name="field_vietnamese_hint">Ví dụ: tò mò</string>
     <string name="field_definition">Định nghĩa tiếng Anh</string>
@@ -63,7 +60,6 @@
     <string name="field_note">Ghi chú</string>
     <string name="field_note_hint">Thêm ghi chú</string>
     <string name="primary_meaning">Nghĩa chính</string>
-    <string name="meaning_number">Nghĩa %1$d</string>
     <string name="add_meaning">Thêm nghĩa</string>
     <string name="remove_meaning">Xóa nghĩa</string>
     <string name="make_primary">Đặt làm nghĩa chính</string>
@@ -84,9 +80,41 @@
 
     <string name="delete_word">Xóa từ</string>
     <string name="delete_failed">Không xóa được. Hãy thử lại.</string>
-    <string name="next_review">Ngày ôn tiếp theo</string>
+    <string name="due_today">Đến hạn ôn hôm nay</string>
+    <string name="next_review_on">Ôn tiếp vào %1$s, %2$s</string>
+    <string-array name="weekdays">
+        <item>thứ Hai</item>
+        <item>thứ Ba</item>
+        <item>thứ Tư</item>
+        <item>thứ Năm</item>
+        <item>thứ Sáu</item>
+        <item>thứ Bảy</item>
+        <item>Chủ nhật</item>
+    </string-array>
+    <string name="warning_review_by_definition">Bạn vẫn ôn được bằng định nghĩa tiếng Anh.</string>
+    <string name="warning_needs_meaning">Muốn ôn thì thêm nghĩa Việt hoặc định nghĩa tiếng Anh.</string>
+    <string name="add_vietnamese">Thêm nghĩa Việt</string>
+    <string name="add_to_deck">Thêm vào bộ</string>
+    <string name="state_open">Đang mở</string>
+    <string name="state_closed">Đang thu gọn</string>
+    <string name="meanings_section">Nghĩa</string>
+    <string name="empty_meaning">Chưa nhập nghĩa</string>
+    <string name="pos_noun">danh từ</string>
+    <string name="pos_verb">động từ</string>
+    <string name="pos_adjective">tính từ</string>
+    <string name="pos_adverb">trạng từ</string>
+    <string name="pos_other">khác</string>
+    <string name="field_other_part_of_speech">Từ loại khác</string>
+    <string name="field_other_part_of_speech_hint">Ví dụ: giới từ</string>
+    <string name="add_examples">Thêm câu ví dụ</string>
+    <plurals name="example_count">
+        <item quantity="other">%d câu ví dụ</item>
+    </plurals>
+    <plurals name="other_meanings">
+        <item quantity="other">%d nghĩa khác</item>
+    </plurals>
     <string name="never_reviewed">Chưa ôn lần nào</string>
-    <string name="cannot_review_yet">Chưa ôn được vì thiếu nghĩa</string>
+    <string name="cannot_review_yet">Cần thêm nghĩa trước khi ôn được</string>
     <string name="word_deleted">Đã xóa “%1$s”</string>
     <string name="undo">Hoàn tác</string>
     <string name="undo_failed_duplicate">Không hoàn tác được vì bạn đã lưu lại từ này.</string>

@@ -1,5 +1,6 @@
 package com.example.wordnote.ui.component
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,10 +20,18 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.wordnote.R
 import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.theme.Spacing
+
+internal val WordStatus.labelRes: Int
+    @StringRes get() = when (this) {
+        WordStatus.NEW -> R.string.status_new
+        WordStatus.LEARNING -> R.string.status_learning
+        WordStatus.MASTERED -> R.string.status_mastered
+    }
 
 @Composable
 fun StatusLabel(status: WordStatus, modifier: Modifier = Modifier) {
@@ -33,13 +42,7 @@ fun StatusLabel(status: WordStatus, modifier: Modifier = Modifier) {
     ) {
         StatusIcon(status)
         Text(
-            text = stringResource(
-                when (status) {
-                    WordStatus.NEW -> R.string.status_new
-                    WordStatus.LEARNING -> R.string.status_learning
-                    WordStatus.MASTERED -> R.string.status_mastered
-                },
-            ),
+            text = stringResource(status.labelRes),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -47,11 +50,11 @@ fun StatusLabel(status: WordStatus, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun StatusIcon(status: WordStatus) {
+internal fun StatusIcon(status: WordStatus, size: Dp = 18.dp) {
     val color = MaterialTheme.colorScheme.onSurfaceVariant
     val tickColor = MaterialTheme.colorScheme.surfaceContainerLowest
-    Canvas(Modifier.size(18.dp)) {
-        scale(size.width / 24f, pivot = Offset.Zero) {
+    Canvas(Modifier.size(size)) {
+        scale(this.size.width / 24f, pivot = Offset.Zero) {
             val topLeft = Offset(3.5f, 3.5f)
             val circle = Size(17f, 17f)
             val stroke = Stroke(width = 2f, cap = StrokeCap.Round, join = StrokeJoin.Round)

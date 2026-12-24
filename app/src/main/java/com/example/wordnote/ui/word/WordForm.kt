@@ -14,10 +14,31 @@ data class MeaningForm(
     val meaningVi: String = "",
     val definitionEn: String = "",
     val examples: String = "",
+    val otherPartOfSpeech: Boolean = false,
 ) {
     val isBlank: Boolean
         get() = partOfSpeech.isBlank() && meaningVi.isBlank() && definitionEn.isBlank() &&
             examples.isBlank()
+
+    val selectedPartOfSpeech: PartOfSpeech?
+        get() = if (otherPartOfSpeech) null else PartOfSpeech.of(partOfSpeech)
+
+    val isOtherPartOfSpeech: Boolean
+        get() = otherPartOfSpeech ||
+            (partOfSpeech.isNotBlank() && PartOfSpeech.of(partOfSpeech) == null)
+
+    val exampleCount: Int
+        get() = examples.lines().count { it.isNotBlank() }
+
+    fun togglePartOfSpeech(choice: PartOfSpeech) = copy(
+        partOfSpeech = if (selectedPartOfSpeech == choice) "" else choice.stored,
+        otherPartOfSpeech = false,
+    )
+
+    fun toggleOtherPartOfSpeech() = copy(
+        partOfSpeech = "",
+        otherPartOfSpeech = !isOtherPartOfSpeech,
+    )
 }
 
 @Serializable
@@ -27,12 +48,19 @@ data class WordForm(
     val meanings: List<MeaningForm> = listOf(MeaningForm()),
     val note: String = "",
     val deckIds: Set<String> = emptySet(),
+    val primaryKey: String? = null,
 ) {
+    val primary: MeaningForm
+        get() = meanings.find { it.key == primaryKey } ?: meanings.first()
+
     fun addMeaning() = copy(meanings = meanings + MeaningForm())
 
-    fun removeMeaning(key: String) = copy(meanings = meanings.filterNot { it.key == key })
+    fun removeMeaning(key: String) = copy(
+        meanings = meanings.filterNot { it.key == key },
+        primaryKey = primaryKey.takeIf { it != key },
+    )
 
-    fun makePrimary(key: String) = copy(meanings = meanings.sortedBy { it.key != key })
+    fun makePrimary(key: String) = copy(primaryKey = key)
 
     fun updateMeaning(key: String, change: (MeaningForm) -> MeaningForm) =
         copy(meanings = meanings.map { if (it.key == key) change(it) else it })
@@ -40,15 +68,21 @@ data class WordForm(
     fun toggleDeck(deckId: String, selected: Boolean) =
         copy(deckIds = if (selected) deckIds + deckId else deckIds - deckId)
 
-    fun differsFrom(other: WordForm) =
-        copy(meanings = meanings.filterNot { it.isBlank }) !=
-            other.copy(meanings = other.meanings.filterNot { it.isBlank })
+    fun differsFrom(other: WordForm) = normalized() != other.normalized()
+
+    private fun savedMeanings() =
+        meanings.sortedBy { it.key != primary.key }.filterNot { it.isBlank }
+
+    private fun normalized() = copy(
+        meanings = savedMeanings().map { it.copy(otherPartOfSpeech = false) },
+        primaryKey = null,
+    )
 
     fun toDraft(wordId: String?) = WordDraft(
         id = wordId,
         text = text,
         ipa = ipa.trim(),
-        meanings = meanings.filterNot { it.isBlank }.map { it.toMeaning() },
+        meanings = savedMeanings().map { it.toMeaning() },
         note = note.trim(),
         deckIds = deckIds,
     )
@@ -72,6 +106,8 @@ fun WordDetails.toForm() = WordForm(
             meaningVi = it.meaningVi,
             definitionEn = it.definitionEn,
             examples = it.examples.joinToString("\n"),
+            otherPartOfSpeech = it.partOfSpeech.isNotBlank() &&
+                PartOfSpeech.of(it.partOfSpeech) == null,
         )
     }.ifEmpty { listOf(MeaningForm()) },
     note = word.note,
