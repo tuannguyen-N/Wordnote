@@ -56,4 +56,5 @@ If you are a subagent, follow your own role file and skip the manager section.
 
 - Name things in code after section 3 of the spec. UI text lives in `strings.xml`.
 - Do not change the versions of AGP, Kotlin or the Compose BOM, nor `minSdk` or `targetSdk`.
+- No comments in code unless truly necessary. This covers KDoc, section labels and rule codes, in app code, tests, XML and Gradle. Use clear names instead. Keep a comment only when removing it would likely lead someone to break the code, such as a workaround for a library bug, and keep it to one short line. Explanations belong in `docs/reports/`.
 - Report results truthfully. If a test fails or could not run, say so and include the error.

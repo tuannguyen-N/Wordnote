@@ -4,7 +4,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** F-05 search, and which meanings count as empty when saving. */
 class WordSearchTest {
     private val word = Word(
         id = "1",
@@ -34,7 +33,6 @@ class WordSearchTest {
 
     @Test
     fun f05_search_treatsComposedAndDecomposedLettersAsTheSame() {
-        // "bỏ" typed as "b", "o" and a combining hook above.
         assertTrue(word.matchesSearch("bo\u0309"))
     }
 

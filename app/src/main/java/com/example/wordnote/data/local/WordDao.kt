@@ -22,11 +22,9 @@ interface WordDao {
     @Query("SELECT * FROM words WHERE normalizedText = :normalizedText AND deletedAt IS NULL LIMIT 1")
     suspend fun findByNormalizedText(normalizedText: String): WordWithRelations?
 
-    /** Also returns a deleted word. */
     @Query("SELECT * FROM words WHERE id = :wordId")
     suspend fun get(wordId: String): WordEntity?
 
-    /** BR-01: the live word holding this text, other than [excludedId]. */
     @Query(
         "SELECT id FROM words WHERE normalizedText = :normalizedText AND deletedAt IS NULL " +
             "AND id IS NOT :excludedId LIMIT 1",
@@ -42,7 +40,6 @@ interface WordDao {
     @Insert
     suspend fun insertProgress(progress: WordProgressEntity)
 
-    /** Includes deleted meanings. */
     @Query("SELECT * FROM meanings WHERE wordId = :wordId")
     suspend fun getMeanings(wordId: String): List<MeaningEntity>
 

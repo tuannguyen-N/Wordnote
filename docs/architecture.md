@@ -58,7 +58,7 @@ sequenceDiagram
     V-->>S: StateFlow of UiState
 ```
 
-- The screen only draws `UiState` and sends events to the ViewModel.
+- Each screen is split into `XxxRoute`, which connects to the ViewModel, and `XxxScreen`, which only draws `UiState` and reports events. `XxxScreen` can therefore be previewed without Hilt or a database.
 - Reads are `Flow`s, so every screen updates itself when the database changes.
 - Room entities never leave `data`. They are converted to domain models first.
 

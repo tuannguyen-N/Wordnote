@@ -18,7 +18,6 @@ import java.time.ZoneOffset
 import kotlinx.coroutines.flow.first
 import org.junit.After
 
-/** Real Room on an in-memory database. Each reading of the clock is one second later. */
 abstract class RepositoryTestBase {
     private val clock = object : Clock() {
         private var now = 0L
@@ -56,7 +55,6 @@ abstract class RepositoryTestBase {
     protected suspend fun texts(query: WordQuery = WordQuery()): List<String> =
         list(query).map { it.text }
 
-    /** Stands in for the reviews of step 2. */
     protected fun setProgress(wordId: String, intervalDays: Int, dueDate: Long) {
         database.openHelper.writableDatabase.execSQL(
             "UPDATE word_progress SET intervalDays = ?, dueDate = ? WHERE wordId = ?",
