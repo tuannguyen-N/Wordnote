@@ -59,11 +59,17 @@ class RoomDeckRepository @Inject constructor(
         Unit
     }
 
-    override suspend fun addWordsToDeck(deckId: String, wordIds: Set<String>) =
+    override suspend fun changeDeckWords(deckId: String, add: Set<String>, remove: Set<String>) =
         database.withTransaction {
             if (decks.getLive(deckId) == null) return@withTransaction
             val now = clock.millis()
-            for (wordId in wordIds) {
+            for (wordId in remove) {
+                val old = decks.getMembership(wordId, deckId)
+                if (old != null && old.deletedAt == null) {
+                    decks.upsertMembership(old.copy(deletedAt = now, updatedAt = now))
+                }
+            }
+            for (wordId in add) {
                 val word = words.get(wordId)
                 if (word == null || word.deletedAt != null) continue
                 val old = decks.getMembership(wordId, deckId)
@@ -72,17 +78,6 @@ class RoomDeckRepository @Inject constructor(
                     decks.upsertMembership(WordDeckEntity(id, wordId, deckId, now, now))
                 } else if (old.deletedAt != null) {
                     decks.upsertMembership(old.copy(deletedAt = null, updatedAt = now))
-                }
-            }
-        }
-
-    override suspend fun removeWordsFromDeck(deckId: String, wordIds: Set<String>) =
-        database.withTransaction {
-            val now = clock.millis()
-            for (wordId in wordIds) {
-                val old = decks.getMembership(wordId, deckId)
-                if (old != null && old.deletedAt == null) {
-                    decks.upsertMembership(old.copy(deletedAt = now, updatedAt = now))
                 }
             }
         }

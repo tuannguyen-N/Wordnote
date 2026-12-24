@@ -101,11 +101,8 @@ class FakeDeckRepository : DeckRepository {
         decks.value = decks.value.filterNot { it.deck.id == deckId }
     }
 
-    override suspend fun addWordsToDeck(deckId: String, wordIds: Set<String>) =
-        record("add $deckId ${wordIds.sorted()}")
-
-    override suspend fun removeWordsFromDeck(deckId: String, wordIds: Set<String>) =
-        record("remove $deckId ${wordIds.sorted()}")
+    override suspend fun changeDeckWords(deckId: String, add: Set<String>, remove: Set<String>) =
+        record("change $deckId add=${add.sorted()} remove=${remove.sorted()}")
 
     private suspend fun record(call: String) {
         calls += call

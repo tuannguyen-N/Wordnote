@@ -111,7 +111,7 @@ class WordPickerViewModel @Inject constructor(
         status.value = Status(isSaving = true)
         viewModelScope.launch {
             try {
-                deckRepository.addWordsToDeck(deckId, wordIds)
+                deckRepository.changeDeckWords(deckId, add = wordIds)
                 status.value = Status(isSaving = true, isDone = true)
             } catch (e: CancellationException) {
                 throw e

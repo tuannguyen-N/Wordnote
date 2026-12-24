@@ -86,7 +86,7 @@ class DeckViewModelTest : ViewModelTestBase() {
         viewModel.onAskRemove("1", "happy")
         viewModel.onConfirmRemove()
 
-        assertEquals(listOf("remove d [1]"), decks.calls)
+        assertEquals(listOf("change d add=[] remove=[1]"), decks.calls)
         assertTrue(words.deletedIds.isEmpty())
     }
 
@@ -104,7 +104,7 @@ class DeckViewModelTest : ViewModelTestBase() {
         restored.onConfirm()
         restored.onConfirm()
 
-        assertEquals(listOf("add d [2]"), decks.calls)
+        assertEquals(listOf("change d add=[2] remove=[]"), decks.calls)
         assertTrue(restored.uiState.value.isDone)
     }
 

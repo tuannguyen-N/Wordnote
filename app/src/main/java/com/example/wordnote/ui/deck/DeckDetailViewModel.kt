@@ -123,7 +123,7 @@ class DeckDetailViewModel @Inject constructor(
         status.update { it.copy(dialog = null) }
         viewModelScope.launch {
             try {
-                deckRepository.removeWordsFromDeck(deckId, setOf(dialog.wordId))
+                deckRepository.changeDeckWords(deckId, remove = setOf(dialog.wordId))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

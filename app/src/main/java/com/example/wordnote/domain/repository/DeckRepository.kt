@@ -15,7 +15,9 @@ interface DeckRepository {
 
     suspend fun deleteDeck(deckId: String)
 
-    suspend fun addWordsToDeck(deckId: String, wordIds: Set<String>)
-
-    suspend fun removeWordsFromDeck(deckId: String, wordIds: Set<String>)
+    suspend fun changeDeckWords(
+        deckId: String,
+        add: Set<String> = emptySet(),
+        remove: Set<String> = emptySet(),
+    )
 }

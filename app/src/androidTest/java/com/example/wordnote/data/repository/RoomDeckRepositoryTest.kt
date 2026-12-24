@@ -1,5 +1,6 @@
 package com.example.wordnote.data.repository
 
+import android.database.sqlite.SQLiteConstraintException
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.wordnote.domain.model.DeckSummary
 import com.example.wordnote.domain.model.SaveDeckResult
@@ -75,17 +76,46 @@ class RoomDeckRepositoryTest : RepositoryTestBase() {
         val gone = save("gone")
         words.deleteWord(gone)
 
-        decks.addWordsToDeck(a, setOf(apple, pear, gone, "unknown"))
-        decks.addWordsToDeck(a, setOf(apple))
-        decks.addWordsToDeck(b, setOf(apple))
+        decks.changeDeckWords(a, add = setOf(apple, pear, gone, "unknown"))
+        decks.changeDeckWords(a, add = setOf(apple))
+        decks.changeDeckWords(b, add = setOf(apple))
         assertEquals(listOf("pear", "apple"), texts(WordQuery(deckId = a)))
 
-        decks.removeWordsFromDeck(a, setOf(apple, "unknown"))
+        decks.changeDeckWords(a, remove = setOf(apple, "unknown"))
         assertEquals(listOf("pear"), texts(WordQuery(deckId = a)))
         assertEquals(listOf("apple"), texts(WordQuery(deckId = b)))
 
-        decks.addWordsToDeck(a, setOf(apple))
+        decks.changeDeckWords(a, add = setOf(apple))
         assertEquals(2, decks.observeDeck(a).first()!!.wordCount)
         assertEquals(3, count("word_decks"))
+    }
+
+    @Test
+    fun br05_addingAndRemovingInOneCall_appliesBoth() = runBlocking {
+        val deckId = createDeck("A")
+        val apple = save(WordDraft(text = "apple", deckIds = setOf(deckId)))
+        val pear = save("pear")
+
+        decks.changeDeckWords(deckId, add = setOf(pear), remove = setOf(apple))
+
+        assertEquals(listOf("pear"), texts(WordQuery(deckId = deckId)))
+    }
+
+    @Test
+    fun br05_whenAddingFails_theRemovalIsNotWrittenEither() = runBlocking {
+        val deckId = createDeck("A")
+        val apple = save(WordDraft(text = "apple", deckIds = setOf(deckId)))
+        val pear = save("pear")
+        database.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER fail_pear BEFORE INSERT ON word_decks WHEN NEW.wordId = '$pear' " +
+                "BEGIN SELECT RAISE(ABORT, 'forced failure'); END",
+        )
+
+        val result = runCatching {
+            decks.changeDeckWords(deckId, add = setOf(pear), remove = setOf(apple))
+        }
+
+        assertTrue(result.exceptionOrNull() is SQLiteConstraintException)
+        assertEquals(listOf("apple"), texts(WordQuery(deckId = deckId)))
     }
 }

@@ -38,7 +38,7 @@ The owner approved [design 0.4](../design/design-v0.4.md) on 24/12/2026 and aske
 
 | Code | Task | Who | Depends on | Test level | Done when |
 |---|---|---|---|---|---|
-| T1-10 | One transaction that adds and removes words of a deck | dev-data | – | Light | A device test proves both changes happen, and neither happens on failure |
+| T1-10 (done) | One transaction that adds and removes words of a deck | dev-data | – | Light | A device test proves both changes happen, and neither happens on failure |
 | T1-11 | Shared parts: dialogs H-01 to H-04, error state, skeleton, illustrations. S-03 states | dev-ui | – | Light | Matches `s03-*` and `h0*` |
 | T1-12 | S-04 Deck detail, menu, empty deck, add and remove words on one screen | dev-ui | T1-10, T1-11 | Light | Matches `s04-*`. Nothing is written before "Lưu"; the line above it counts both changes |
 | T1-13 | S-05 Word detail and S-06 editing | dev-ui | T1-12 | Light | Matches `s05-*` and `s06-sua-tu`. No typed text is lost when a meaning folds |
