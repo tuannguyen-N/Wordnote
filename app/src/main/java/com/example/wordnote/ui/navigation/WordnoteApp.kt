@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,10 +32,12 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.createGraph
 import com.example.wordnote.ui.component.NavigationItem
 import com.example.wordnote.ui.component.WordnoteNavigationBar
+import com.example.wordnote.ui.theme.Spacing
 
 @Composable
 fun WordnoteApp(
     modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     graph: NavGraphBuilder.(TopLevelTab, NavHostController) -> Unit = { tab, controller ->
         wordnoteGraph(tab, controller)
     },
@@ -53,6 +57,12 @@ fun WordnoteApp(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        snackbarHost = {
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.padding(bottom = Spacing.fabClearance - Spacing.l),
+            )
+        },
         bottomBar = {
             if (destination.showsNavigationBar()) {
                 WordnoteNavigationBar(

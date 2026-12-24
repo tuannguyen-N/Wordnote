@@ -45,6 +45,49 @@
     <string name="vocabulary_error_title">Không đọc được danh sách từ</string>
     <string name="retry">Thử lại</string>
 
+    <string name="save_word">Lưu từ</string>
+    <string name="field_word">Từ tiếng Anh</string>
+    <string name="field_phonetic">Phiên âm</string>
+    <string name="field_phonetic_hint">Ví dụ: /ˈkjʊə.ɹi.əs/</string>
+    <string name="field_part_of_speech">Từ loại</string>
+    <string name="field_part_of_speech_hint">Ví dụ: tính từ</string>
+    <string name="field_vietnamese">Nghĩa tiếng Việt</string>
+    <string name="field_vietnamese_hint">Ví dụ: tò mò</string>
+    <string name="field_definition">Định nghĩa tiếng Anh</string>
+    <string name="field_definition_hint">Giải thích bằng tiếng Anh</string>
+    <string name="field_examples">Ví dụ</string>
+    <string name="field_examples_hint">Mỗi dòng một câu</string>
+    <string name="field_note">Ghi chú</string>
+    <string name="field_note_hint">Thêm ghi chú</string>
+    <string name="primary_meaning">Nghĩa chính</string>
+    <string name="meaning_number">Nghĩa %1$d</string>
+    <string name="add_meaning">Thêm nghĩa</string>
+    <string name="remove_meaning">Xóa nghĩa</string>
+    <string name="make_primary">Đặt làm nghĩa chính</string>
+    <string name="warning_still_studiable">Bạn vẫn lưu và ôn được.</string>
+    <string name="warning_not_studiable">Bạn vẫn lưu được. Muốn ôn thì thêm nghĩa Việt hoặc định nghĩa tiếng Anh.</string>
+    <string name="save_failed">Không lưu được. Hãy thử lại.</string>
+    <string name="save_word_gone">Không lưu được vì từ này đã bị xóa.</string>
+    <string name="word_load_failed">Không đọc được từ này</string>
+    <string name="word_not_found">Từ này không còn nữa</string>
+    <string name="discard_title">Bỏ thay đổi?</string>
+    <string name="discard_message">Những gì bạn vừa nhập sẽ không được lưu.</string>
+    <string name="discard_confirm">Bỏ thay đổi</string>
+    <string name="keep_editing">Sửa tiếp</string>
+    <string name="duplicate_title">Từ này đã được lưu</string>
+    <string name="duplicate_message">“%1$s” đã có trong từ vựng. Nếu mở từ đã lưu, những gì bạn vừa nhập sẽ không được lưu.</string>
+    <string name="duplicate_open">Mở từ đã lưu</string>
+
+    <string name="delete_word">Xóa từ</string>
+    <string name="delete_failed">Không xóa được. Hãy thử lại.</string>
+    <string name="next_review">Ngày ôn tiếp theo</string>
+    <string name="never_reviewed">Chưa ôn lần nào</string>
+    <string name="cannot_review_yet">Chưa ôn được vì thiếu nghĩa</string>
+    <string name="word_deleted">Đã xóa “%1$s”</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="undo_failed_duplicate">Không hoàn tác được vì bạn đã lưu lại từ này.</string>
+    <string name="undo_failed">Không hoàn tác được.</string>
+
     <plurals name="word_count">
         <item quantity="other">%d từ</item>
     </plurals>

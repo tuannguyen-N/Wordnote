@@ -34,7 +34,11 @@ class NavigationTest {
             WordnoteApp(
                 graph = { tab, controller ->
                     controllers[tab] = controller
-                    wordnoteGraph(tab, controller) { onAddWord, _, _ ->
+                    wordnoteGraph(
+                        tab,
+                        controller,
+                        wordEdit = { _, _ -> },
+                    ) { onAddWord, _, _ ->
                         EmptyTabScreen(
                             title = string(R.string.tab_vocabulary),
                             emptyTitle = string(R.string.screen_unfinished),

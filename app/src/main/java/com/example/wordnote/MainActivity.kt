@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.wordnote.ui.navigation.WordnoteApp
+import com.example.wordnote.ui.navigation.WordnoteRoot
 import com.example.wordnote.ui.theme.WordnoteTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WordnoteTheme {
-                WordnoteApp()
+                WordnoteRoot()
             }
         }
     }

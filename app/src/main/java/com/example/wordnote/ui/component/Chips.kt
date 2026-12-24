@@ -98,6 +98,18 @@ fun ActionChip(
 }
 
 @Composable
+fun LabelChip(label: String, modifier: Modifier = Modifier) {
+    ChipContent(
+        label = label,
+        selected = false,
+        container = MaterialTheme.colorScheme.surfaceContainer,
+        content = MaterialTheme.colorScheme.onSurface,
+        icon = null,
+        modifier = modifier.clip(MaterialTheme.shapes.large),
+    )
+}
+
+@Composable
 private fun ChipContent(
     label: String,
     selected: Boolean,
@@ -139,5 +151,6 @@ private fun ChipsPreview() = ComponentPreview {
         DeckChip("Du lịch", selected = true, onSelectedChange = {})
         DeckChip("Từ trong sách", selected = false, onSelectedChange = {})
         ActionChip("Bộ mới", onClick = {}, icon = WordnoteIcons.Add)
+        LabelChip("Công việc")
     }
 }
