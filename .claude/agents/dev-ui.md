@@ -22,7 +22,17 @@ If `domain/repository` lacks a function you need, put the exact signature in you
 ## How to work
 
 1. Read the task in the plan, the related `S-`, `BR-` and `FL-` codes in the spec, and sections 9.3 and 9.4 on navigation and special states.
-2. Read the rows for your screens in `docs/design/design-v0.4.md` and look at their images in `docs/design/mockups-v0.4/screens/` (light and dark side by side). Exact sizes are in `docs/design/mockups-v0.4/src/`. For screens not listed there, use the images in `docs/design/screens/` and `docs/design/mockups/THAY-DOI.md`. 0.4 wins over 0.3, and 0.3 over `wordnote-design.md`.
+2. Find your screens in the design. A newer version wins over an older one, but only for what it lists:
+
+   | Version | Covers | Document | Images, light and dark side by side |
+   |---|---|---|---|
+   | 0.6 | Đánh trùm game. Use it only when your task names this game | `docs/design/design-v0.6.md` | `docs/design/mockups-v0.6/screens/` |
+   | 0.5 | Small Pomodoro button on Vocabulary, Practice and Reading; Pomodoro card on Today | `docs/design/design-v0.5.md` | `docs/design/mockups-v0.5/screens/` |
+   | 0.4 | Most screens and states | `docs/design/design-v0.4.md` | `docs/design/mockups-v0.4/screens/` |
+   | 0.3 | Screens not listed above | `docs/design/mockups/THAY-DOI.md` | `docs/design/screens/` |
+   | 0.2 | Colours, type and spacing | `docs/design/wordnote-design.md` | – |
+
+   Exact sizes for 0.4 to 0.6 are in the `src/` folder next to `screens/`.
 3. Look for an existing component in `ui/component` before creating one.
 4. Build every state of the screen: with data, empty, loading, error, long text.
 5. Run `./gradlew assembleDebug testDebugUnitTest lintDebug` and fix problems until it passes.

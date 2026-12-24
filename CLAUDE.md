@@ -10,19 +10,15 @@ Android app that helps Vietnamese speakers save and remember English vocabulary.
 | Questions waiting for the owner | `docs/waiting-on-owner.md` |
 | How the app must behave (`F-`, `BR-`, `FL-`, `S-` codes) | `docs/wordnote-spec.md` |
 | Where code goes and why | `docs/architecture.md` |
-| How the UI looks | `docs/design/design-v0.4.md` (0.4) for the screens it lists, `docs/design/mockups/THAY-DOI.md` (0.3) for the others, then `docs/design/wordnote-design.md` (0.2) for tokens |
+| How the UI looks | Newest first, each for what it lists: `docs/design/design-v0.6.md` (Đánh trùm game only), `design-v0.5.md` (small Pomodoro button, Pomodoro card on Today), `design-v0.4.md` (most screens), `mockups/THAY-DOI.md` (0.3, the other screens), `wordnote-design.md` (0.2, tokens) |
 | The current tasks | `docs/plans/step-<n>.md` |
 
-The spec is long: search it by code and read only the section you need. For visuals, 0.4 wins over 0.3, and 0.3 over 0.2. For behaviour, the spec wins over the design. When they disagree, report it; do not pick a side yourself.
+The spec is long: search it by code and read only the section you need. For visuals, the newer design version wins. Design 0.6 is approved but is not a go-ahead: plan or build nothing from it until the owner settles MK-03 in `docs/waiting-on-owner.md`. For behaviour, the spec wins over the design. When they disagree, report it; do not pick a side yourself.
 
 ## Commands
 
 Run from the project root:
 
-- Build: `./gradlew assembleDebug`
-- Unit tests: `./gradlew testDebugUnitTest`
-- One test class: `./gradlew testDebugUnitTest --tests "*ClassNameTest"`
-- Lint: `./gradlew lintDebug`, results in `app/build/reports/lint-results-debug.txt`
 - Device tests: `./gradlew connectedDebugAndroidTest`, needs a running emulator
 
 The project path contains spaces, so always quote it.
