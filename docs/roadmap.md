@@ -29,7 +29,7 @@ Statuses: Not started, Awaiting plan approval, In progress, Awaiting acceptance,
 | 5 | Permission request and end-of-phase notification | Background work, notifications, Android limits |
 | 6 | S-01, S-07, S-16 | DataStore, app signing, publishing |
 
-Screens without a design reuse components from the [design document](design/wordnote-design.md) and [mockup 0.3](design/mockups/THAY-DOI.md). Their layout is written into the step's plan for approval before any code.
+The full list, including missing states, is in [missing-designs.md](design/missing-designs.md). Screens without a design reuse components from the [design document](design/wordnote-design.md) and [mockup 0.3](design/mockups/THAY-DOI.md). Their layout is written into the step's plan for approval before any code.
 
 ## Pending decisions
 
