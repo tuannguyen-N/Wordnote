@@ -8,4 +8,9 @@ data class Meaning(
     val meaningVi: String = "",
     val definitionEn: String = "",
     val examples: List<String> = emptyList(),
-)
+) {
+    /** Nothing is filled in, so there is nothing worth saving. */
+    val isEmpty: Boolean
+        get() = partOfSpeech.isBlank() && meaningVi.isBlank() && definitionEn.isBlank() &&
+            examples.all { it.isBlank() }
+}

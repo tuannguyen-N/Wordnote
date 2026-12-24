@@ -17,6 +17,17 @@ data class Word(
     val isStudiable: Boolean
         get() = primaryMeaning?.let { it.meaningVi.isNotBlank() || it.definitionEn.isNotBlank() } == true
 
+    /**
+     * F-05: whether the word or one of its meanings contains [search].
+     * Letter case and extra spaces are ignored, diacritics are not.
+     */
+    fun matchesSearch(search: String): Boolean {
+        val needle = normalizeWordText(search)
+        return needle in normalizedText || meanings.any {
+            needle in normalizeWordText(it.meaningVi) || needle in normalizeWordText(it.definitionEn)
+        }
+    }
+
     /** BR-02: whether the word belongs under the given Vocabulary filter. */
     fun matches(gap: MeaningGap): Boolean = when (gap) {
         MeaningGap.MISSING_MEANING -> !isStudiable
