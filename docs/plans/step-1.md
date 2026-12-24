@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Approved by the owner on 24/12/2026, including the font download |
+| Status | Approved by the owner on 24/12/2026, including the font download. Reopened the same day for design 0.4 |
 | Result | Save, find, edit and delete words and decks without a network. Meanings are typed by hand |
 | Rules | BR-01 to BR-07, FL-07 (except sample decks), section 9.3 |
 | Not included | Dictionary lookup, reviews, sample decks, Settings |
@@ -32,7 +32,25 @@ flowchart LR
 
 The branches T1-02, T1-03 and T1-04, T1-05 run in parallel, each dev in its own worktree.
 
+## Rebuild after design 0.4
+
+The owner approved [design 0.4](../design/design-v0.4.md) on 24/12/2026 and asked to redo step 1 with it. Mockups: `docs/design/mockups-v0.4/screens/`.
+
+| Code | Task | Who | Depends on | Test level | Done when |
+|---|---|---|---|---|---|
+| T1-10 | One transaction that adds and removes words of a deck | dev-data | – | Light | A device test proves both changes happen, and neither happens on failure |
+| T1-11 | Shared parts: dialogs H-01 to H-04, error state, skeleton, illustrations. S-03 states | dev-ui | – | Light | Matches `s03-*` and `h0*` |
+| T1-12 | S-04 Deck detail, menu, empty deck, add and remove words on one screen | dev-ui | T1-10, T1-11 | Light | Matches `s04-*`. Nothing is written before "Lưu"; the line above it counts both changes |
+| T1-13 | S-05 Word detail and S-06 editing | dev-ui | T1-12 | Light | Matches `s05-*` and `s06-sua-tu`. No typed text is lost when a meaning folds |
+| T1-14 | Check the rebuilt screens on an emulator | tester | T1-13 | Standard | Main flow offline, 200% text, small screen, light and dark |
+
+T1-10 and T1-11 run in parallel. Parts that need a later step are left out, not shown disabled; the list is in section 6 of design 0.4.
+
+The three layout problems at 200% text from T1-09 are fixed here as well, because the new layouts touch the same places.
+
 ## Layouts for the two screens without a design
+
+> Replaced by design 0.4. Kept to explain the first version.
 
 **S-05 Word detail**, top to bottom:
 

@@ -275,7 +275,7 @@ The principle is **[Decided]**: practising a word that is not due never shifts i
 | Typed answer | Rating |
 |---|---|
 | Correct on the first try, no hint | Remembered |
-| Correct on the second try, or with a hint | Vague |
+| Correct on the second try, or with a hint (the hint shows the first letter) | Vague |
 | Wrong twice, or the user taps "Không nhớ" | Forgot |
 
 - **BR-32. Synonyms.** If the user types a different saved word that has the same primary meaning, the app says "Đúng nghĩa, nhưng đang cần một từ khác" and does not count it as wrong.
@@ -333,7 +333,7 @@ Lookup must never block saving: the Save button works as soon as the word has te
 ### FL-03. Today's review
 
 1. The Today tab shows the number of due words and new words.
-2. Tap **Ôn ngay** to use Flashcard, or choose **Gõ chữ** for Typing.
+2. Tap **Ôn ngay** to use Flashcard. To review the same words by Typing, open B-01 and choose the source **Chờ ôn** (FL-04).
 3. The app builds the list from BR-14 and BR-15.
 4. Each answer is handled as follows:
 
@@ -352,13 +352,13 @@ flowchart TD
     I --> J
 ```
 
-5. The results show the number of words at each rating and list the forgotten ones. If words remain, offer to continue; if not, offer extra practice.
+5. The results show the number of words at each rating and list the forgotten ones. Each word counts once, by its **first** answer in the session. If words remain, offer to continue; if not, offer extra practice.
 
 ### FL-04. Extra practice
 
 1. Start from the Practice tab, a deck, a passage or the results screen.
-2. Choose the game, the source (all words, one deck, the words of one passage) and the number of words.
-3. The app draws words using BR-21. The list may mix due and not-due words.
+2. Choose the game, the source (all words, one deck, the words of one passage, or **Chờ ôn**) and the number of words: 5, 10, 20 or all, 10 by default.
+3. The app draws words using BR-21. The list may mix due and not-due words. **Chờ ôn** is different: it uses the list and order of today's review (BR-14, BR-15).
 4. Each answer follows the same diagram as FL-03.
 
 If the source has no word that can be studied, the Start button is disabled and gives the reason, for example "3 từ trong bộ này chưa có nghĩa".
@@ -397,7 +397,7 @@ The first time the user taps Start, the app explains why before asking for notif
 ### FL-07. Manage decks
 
 1. Create a deck with a name, or install the sample deck.
-2. Add words: create a new word in the deck, or pick existing ones.
+2. Add words: create a new word in the deck, or tap **Thêm, bỏ từ** to tick the words that belong to it. That one screen adds and removes, and shows how many words will change before saving, so there is no confirm dialog.
 3. Delete a deck: the dialog states "Từ trong bộ vẫn được giữ lại".
 
 Installing the sample deck copies its words into the user's vocabulary with status New. Words the user already has are only linked to the deck; their meanings and progress stay as they are.
@@ -471,7 +471,7 @@ flowchart TD
 - **Start tab** is Today. Each tab keeps its own back stack and scroll position. Tapping the current tab again returns to its root.
 - **Back** at the root of another tab goes to Today; at Today it leaves the app.
 - **The navigation bar** shows on the 4 tabs, Deck detail, Word detail and Sample decks. It is hidden on every other screen, because those need focus or the full screen.
-- **The add-word button (+)** is on Today, Vocabulary and Deck detail. Opened from Deck detail, that deck is already selected. On the Reading tab, the button adds a passage.
+- **The add-word button (+)** is on Today, Vocabulary and Deck detail. Opened from Deck detail, that deck is already selected. An empty deck hides it, because the header card already offers the same action. On the Reading tab, the button adds a passage.
 - **Settings** opens from the icon in Today's header.
 - **Study session**: the Results screen replaces the session, so Back from Results goes to where the session started and never returns to a question. Leaving midway needs no confirmation because every answer is already saved.
 - **Adding or editing a word or passage**: Back asks for confirmation when there are unsaved changes.

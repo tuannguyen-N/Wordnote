@@ -9,10 +9,10 @@ Android app that helps Vietnamese speakers save and remember English vocabulary.
 | Current step, pending decisions | `docs/roadmap.md` |
 | How the app must behave (`F-`, `BR-`, `FL-`, `S-` codes) | `docs/wordnote-spec.md` |
 | Where code goes and why | `docs/architecture.md` |
-| How the UI looks | `docs/design/mockups/THAY-DOI.md` (0.3), then `docs/design/wordnote-design.md` (0.2) |
+| How the UI looks | `docs/design/design-v0.4.md` (0.4) for the screens it lists, `docs/design/mockups/THAY-DOI.md` (0.3) for the others, then `docs/design/wordnote-design.md` (0.2) for tokens |
 | The current tasks | `docs/plans/step-<n>.md` |
 
-The spec is long: search it by code and read only the section you need. For visuals, mockup 0.3 wins over document 0.2. For behaviour, the spec wins over the design. When they disagree, report it; do not pick a side yourself.
+The spec is long: search it by code and read only the section you need. For visuals, 0.4 wins over 0.3, and 0.3 over 0.2. For behaviour, the spec wins over the design. When they disagree, report it; do not pick a side yourself.
 
 ## Commands
 

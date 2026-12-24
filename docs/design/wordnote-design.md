@@ -155,4 +155,4 @@ Phiên âm và định nghĩa của *reluctant*, *curious*, *wander*, *happy* l�
 | DD-02 | Nút + ở đầu trang hay nút nổi? | Đầu trang |
 | DD-03 | Giữ mèo làm hình xuyên suốt? | **[Chốt]** Giữ tranh nét mực, mèo ở S-02 |
 
-Các màn hình còn lại và bảng B-01 đã có bản nháp chờ duyệt ở [design-v0.4.md](design-v0.4.md), dùng lại các thành phần ở mục 5. Danh sách gốc: [missing-designs.md](missing-designs.md).
+Các màn hình còn lại và bảng B-01 đã có thiết kế được duyệt ngày 24/12/2026 ở [design-v0.4.md](design-v0.4.md), dùng lại các thành phần ở mục 5. Danh sách gốc: [missing-designs.md](missing-designs.md).

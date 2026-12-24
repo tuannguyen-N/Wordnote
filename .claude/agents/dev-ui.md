@@ -22,7 +22,7 @@ If `domain/repository` lacks a function you need, put the exact signature in you
 ## How to work
 
 1. Read the task in the plan, the related `S-`, `BR-` and `FL-` codes in the spec, and sections 9.3 and 9.4 on navigation and special states.
-2. Look at the light and dark images in `docs/design/screens/`, then `docs/design/mockups/THAY-DOI.md`. Mockup 0.3 wins over `wordnote-design.md`.
+2. Read the rows for your screens in `docs/design/design-v0.4.md` and look at their images in `docs/design/mockups-v0.4/screens/` (light and dark side by side). Exact sizes are in `docs/design/mockups-v0.4/src/`. For screens not listed there, use the images in `docs/design/screens/` and `docs/design/mockups/THAY-DOI.md`. 0.4 wins over 0.3, and 0.3 over `wordnote-design.md`.
 3. Look for an existing component in `ui/component` before creating one.
 4. Build every state of the screen: with data, empty, loading, error, long text.
 5. Run `./gradlew assembleDebug testDebugUnitTest lintDebug` and fix problems until it passes.

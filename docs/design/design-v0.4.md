@@ -1,8 +1,8 @@
-# Wordnote design 0.4 (draft)
+# Wordnote design 0.4
 
 | | |
 |---|---|
-| Status | **Waiting for the owner's review.** Until it is approved, do not build from it |
+| Status | **Approved by the owner on 24/12/2026**, including DD-04 to DD-07. Build from it |
 | Date | 24/12/2026 |
 | Adds | 57 screens and states that mockup 0.3 does not have |
 | Mockups | Open [mockups-v0.4/index.html](mockups-v0.4/index.html). It explains each screen in Vietnamese. Images, light and dark side by side: `mockups-v0.4/screens/<name>.png` |
@@ -124,9 +124,9 @@ When B-02 opens, the passage scrolls so the word being looked up stays above the
 
 Not checked: a real Android device, TalkBack, landscape, tablets, motion. Screens in mockup 0.3 were not checked again.
 
-## 6. For the owner to decide
+## 6. Decisions by the owner
 
-The mockups show the option in the last column.
+Approved on 24/12/2026 as shown in the last column.
 
 | Code | Question | Shown in the mockup |
 |---|---|---|
@@ -134,9 +134,11 @@ The mockups show the option in the last column.
 | DD-05 | A word can be answered several times in one session. Which answer counts on S-11? | The first. A forgotten word comes back until it is remembered, so counting the last answer would hide most forgotten words. B-03 still shows the last one (BR-16) |
 | DD-06 | Merge adding and removing deck words into one screen? | Yes |
 | DD-07 | What does the hint reveal, and which word counts can be chosen? The spec does not say | The first letter. 5, 10, 20 or all; 10 by default |
-| DD-08 | When to rebuild the step 1 screens? | Not a design choice. Suggested: first task of step 2, because S-04 needs its practice button then |
+| DD-08 | When to rebuild the step 1 screens? | The owner chose to do it now, as part of step 1 |
 
-After approval: update the spec for DD-04 to DD-07, mark 0.4 as current in `CLAUDE.md` and `wordnote-design.md`, and close `missing-designs.md`.
+DD-04 to DD-07 are in the spec: FL-03, FL-04, FL-07, BR-31.
+
+Parts of the step 1 screens that wait for a later step are left out of the app until then, never shown disabled: "Luyện bộ này" (step 2), the listen button, lookup and the Wiktionary link (step 3), saved sentences (step 4), sample decks (step 6).
 
 ## 7. Files
 
