@@ -2,7 +2,7 @@
 
 The only place that records project **progress**. The manager updates it after every task. The content and "Done when" of each step come from [section 12 of the spec](wordnote-spec.md#12-build-order) and are not repeated here.
 
-**Now:** Step 1, waiting for the owner to approve the [plan](plans/step-1.md).
+**Now:** Step 1, task T1-01 of the [plan](plans/step-1.md).
 
 ## Progress
 
@@ -11,7 +11,7 @@ Statuses: Not started, Awaiting plan approval, In progress, Awaiting acceptance,
 | Step | What the user gets | Features | Depends on | Status |
 |---|---|---|---|---|
 | 0 | Workflow, documents and agents ready | – | – | Done, [report](reports/step-0.md) |
-| 1 | Save, find and edit words and decks | F-01, F-04, F-05 | 0 | Awaiting plan approval |
+| 1 | Save, find and edit words and decks | F-01, F-04, F-05 | 0 | In progress |
 | 2 | Today's review, Flashcard, Typing, extra practice | F-06 to F-09 | 1 | Not started |
 | 3 | Type a word and get its definition, hear it spoken | F-02, F-03 | 1 | Not started |
 | 4 | Read a passage and save words from it | F-10, F-11 | 3 | Not started |
@@ -35,7 +35,7 @@ Screens without a design reuse components from the [design document](design/word
 
 | Code | Question | Needed before |
 |---|---|---|
-| RM-01 | What is the real package name, replacing `com.example.wordnote`? Google Play rejects names starting with `com.example`, and the name cannot change after publishing | T1-01, when changing it is cheapest |
+| RM-01 | What is the real package name, replacing `com.example.wordnote`? Google Play rejects names starting with `com.example`, and the name cannot change after publishing | Step 6. Until then keep `com.example.wordnote`; only `applicationId` has to change |
 | RM-02 | Mockup 0.3 drops the "Ôn bằng Gõ chữ" button from Today, but FL-03 in the spec still has it. Is Typing reached only from the Practice tab? | Step 2 |
 | RM-03 | In B-03, mockup 0.3 shows the English definition when a word has no Vietnamese meaning, but BR-08 requires "Chưa có nghĩa tiếng Việt". Which one? | Step 2 |
 | RM-04 | Mockup 0.3 replaces the small Pomodoro bar with a round button in the top corner, but BR-53 still describes a bar on all 4 tabs. Which one? | Step 5 |
@@ -47,3 +47,4 @@ Screens without a design reuse components from the [design document](design/word
 | Date | Change |
 |---|---|
 | 24/12/2026 | Created the roadmap, finished step 0 |
+| 24/12/2026 | Step 1 plan approved. RM-01 moved to step 6 because it does not block the work |

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Awaiting the owner's approval |
+| Status | Approved by the owner on 24/12/2026, including the font download |
 | Result | Save, find, edit and delete words and decks without a network. Meanings are typed by hand |
 | Rules | BR-01 to BR-07, FL-07 (except sample decks), section 9.3 |
 | Not included | Dictionary lookup, reviews, sample decks, Settings |
@@ -11,7 +11,7 @@
 
 | Code | Task | Who | Depends on | Done when |
 |---|---|---|---|---|
-| T1-01 | Add Room, Hilt, Navigation, DataStore, serialization | dev-data | RM-01 | Build, tests and lint pass. The app opens on an emulator. The report states the versions and why they were chosen |
+| T1-01 | Add Room, Hilt, Navigation, DataStore, serialization | dev-data | – | Build, tests and lint pass. The app opens on an emulator. The report states the versions and why they were chosen |
 | T1-02 | Models and repository interfaces for words, meanings and decks. Word text normalisation | dev-data | T1-01 | Unit tests for BR-01, BR-02, BR-03 |
 | T1-03 | Room database and repository implementations | dev-data | T1-02 | Tests against real Room for BR-01 to BR-07. The schema is exported to a file |
 | T1-04 | Colours, type, fonts, shared components | dev-ui | T1-01 | Matches mockup 0.3, including the new dark palette. Light and dark previews exist |
