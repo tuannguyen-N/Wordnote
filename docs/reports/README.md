@@ -1,0 +1,17 @@
+# Báo cáo Wordnote
+
+Đọc ở đây để hiểu mã, không chỉ xem kết quả. Dòng mới nhất ở trên.
+
+| Báo cáo | Nội dung | Ngày | Kết luận |
+|---|---|---|---|
+| [step-0](step-0.md) | Thiết lập quy trình, agent và tài liệu | 24/12/2026 | Xong |
+
+## Có gì trong thư mục này
+
+| File | Trả lời câu hỏi |
+|---|---|
+| [cong-cu.md](cong-cu.md) | Thư viện, công cụ này là gì, vì sao dùng, nằm ở đâu trong mã? |
+| `T<bước>-<số>.md` | Việc này viết mã gì, nên đọc file nào trước, vì sao làm vậy? |
+| `step-<bước>.md` | Sau cả bước, app và mã thay đổi thế nào, tự dùng thử ra sao? |
+
+Mẫu báo cáo từng việc: [report-template.md](../../.claude/skills/run-task/report-template.md).

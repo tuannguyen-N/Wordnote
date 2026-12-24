@@ -1,0 +1,30 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Kotlin, ký app
+.kotlin/
+*.jks
+*.keystore
+
+# Claude Code: chỉ giữ cấu hình dùng chung
+.claude/logs/
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Skill cài từ ngoài, khôi phục bằng skills-lock.json
+.agents/
+.claude/skills/design-taste-frontend

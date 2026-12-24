@@ -1,0 +1,192 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>S-02 Chưa có từ | Wordnote</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans:wght@400&display=swap"><style>/* Token: đặt tên theo vai trò của Material 3, xem docs/design/wordnote-design.md */
+:root{
+  --surface:#F1F1F4; --container-lowest:#FFFFFF; --container:#E8E8ED; --container-high:#DCDCE3;
+  --on-surface:#232327; --on-surface-variant:#5C5C64; --outline:#7C7C86;
+  --primary:#29292D; --on-primary:#FFFFFF;
+  --header:#29292D; --on-header:#FFFFFF; --on-header-variant:#BDBDC6; --header-track:#787882;
+  --warning-container:#FBEBCB; --on-warning-container:#5F3D00;
+  --shadow:0 6px 24px rgb(35 35 39 / .07);
+  --ink:#232327; --paper:#FFFFFF; --shade:#D9D9E0;
+  --xs:4px; --s:8px; --m:12px; --l:16px; --xl:24px; --xxl:32px;
+}
+[data-theme=dark]{
+  --surface:#131315; --container-lowest:#1F1F22; --container:#2B2B2F; --container-high:#3B3B41;
+  --on-surface:#EDEDF0; --on-surface-variant:#B4B4BD; --outline:#8C8C96;
+  --primary:#EDEDF0; --on-primary:#1B1B1E;
+  --header:#2B2B2F; --on-header:#F4F4F6; --on-header-variant:#BDBDC6; --header-track:#7E7E88;
+  --warning-container:#43300C; --on-warning-container:#FBDFA6;
+  --shadow:0 0 0 rgb(0 0 0 / 0);
+  --ink:#EDEDF0; --paper:#1F1F22; --shade:#46464D;
+}
+*{box-sizing:border-box;margin:0}
+html{font-size:16px;-webkit-text-size-adjust:none}
+body{background:var(--surface);color:var(--on-surface);font:400 1rem/1.5 "Be Vietnam Pro",sans-serif;overflow-wrap:break-word;text-wrap:pretty}
+button,input,textarea{font:inherit;color:inherit;border:0;background:none;border-radius:0}
+button,a{cursor:pointer;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--on-surface);outline-offset:2px}
+svg{display:block;flex:none}
+.k{fill:var(--ink)}.p{fill:var(--paper)}.g{fill:var(--shade)}
+.ic{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:1.125rem;height:1.125rem;stroke-width:2}
+.ic .f{fill:currentColor}
+.ipa{white-space:nowrap;font-family:"Noto Sans",sans-serif;font-weight:400;color:var(--on-surface-variant)}
+
+.screen{position:relative;display:flex;flex-direction:column;width:100%;max-width:412px;height:100dvh;max-height:915px;margin:0 auto;overflow:hidden;background:var(--surface)}
+.scroll{flex:1;min-height:0;overflow:hidden auto;padding:0 20px var(--xl);scrollbar-width:none}
+.sys{display:flex;justify-content:space-between;align-items:center;flex:none;height:40px;padding:0 24px;font:500 14px/1 "Be Vietnam Pro"}
+.sys i{display:flex;gap:6px}.sys svg{height:14px;fill:currentColor}
+.gest{flex:none;height:24px;display:grid;place-items:center}.gest::after{content:"";width:108px;height:4px;border-radius:4px;background:currentColor;opacity:.75}
+
+/* Chữ */
+h1{font-weight:700;font-size:1.75rem;line-height:1.25;letter-spacing:-.01em}
+h2{font-weight:600;font-size:1.25rem;line-height:1.35}
+h3{font-weight:600;font-size:1.0625rem;line-height:1.4}
+.sub{color:var(--on-surface-variant)}
+.cap{font-size:.875rem;line-height:1.45;color:var(--on-surface-variant)}
+
+/* Thanh đầu */
+.bar{display:flex;align-items:center;gap:var(--s);min-height:64px;padding:var(--s) 0}
+.bar.in{padding:var(--s) 8px;flex:none}
+.bar>.grow{flex:1;min-width:0}
+.bar.in h2{font-size:1.125rem}
+.ib{flex:none;display:grid;place-items:center;width:max(48px,1.5rem + 8px);aspect-ratio:1;border-radius:50%}
+.ib.tone{background:var(--container-lowest)}
+
+/* Nút */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s);min-height:56px;padding:12px 24px;border-radius:28px;font-weight:600;line-height:1.3;text-align:center}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.tonal{background:var(--container)}
+.btn.text{min-height:48px;padding:12px 16px}
+.wide{width:100%}
+
+/* Bề mặt */
+.card{background:var(--container-lowest);border-radius:28px;box-shadow:var(--shadow)}
+
+/* Điều hướng */
+.dock{position:relative;flex:none;background:var(--container-lowest);border-radius:28px 28px 0 0;box-shadow:0 -4px 24px rgb(35 35 39 / .06)}
+.nav{display:flex;padding:8px 8px 0}
+.nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 4px;min-height:60px;font-weight:500;font-size:min(.8125rem,17px);line-height:1.25;text-align:center;color:var(--on-surface-variant)}
+.nav .ic{width:min(1.5rem,32px);height:min(1.5rem,32px)}
+.nav a[aria-current]{color:var(--on-surface);font-weight:700}
+.nav a[aria-current] .ic{stroke-width:2.1}
+.nav a[aria-current]::after{content:"";width:18px;height:3px;border-radius:3px;background:currentColor}
+.mini{display:flex;align-items:center;gap:var(--m);padding:6px 8px 6px 24px;min-height:60px;border-bottom:1px solid var(--container)}
+.mini b{font-weight:600;font-variant-numeric:tabular-nums}.mini .grow{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:12px}
+
+/* S-02 */
+.review{padding:20px;margin-top:var(--s)}
+.review .pic{display:block;width:100%;height:auto;margin:0 0 var(--l)}
+.review .num{font-weight:700;font-size:2rem;line-height:1.2;letter-spacing:-.02em}
+.review .btn{margin-top:20px}.review .btn+.btn{margin-top:var(--xs)}
+.row{display:flex;align-items:center;gap:var(--l)}
+.pomo{display:block;container-type:inline-size;margin-top:var(--l);padding:14px 14px 14px 20px}.pomo .grow{flex:1;min-width:0}
+.pomo .ib{background:var(--container)}
+.pomo .mini-art{width:52px}
+@container (max-width:18rem){.pomo .mini-art{display:none}}
+
+/* B-03 */
+.under{display:contents}
+.dlg{position:absolute;left:20px;right:20px;top:50%;transform:translateY(-50%);max-height:min(82%,680px);display:flex;flex-direction:column;border-radius:28px;background:var(--container-lowest);overflow:hidden}
+.dlg h2{padding:24px 24px 8px}
+.dlg .in{flex:1;min-height:0;overflow:auto;padding:0 24px 8px;scrollbar-width:none}
+.dlg .lv{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:12px 0 6px;background:var(--container-lowest);font-size:.9375rem;color:var(--on-surface-variant)}
+.seen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;min-height:48px;padding:6px 0}
+.seen b{font-weight:600;font-size:1.0625rem}
+.dlg .ft{flex:none;padding:12px 24px 24px}
+
+/* S-03 */
+.search{display:flex;align-items:center;gap:var(--m);min-height:56px;padding:0 20px;border-radius:28px;background:var(--container-lowest);color:var(--on-surface-variant)}
+.search input{flex:1;min-width:0;height:56px;outline:0}.search input::placeholder{color:var(--on-surface-variant);opacity:1}
+.search:focus-within{outline:2px solid var(--on-surface)}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:var(--m);margin-top:20px;min-height:48px}
+.sec a{display:flex;align-items:center;min-height:48px;font-weight:500;font-size:.875rem;color:var(--on-surface-variant)}
+.decks{display:flex;gap:var(--m);margin:0 -20px;padding:4px 20px 8px;overflow-x:auto;scrollbar-width:none}
+.deck{flex:0 0 8.25rem;padding:8px 8px 14px;border-radius:24px;background:var(--container-lowest)}
+.deck .pic{border-radius:18px;background:var(--surface);--paper:var(--container-lowest);padding:12px 14px;margin-bottom:10px}
+.deck .pic svg{width:100%;height:auto}
+.deck h3{font-size:.9375rem;padding:0 6px}.deck .cap{padding:0 6px}
+.chips{display:flex;gap:var(--s);margin:0 -20px var(--s);padding:0 20px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 18px;border-radius:24px;font-weight:500;font-size:.9375rem;background:var(--container)}
+.chip[aria-pressed=true],.chip.on{background:var(--primary);color:var(--on-primary);font-weight:600}
+.words{padding:6px 20px}.hd{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+.word{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--m);min-height:72px;padding:11px 0}
+.word .grow{flex:1 1 9rem;min-width:0}.word h3 .ipa{font-size:.875rem;margin-left:4px;white-space:nowrap}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:.875rem;color:var(--on-surface-variant)}
+
+/* S-06 */
+label,.lab{display:block;font-weight:600;font-size:.9375rem;margin-bottom:var(--s)}
+.field{display:flex;align-items:center;min-height:60px;border-radius:20px;background:var(--container-lowest);box-shadow:inset 0 0 0 1px var(--outline);padding:0 6px 0 18px}
+.field input{flex:1;min-width:0;height:60px;outline:0;font-size:1rem}
+.field input::placeholder{color:var(--on-surface-variant);opacity:1}
+.field.big input{font-weight:700;font-size:1.375rem}
+.field:focus-within{box-shadow:inset 0 0 0 2px var(--on-surface)}
+.found{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s);margin:var(--xs) 0 var(--m)}
+.warn{padding:16px;border-radius:20px;background:var(--warning-container);color:var(--on-warning-container)}
+.warn .row{align-items:flex-start;gap:10px;font-weight:600}
+.warn p{font-size:.9375rem;line-height:1.45;margin-top:4px;font-weight:400}
+.warn label{margin-top:14px}
+.warn .field{color:var(--on-surface)}
+.sense{display:flex;gap:14px;padding:14px 18px 14px 16px;text-align:left;width:100%}
+.radio{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--outline)}
+.on>.radio{box-shadow:inset 0 0 0 7px var(--on-surface)}
+.senses{overflow:hidden;padding:6px 0}
+.foot{flex:none;padding:12px 20px 0;background:var(--surface)}
+.novi{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-weight:500;font-size:.875rem;color:var(--on-surface-variant)}
+.tag{font-weight:500;font-size:.8125rem;color:var(--on-surface-variant)}
+
+/* S-09 */
+.top{flex:none;background:var(--header);color:var(--on-header);padding-bottom:52px}
+.top .bar{padding:var(--s)}.top .cap{color:var(--on-header-variant)}
+.ticks{display:flex;align-items:center;gap:6px;height:36px;margin:6px 28px 0}
+.ticks i{flex:1;border-radius:4px;background:var(--header-track);height:14px}
+.ticks i.ok{background:var(--on-header);height:28px}.ticks i.now{height:36px;background:none;box-shadow:inset 0 0 0 2px var(--on-header)}
+.sheet{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;margin-top:-32px;border-radius:32px 32px 0 0;background:var(--container-lowest)}
+.front{gap:20px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:24px;overflow:auto;width:100%}
+.disc{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;place-items:center;align-content:center;gap:10px;width:min(100%,304px);min-height:304px;padding:32px 20px;border-radius:152px;background:var(--surface)}
+.term{font-weight:700;font-size:min(2.5rem,13.5vw);line-height:1.15;letter-spacing:-.02em;max-width:100%}
+.disc .ipa{font-size:1.125rem}
+.back{flex:1;overflow:auto;padding:24px 24px 8px}
+.back .mean{font-weight:700;font-size:1.75rem;line-height:1.3;margin:20px 0 6px;letter-spacing:-.01em}
+.back .ex{margin-top:20px;padding:16px 18px;border-radius:20px;background:var(--surface)}
+.more{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:56px;margin-top:8px;font-weight:500;text-align:left}
+.rate{display:flex;flex-wrap:wrap;gap:var(--s);padding:12px 20px 4px}
+.rate button{flex:1 1 6.25rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:80px;padding:12px 8px;border-radius:24px;background:var(--container);font-weight:600}
+.sheet{container-type:inline-size}
+/* Chữ lớn: ba nút xếp dọc, icon nằm cạnh nhãn để chừa chỗ cho nghĩa */
+@container (max-width:20rem){.rate button{flex:1 1 100%;flex-direction:row;min-height:56px;padding:6px}.rate{gap:6px;padding-top:8px}.back{padding-top:16px}}
+.pad{padding:0 20px}
+
+/* S-13 */
+.read h1{margin:4px 0 6px}
+.read p.t{font-size:1.125rem;line-height:1.85;margin-top:18px}
+mark{color:inherit;background:var(--container-high);border-radius:5px;padding:1px 3px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+mark.sel{background:var(--primary);color:var(--on-primary);text-decoration:none}
+.scrim{position:absolute;inset:0;background:rgb(10 10 12 / .38)}
+.bs{position:absolute;left:0;right:0;bottom:0;max-height:80%;display:flex;flex-direction:column;border-radius:32px 32px 0 0;background:var(--container-lowest)}
+.bs .grab{flex:none;width:36px;height:4px;border-radius:4px;background:var(--outline);margin:12px auto 4px}
+.bs .in{overflow:auto;padding:8px 24px 4px;min-height:0}
+.bs .vi{font-weight:600;font-size:1.25rem;line-height:1.4;margin-top:12px}
+.quote{margin-top:14px;padding:12px 16px;border-radius:18px;background:var(--surface);font-size:.9375rem}
+.src{display:inline-flex;align-items:center;gap:6px;min-height:48px;font-size:.875rem;font-weight:500;color:var(--on-surface-variant);text-decoration:underline;text-underline-offset:3px}
+.base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin-top:8px}
+.bs .chip{background:var(--container)}.bs .chip.on{background:var(--container-high);color:inherit}
+.bs .chips{margin:0 -24px;padding:0 24px}
+.bs .foot{background:none}
+
+/* S-15 */
+.focus{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(16px,3dvh,28px);padding:8px 24px 16px;text-align:center}
+.ring{position:relative;margin-top:10px;width:min(100%,312px,40dvh);aspect-ratio:1;flex:none;display:grid;place-items:center}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring .face{position:relative;width:82%;aspect-ratio:1;border-radius:50%;background:var(--container-lowest);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ring .face svg{width:44%;height:auto}
+.time{font-weight:700;font-size:min(3.25rem,76px,7.5dvh);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.legs{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.legs i{width:28px;height:8px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--outline)}
+.legs i.f{background:var(--on-surface);box-shadow:none}.legs i.h{background:linear-gradient(90deg,var(--on-surface) 27%,transparent 27%)}
+.ctl{display:flex;align-items:center;justify-content:center}
+.play{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--primary);color:var(--on-primary)}
+.play .ic{width:32px;height:32px}
+</style><script>const q=new URLSearchParams(location.search);document.documentElement.dataset.theme=q.get('theme')||'light';if(q.get('font'))document.documentElement.style.fontSize=16*q.get('font')+'px';addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href');if(h==='#')e.preventDefault();else if(!h.startsWith('http')&&location.search){e.preventDefault();location.href=h+location.search}})</script></head><body><div class="screen"><div class="sys" aria-hidden="true"><span>9:41</span><i><svg viewBox="0 0 18 14"><path d="M9 13.500 0 3.200a13.500 13.500 0 0 1 18 0z"/></svg><svg viewBox="0 0 10 16"><rect y="2" width="10" height="14" rx="2"/><rect x="3" width="4" height="3" rx="1"/></svg></i></div><main class="scroll"><header class="bar"><div class="grow"><h1>Hôm nay</h1></div><a class="ib tone" href="s06-them-tu.html" aria-label="Thêm từ"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a><button class="ib tone" aria-label="Cài đặt"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.75"/><circle cx="8" cy="17" r="2.75"/></svg></button></header><section class="card review"><svg class="pic" viewBox="0 4 260 154" role="img" aria-label="Cuốn sổ mở với một mầm cây"><path class="k" d="M20.3 113.2L19.6 116.5L19 121.2L18.7 126.6L18.5 131.6L18.5 136.7L18.7 142L19.5 146.7L20.3 150L20.4 150L20.8 146.7L21 141.9L20.6 136.6L20.4 131.6L20.4 126.6L20.7 121.3L20.7 116.6L20.4 113.2Z"/><path class="k" d="M28.8 113.8L28.2 117L27.9 121.7L27.7 126.9L27.8 131.9L27.9 136.9L28 142.1L28.3 146.8L28.8 150L29 150L29.3 146.7L29.2 142.1L28.9 136.8L28.8 131.9L29.1 127L29.3 121.7L29.4 117.1L29 113.8Z"/><path class="k" d="M37.6 92.3L37.1 95.4L36.6 99.8L36.5 104.9L36.4 110.5L36.2 116L36.1 121.2L36.2 126.3L36.1 131.9L36.2 137.4L36.5 142.6L37.1 146.9L37.6 150L37.8 150L38.2 146.8L38.4 142.5L38.3 137.3L38 131.8L37.6 126.3L37.6 121.2L37.6 116L37.7 110.5L38 105L38.3 99.8L38.2 95.5L37.8 92.3Z"/><path class="k" d="M46.1 92.4L45.8 95.5L45.7 99.9L45.8 105L45.8 110.5L45.8 116.1L45.7 121.2L45.5 126.3L45.4 131.9L45.4 137.4L45.6 142.5L45.9 146.9L46.1 150L46.2 150L46.6 146.9L47 142.5L47.3 137.4L47.5 131.9L47.5 126.3L47.4 121.2L47.3 116.1L47.2 110.5L47 105L46.9 99.9L46.6 95.5L46.3 92.4Z"/><path class="k" d="M215.9 111.9L215.6 115.3L215.6 120.2L215.5 125.8L215.6 130.9L215.4 136.1L215.3 141.6L215.5 146.5L215.9 150L216.1 150L216.8 146.6L217.5 141.7L217.8 136.2L217.7 130.9L217.7 125.7L217.2 120.2L216.7 115.3L216.1 111.9Z"/><path class="k" d="M223.4 128.4L222.6 133.1L222.6 139.2L222.6 145.3L223.4 150L223.6 150L224.5 145.3L224.5 139.2L224.4 133.1L223.6 128.4Z"/><path class="k" d="M232.1 109L231.3 112.6L231 117.9L231.1 123.9L231.1 129.5L230.8 135.1L230.7 141L231.1 146.3L232.1 150L232.4 150L233.2 146.3L233.5 141L233.2 135.1L232.9 129.5L233 123.9L233.2 117.9L233.1 112.7L232.4 109Z"/><path class="k" d="M238 113.2L237.5 116.6L237.3 121.4L237.4 126.6L237.6 131.6L237.4 136.6L237.3 141.9L237.5 146.6L238 150L238.2 150L239.2 146.8L240 142L240.5 136.7L240.5 131.6L240.5 126.5L240 121.2L239.2 116.5L238.2 113.2Z"/><path class="k" d="M6 151.4L8.6 151.5L11.7 151.7L15 151.8L18.7 152.2L22.7 152.3L27 152.6L31.5 152.9L36.2 152.9L41.2 152.5L46.3 152.4L51.6 152.5L57 152.6L62.6 153L68.2 153.3L73.9 153.4L79.6 153.3L85.3 153.3L91.1 153L96.8 153.1L102.4 153.1L108 153.1L113.5 153.3L118.8 153.4L124 153.6L129 153.4L134 153.3L139.2 153.2L144.5 152.8L150 152.9L155.6 153L161.2 152.9L166.9 153.2L172.7 153L178.4 153L184.1 152.5L189.8 152.5L195.4 152.2L201 152L206.4 152.1L211.7 152.1L216.8 152.2L221.8 152.2L226.5 152.2L231 151.8L235.3 151.4L239.3 151.1L243 150.8L246.3 150.7L249.4 150.7L252 150.5L252 149.5L249.3 149.4L246.3 149.5L242.9 149.6L239.2 149.4L235.2 149.2L231 149L226.5 148.8L221.7 149L216.8 149.2L211.6 149.5L206.3 149.7L200.9 150.1L195.4 150L189.8 149.9L184.1 150.1L178.4 149.9L172.6 150L166.9 150L161.2 150.5L155.6 150.5L150 150.8L144.5 151L139.2 150.7L134 150.7L129 150.6L124 150.4L118.8 150.6L113.5 150.7L108 150.9L102.4 150.8L96.8 150.8L91.1 150.9L85.4 150.4L79.6 150.3L73.9 150.1L68.2 150.2L62.6 150.3L57.1 150.6L51.6 150.6L46.4 150.6L41.2 150.3L36.3 149.8L31.5 149.7L27 149.9L22.7 150L18.7 150.1L15.1 150.4L11.7 150.5L8.7 150.6L6 150.6Z"/><path class="k" d="M130.6 103.9L131.1 100.7L130.8 96.4L130 91.4L129.2 86.1L128.4 80.8L128.1 76L128.7 70.4L129.8 64.5L131 58.8L132 53.8L131.7 50.1L130.3 49.9L128.7 53.2L127.7 58.1L126.8 64L126.1 70.1L125.9 76L125.9 80.9L126 86.4L126.5 91.9L127.1 96.9L128.1 101.1L129.4 104.1Z"/><path class="k" d="M129 82L126.2 84.6L121.4 86.4L116.4 87.3L111.6 87L106.7 85.7L102.3 83.6L98.5 80.4L95.1 76.3L92.4 72.7L89.1 68.6L88.2 65.5L91.7 63.9L97.7 63.2L102.5 62.7L107.9 62.5L112.9 63.1L117.2 64.9L121 67.5L124.1 70.6L128 76.4Z"/><path class="k" d="M128.1 81L125.7 83.7L121 85.3L116.3 85.9L111.9 85.6L107.3 84.1L103.2 82.2L99.6 79.2L96.2 75.4L93.5 71.9L89.9 68.1L89.1 66L92.1 65.3L97.9 64.8L102.6 64.4L107.9 64L112.5 64.6L116.5 66.1L120.2 68.5L123.2 71.3L127 76.9L127.8 81.7L125.2 83.5L127.1 85.6L130.2 82.3L129 76L125 69.9L121.8 66.6L117.8 63.7L113.3 61.6L108 60.9L102.4 61L97.5 61.5L91.4 62.5L87.3 65L88.3 69L91.4 73.5L94 77.2L97.3 81.5L101.4 85L106.1 87.3L111.4 88.4L116.5 88.8L121.7 87.6L126.6 85.4L129.9 83Z"/><path class="p" d="M126.4 80.5L123.5 78.5L119 76.5L114 74.2L109.3 72.1L104.7 70.3L99.9 68.6L95.6 67.1L92.4 66.8L92.2 67.6L94.9 69.2L99.2 70.5L104 72.1L108.6 73.7L113.3 75.7L118.3 78L122.7 80.2L126 81.2Z"/><path class="p" d="M116.7 76.9L112.7 78.3L109 80.5L109.2 80.9L113.2 79.4L116.8 77.2Z"/><path class="p" d="M117 77L115.9 72.9L114 69.1L113.6 69.2L114.7 73.3L116.6 77.1Z"/><path class="p" d="M108.5 73.5L104.4 74.9L100.8 77.1L101.1 77.6L105.1 76.3L108.7 74Z"/><path class="p" d="M108.9 73.7L108 69.5L105.9 65.8L105.4 66L106.3 70.1L108.3 73.9Z"/><path class="p" d="M101.2 70.6L97.2 72.1L93.5 74.2L93.7 74.6L97.7 73.1L101.3 70.9Z"/><path class="p" d="M101.5 70.7L100.5 66.6L98.5 62.8L98 63L99 67.1L101 70.9Z"/><path class="p" d="M129 72L128.7 68L130.3 62.9L132.7 58.2L136 54.5L140.3 51.3L144.9 49L150 47.9L155.5 47.8L160.2 47.9L165.7 47.8L168.8 49L167.9 53L164.7 58.3L162 62.6L158.6 67.2L154.9 70.9L150.7 73.2L146.1 74.7L141.5 75.3L136.7 75.2L131.9 74.2Z"/><path class="k" d="M130.3 71.9L130.3 68.2L132 63.6L134.1 59.2L137.1 55.6L140.9 52.2L145.3 50L150.1 48.9L155.5 49.1L160.2 49.2L165.5 49.3L167.2 49.7L166.5 52.3L163.3 57.5L161 61.9L157.9 66.5L154.2 69.9L150.2 72.1L145.7 73.1L141.5 73.7L136.9 73.6L132.6 72.6L130.3 71.3L129.9 67.9L127.5 68.1L127.7 72.7L131.3 75.8L136.5 76.7L141.6 76.9L146.4 76.3L151.2 74.4L155.7 71.9L159.4 67.9L162.9 63.2L166 59.2L169.3 53.6L170.5 48.3L165.9 46.3L160.2 46.6L155.5 46.4L149.9 46.9L144.6 47.9L139.7 50.3L135 53.4L131.3 57.3L128.5 62.2L127.1 67.8L127.7 72.1Z"/><path class="k" d="M131.7 70.8L135.3 69.7L140 67.5L145.2 64.9L150 62.4L154.4 59.6L158.7 56.4L162.6 53.8L165 51.5L164.7 51.1L161.7 52.5L157.8 55.1L153.2 57.7L148.8 60.3L144.2 62.9L139 65.6L134.4 68L131.5 70.2Z"/><path class="k" d="M141.2 65.2L142.6 60.9L143.1 56.5L142.7 56.5L141.3 60.7L140.7 65Z"/><path class="k" d="M140.9 65.4L144.9 67.2L149.3 68L149.5 67.4L145.4 65.6L141 64.8Z"/><path class="k" d="M149.2 60.6L150.5 56.3L151.1 51.9L150.7 51.9L149.3 56.1L148.7 60.4Z"/><path class="k" d="M148.9 60.7L152.9 62.4L157.3 63.4L157.4 62.9L153.3 61.2L149 60.3Z"/><path class="k" d="M156.3 56.4L157.6 52.2L158.2 47.8L157.8 47.7L156.5 51.9L155.9 56.3Z"/><path class="k" d="M156 56.5L160.1 58.3L164.4 59.2L164.6 58.7L160.5 57.1L156.1 56.2Z"/><path class="p" d="M131 54L127.4 52.8L123.3 49.6L120.1 45.8L118 41.5L116.6 36.5L116.2 31.6L117.2 26.7L119 21.8L120.8 17.7L122.7 12.7L124.9 10.4L128.1 12.7L131.7 17.5L134.5 21.4L137.4 26L139.3 30.6L139.9 35.2L139.5 39.8L138.4 44.1L135.3 50.4Z"/><path class="k" d="M131.3 52.9L128.1 51.5L124.4 48.5L121.5 44.8L119.5 40.9L118 36.3L117.6 31.7L118.1 27L120 22.2L121.8 18.1L123.8 13.4L124.9 11.9L126.8 13.9L130.3 18.5L133.2 22.3L136.3 26.5L138.4 30.9L138.8 35.2L138.5 39.7L137 43.5L134 49.4L130.5 52.4L127.9 51.1L126.8 54.5L131.5 55.6L136.7 51.4L139.9 44.6L140.6 40L141 35.2L140.3 30.4L138.4 25.4L135.8 20.5L133.1 16.5L129.3 11.5L124.9 8.9L121.6 12.1L119.8 17.3L118 21.4L116.2 26.5L114.9 31.6L115.3 36.8L116.4 42.1L118.7 46.7L122.2 50.7L126.6 54.1L130.7 55.1Z"/><path class="k" d="M130.9 51L131.2 47.5L131.1 42.5L130.6 37L130 31.9L128.9 27.1L127.9 22.1L126.8 17.7L125.8 14.7L125.2 14.8L125.5 18L126.2 22.4L127.1 27.4L127.7 32.3L128.3 37.3L128.8 42.7L129.4 47.7L130.3 51.1Z"/><path class="k" d="M129.3 40.7L126 38L122.3 36L122.1 36.3L125.3 39L129 41.2Z"/><path class="k" d="M129.4 41.1L132.4 38.1L134.7 34.5L134.4 34.3L131.3 37.2L129 40.8Z"/><path class="k" d="M128.1 32L124.8 29.3L121.1 27.2L120.9 27.6L124.1 30.3L127.8 32.4Z"/><path class="k" d="M128.1 32.3L131 29.3L133.4 25.8L133.1 25.6L130.2 28.6L127.8 32.1Z"/><path class="k" d="M127 24.1L123.8 21.3L120 19.4L119.8 19.8L122.9 22.6L126.7 24.6Z"/><path class="k" d="M127.1 24.6L130.1 21.6L132.4 18L132 17.7L129 20.6L126.6 24.2Z"/><path class="p" d="M128 112L125.5 107.5L122 104.2L117.8 101.7L113.1 99.8L108 98L103.4 96.6L98.2 95.6L92.8 94.8L87.1 94.2L81.5 94L76 94L71.2 94.2L66.2 94.5L61 95L56 95.8L51.4 96.8L47.3 98.2L44 100L40.8 103.4L38.9 107.7L37.8 112.5L37 117.4L36 122L33.7 128L31.1 134.3L30 139.7L32 143L34.8 143.5L38.6 143.2L43.3 142.4L48.6 141.2L54.2 139.9L59.8 138.6L65.2 137.6L70 137L75.2 136.8L80.3 136.7L85.4 136.8L90.3 137.1L95.1 137.5L99.7 138.2L104 139L109.8 141.4L115.5 145.1L120.6 148.7L124.9 150.8L128 150L129.3 147.4L130.2 143.4L130.6 138.3L130.8 132.6L130.5 126.6L130 121L129.1 115.9Z"/><path class="k" d="M129.4 111.2L127 106.3L123 102.8L118.5 100.3L113.6 98.5L108.4 96.8L103.6 95.5L98.4 94.3L92.9 93.4L87.2 92.5L81.5 92.1L76 92.1L71.1 92.7L66 93.1L60.9 94L55.8 94.5L51 95.6L46.7 96.8L42.9 98.6L39.3 102.4L37.2 107.1L36.4 112.2L35.6 117.2L34.7 121.6L32.6 127.5L29.8 133.8L28.4 139.8L31 144.2L34.7 145.3L38.9 144.9L43.7 144.1L48.9 142.5L54.5 141L60 139.6L65.3 138.7L70.1 138.5L75.2 138.6L80.3 138.5L85.3 138.7L90.2 138.6L95 138.8L99.5 139.5L103.6 140.2L109.1 142.7L114.5 146.5L119.6 150.3L124.6 152.6L129 151.3L130.8 147.9L131.4 143.6L131.9 138.4L132 132.6L131.8 126.6L131.6 120.7L130.9 115.6L129.8 111.2L126.9 106.7L124.1 108.3L126.2 112.8L127.4 116.3L128.3 121.2L129.2 126.7L129.5 132.6L129.4 138.2L128.9 143.2L127.8 146.9L127 148.7L125.2 149L121.6 147.1L116.4 143.7L110.5 140.1L104.4 137.8L99.9 136.9L95.3 136.3L90.4 135.6L85.4 134.9L80.3 135L75.1 135L69.9 135.5L65 136.4L59.6 137.5L53.9 138.7L48.3 139.9L43 140.7L38.4 141.5L34.8 141.7L33 141.8L31.5 139.5L32.4 134.7L34.8 128.4L37.3 122.4L38.3 117.7L39.1 112.8L40.6 108.3L42.3 104.4L45.1 101.4L47.9 99.7L51.7 98.1L56.3 97.1L61.2 96.1L66.3 96L71.3 95.6L76 95.9L81.4 95.8L87 95.9L92.6 96.1L98 96.8L103.1 97.8L107.6 99.2L112.6 101L117.1 103.2L121 105.5L123.9 108.7L126.6 112.8Z"/><path class="p" d="M128 112L130.8 107.5L134.7 104.2L139.4 101.7L144.6 99.8L150 98L154.8 96.6L160 95.6L165.5 94.8L171.1 94.2L176.7 94L182 94L187.4 94.2L192.9 94.7L198.4 95.4L203.6 96.4L208.2 98L212 100L215.2 103.4L217.4 107.7L218.8 112.5L219.9 117.4L221 122L223.4 128L226 134.3L227.1 139.7L225 143L222.1 143.5L218.2 143.2L213.3 142.4L207.9 141.2L202.1 139.9L196.4 138.6L190.9 137.6L186 137L180.8 136.8L175.6 136.7L170.6 136.8L165.6 137.1L160.8 137.5L156.3 138.2L152 139L146.2 141.4L140.5 145.1L135.4 148.7L131.1 150.8L128 150L126.7 147.4L125.8 143.4L125.3 138.3L125.1 132.6L125.3 126.6L125.9 121L126.8 115.9Z"/><path class="k" d="M129.1 112.7L131.9 108.4L135.6 105.4L140.1 103.3L145.3 101.6L150.6 99.8L155.2 98.2L160.2 96.9L165.7 96L171.2 95.3L176.7 95.3L182 95.5L187.2 96.1L192.7 96.5L198.1 97.2L203.3 97.9L207.7 99.3L211.2 101L214.4 104L216 108.2L217.1 112.9L218.1 117.8L219.4 122.5L221.9 128.6L224.5 134.7L225.8 139.5L224.4 142.2L222.1 142.4L218.3 141.8L213.6 140.8L208.2 139.6L202.6 138L196.8 136.8L191.1 136.2L186.1 135.7L180.8 135.7L175.6 135.6L170.5 135.5L165.5 135.5L160.6 135.8L156 136.3L151.5 137.4L145.4 139.9L139.8 144L134.8 147.7L130.9 149.5L128.9 148.9L128.3 146.9L127.4 143.1L127.3 138.2L126.7 132.6L127 126.8L127.2 121.1L127.8 116.2L129.1 112.5L132 108.2L129.7 106.8L126.9 111.5L125.7 115.7L124.6 120.8L123.7 126.5L123.5 132.6L123.3 138.4L124.2 143.6L125.1 148L127.1 151.1L131.3 152.1L136 149.7L141.3 146.2L147 142.9L152.5 140.6L156.6 140.1L161 139.3L165.7 138.7L170.6 138.1L175.6 137.9L180.8 137.9L185.9 138.3L190.7 138.9L196 140.3L201.7 141.7L207.5 142.8L213 143.9L218 144.7L222.2 144.6L225.6 143.8L228.5 139.8L227.5 133.8L224.9 127.3L222.6 121.5L221.6 117L220.4 112.1L218.7 107.2L216.1 102.8L212.8 99L208.8 96.7L204 95L198.7 93.5L193.1 92.8L187.5 92.4L182 92.5L176.6 92.6L171 93.1L165.3 93.5L159.8 94.2L154.4 95.1L149.4 96.2L144 98L138.7 100.2L133.9 103L129.8 106.6L126.9 111.3Z"/><path class="g" d="M130 114L132.5 109L136.1 106.7L140 105L144.4 102.4L149.1 100.4L152 101L152.1 104.2L150.9 109.1L149.2 114.8L148 120L147.7 124.8L147.8 129.6L147.4 134.1L146 138L142.6 142.1L137.9 146.3L133.2 148.8L130 148L129.1 145.2L128.5 140.8L128.4 135.2L128.5 129.1L128.8 123.2L129.3 117.9Z"/><path class="k" d="M127.6 111L126.5 114.3L126.2 119.2L125.5 124.7L125.2 130L125.2 135.5L125.6 141.3L126.1 146.5L127.6 150L128.4 150L129.4 146.3L129.2 141.1L129 135.3L128.8 130L128.7 124.8L128.7 119.3L129 114.5L128.4 111Z"/><path class="k" d="M54.1 110.4L57.4 109.9L62 108.6L67.3 107.2L72.8 106.3L78 106L83.3 106.5L89.3 107.7L95.1 109L100.2 110L103.9 110.3L104.1 109.7L100.6 108.3L95.6 106.8L89.7 105.4L83.6 104.4L78 104L72.6 104.5L66.9 105.8L61.6 107.2L57 108.4L53.9 109.6Z"/><path class="k" d="M51.1 121.3L54.4 120.9L59 120.1L64.2 118.9L69.4 117.8L74 117L79.6 117.1L85.3 117.9L90.3 118.9L93.9 119.3L94.1 118.7L90.6 117.6L85.6 116.5L79.8 115.4L74 115L69 115.4L63.6 116.5L58.4 117.9L54 119.4L50.9 120.7Z"/><path class="g" d="M160 108.2L163.5 108.4L168.2 107.7L173.7 106.9L179.2 106.2L184 106L189.6 106.5L195.3 107.5L200.3 108.7L203.9 109.3L204.1 108.7L200.7 107.5L195.7 106.2L189.9 104.7L184 104L179 104.2L173.4 104.8L167.9 105.6L163.2 106.6L160 107.8Z"/><path class="g" d="M160.1 119.4L163.4 119.4L168 118.5L173.3 117.5L178.9 117L184 116.8L189.1 117.3L194.6 118.4L199.9 119.4L204.5 120.2L207.9 120.4L208.1 119.6L204.9 118.4L200.4 117.3L194.9 116.2L189.3 115.5L184 115.2L178.8 115.4L173.2 116.1L167.7 116.8L163.1 117.5L159.9 118.6Z"/><path class="p" d="M176 126L226 84L232 91L182 133Z"/><path class="k" d="M176.9 127.1L182.6 122.6L188.2 118L193.6 113.1L199.1 108.3L204.5 103.5L210 98.8L215.5 94.1L221.3 89.6L226.2 85.4L227.8 88.5L230.6 90.6L225.5 94.5L220.1 99.4L214.7 104.2L209 108.8L203.5 113.5L197.8 118L192.3 122.7L186.5 127.1L181.8 131.4L180.2 128.5L177.1 126.3L182.2 122.2L180.9 120.5L174.9 125.7L177.8 130.5L182.2 134.6L188.6 129.6L193.9 124.6L199.5 120L204.9 115.2L210.5 110.5L216 105.8L221.7 101.3L227.4 96.8L233.4 91.4L230.2 86.5L225.8 82.6L219.6 87.7L214.3 92.6L208.7 97.2L203 101.8L197.4 106.3L191.8 110.9L186 115.3L180.5 120L175.1 124.9Z"/><path class="k" d="M176 126L182 133L168 138Z"/><path class="k" d="M220 89L226 84L232 91L226 96Z"/></svg><h2>Lưu từ đầu tiên của bạn</h2><p class="sub">Từ bạn lưu sẽ xuất hiện ở đây khi đến lúc ôn.</p>
+<a class="btn primary wide" href="s06-them-tu.html">Thêm từ</a><button class="btn text wide">Chọn bộ từ mẫu</button></section><a class="card pomo" href="s15-pomodoro.html"><span class="row"><svg class="mini-art" viewBox="0 4 140 130" aria-hidden="true"><path class="k" d="M6.8 96.9L6.4 100.9L6.3 106.7L6.4 112.4L6.2 118.2L6.1 124L6.8 128L7 128L7.7 124L7.7 118.2L7.6 112.4L7.6 106.7L7.5 100.9L7 96.9Z"/><path class="k" d="M12.9 103.8L11.9 109.1L11.7 115.9L11.5 122.7L12.8 128L13.1 128L14.4 122.7L14.1 115.9L14 109.1L13.1 103.8Z"/><path class="k" d="M21 83.5L20.1 87.5L19.5 93.2L19.1 99.7L19 105.8L19 111.9L19.1 118.3L19.9 124.1L21 128L21.3 128L22.1 124L22.3 118.2L21.9 111.8L21.6 105.8L21.8 99.7L21.8 93.3L21.8 87.6L21.3 83.6Z"/><path class="k" d="M114.4 107.5L113 111.9L112.5 117.8L112.9 123.6L114.3 128L114.6 128L114.9 123.4L114.4 117.8L114.8 112.1L114.6 107.6Z"/><path class="k" d="M122.6 89.1L122.2 92.6L122 97.6L121.9 103.2L121.8 108.5L121.8 113.9L121.8 119.5L122 124.5L122.5 128L122.7 128L123.2 124.5L123.4 119.5L123.4 113.9L123.4 108.5L123.2 103.2L123.2 97.6L123 92.6L122.7 89.1Z"/><path class="k" d="M129 102L127.7 105.3L127.5 110.1L127.5 115L127.7 119.9L128.1 124.7L129 128L129.2 128L129.8 124.6L129.7 119.8L129.7 115L129.9 110.2L130.2 105.4L129.3 102Z"/><path class="k" d="M0 129.4L2.8 129.6L6.1 129.8L10 130.5L14.4 130.9L19.2 131L24.4 131L29.7 131L35.3 130.8L40.9 131L46.6 130.9L52.2 131.1L57.7 131.2L63 131.6L68 131.7L73 131.5L78.3 131.2L83.8 131L89.4 130.6L95.1 130.6L100.7 130.4L106.3 130.5L111.7 130.5L116.8 130.3L121.6 130.1L126 129.4L129.9 129.1L133.3 128.6L136 128.4L136 127.6L133.2 127.5L129.8 127.4L125.9 127.3L121.5 127L116.7 127.1L111.6 127.3L106.2 127.6L100.7 128.1L95 128.3L89.4 128.5L83.8 128.5L78.3 128.6L73 128.4L68 128.3L63 128.4L57.7 128.8L52.2 128.8L46.6 128.9L40.9 128.7L35.3 128.6L29.8 128.3L24.4 128L19.3 127.9L14.5 127.7L10.1 127.9L6.2 128.4L2.8 128.5L0 128.6Z"/><path class="p" d="M42 20L40.2 23.7L40.4 28.8L41.9 34.4L44 40L46.5 44.5L50 49.4L53.9 54.3L57.4 58.6L60 62L62.7 65.9L63 68L62.7 70.6L60 75L57.4 78.3L53.9 82.3L50 86.9L46.5 91.5L44 96L41.9 101.9L40.4 108.2L40.2 113.9L42 118L45.4 119.7L50.4 120.4L56.3 120.4L62.4 120.2L68 120L73.6 120.2L79.7 120.4L85.6 120.4L90.6 119.7L94 118L95.8 113.9L95.6 108.2L94.1 101.9L92 96L89.5 91.5L86 86.9L82.1 82.3L78.6 78.3L76 75L73.3 70.6L73 68L73.3 65.9L76 62L78.6 58.6L82.1 54.3L86 49.4L89.5 44.5L92 40L94.1 34.4L95.6 28.8L95.8 23.7L94 20L90.6 18.4L85.6 17.7L79.7 17.6L73.6 17.9L68 18L62.4 17.9L56.3 17.6L50.4 17.7L45.4 18.4Z"/><path class="k" d="M40.8 19.4L39.1 23.5L39 29L40.3 34.9L42.5 40.7L45 45.5L48.6 50.5L52.6 55.3L56.5 59.3L59 62.7L61.7 66.4L61.5 68L61.1 69.9L58.6 74L55.9 77L52.5 81.1L48.8 85.9L45.4 90.8L42.9 95.5L40.6 101.5L39 108L38.7 114.1L40.6 119.2L44.9 121.6L50.3 122.3L56.3 122.1L62.4 121.4L68 121.1L73.6 121.5L79.7 121.7L85.7 121.9L91.1 121.5L95.5 119.3L97.4 114.1L97 108L95.4 101.5L93.2 95.5L90.4 90.9L87.1 86L83.3 81.4L80 77.1L77.4 74L75 69.8L74.6 68L74.3 66.5L77.1 62.8L79.5 59.3L83.3 55.2L87.3 50.4L90.9 45.4L93.6 40.8L95.8 35L97 29L97.1 23.4L94.9 19.1L90.9 17.4L85.7 16.5L79.7 16.1L73.6 16.1L68 16.3L62.4 16L56.3 16.2L50.3 16.4L45.1 17.1L41 19.1L38.9 23.1L41.5 24.3L43 20.9L45.8 19.7L50.5 19L56.2 19.1L62.3 19.7L68 19.7L73.7 19.6L79.8 19.2L85.5 19L90.3 19.4L93.1 20.9L94.5 23.9L94.2 28.5L92.5 33.9L90.4 39.2L88.1 43.6L84.7 48.5L81 53.3L77.7 57.9L74.9 61.2L72.3 65.4L71.4 68L71.6 71.3L74.6 76L77.2 79.5L81 83.3L84.9 87.8L88.5 92.1L90.8 96.5L92.9 102.3L94.3 108.4L94.2 113.6L92.5 116.7L90.1 118L85.5 119L79.8 119.2L73.7 118.8L68 118.9L62.3 119L56.2 118.8L50.5 118.6L45.9 117.9L43.4 116.8L41.7 113.6L41.8 108.4L43.1 102.3L45.1 96.5L47.7 92.3L51.2 87.8L55.3 83.5L58.9 79.5L61.4 76L64.3 71.2L64.5 68L63.7 65.4L61 61.3L58.3 57.9L55.1 53.2L51.5 48.3L48 43.6L45.5 39.3L43.4 33.9L41.7 28.5L41.3 23.9L43.2 20.6Z"/><path class="k" d="M50 41L52.6 40.8L57.3 41.9L62.8 43.4L68 44L73.3 43.1L79.2 41.3L84.2 39.9L87 40L86.1 43.4L82 48.9L78 54L74.7 58.3L71.5 62.3L69 65L68 66.4L67 65L64.5 62.2L61.2 58.2L58 54L54.3 49.2L50.7 44.2Z"/><path class="k" d="M67.7 64L67 67.4L66.8 72.1L66.7 77.8L66.5 84L66.7 90.2L66.9 95.9L66.9 100.6L67.6 104L68.4 104L69.1 100.6L69.1 95.9L69.3 90.2L69.5 84L69.3 77.8L69.2 72.1L69 67.4L68.3 64Z"/><path class="k" d="M47 116L48.3 111.4L54 106L58.1 102.3L63.1 98.6L68 97L72.9 98.6L77.9 102.3L82 106L87.7 111.4L89 116L85.7 117.2L80.3 117.8L73.9 118L68 118L62.1 118L55.8 117.8L50.3 117.2Z"/><path class="k" d="M50.7 27L50.8 31.1L51.7 35L52.3 35L52.2 30.9L51.3 27Z"/><path class="k" d="M51.7 91.9L49.8 96.3L48.7 100.9L49.3 101.1L51.2 96.7L52.3 92.1Z"/><path class="k" d="M34 9L102 9L102 20L34 20Z"/><path class="k" d="M34 10.1L40.8 10.3L47.6 10.4L54.4 10.7L61.2 10.8L68 10.7L74.8 10.7L81.6 10.3L88.4 10.2L95.2 10.3L101.2 10L100.3 14.5L100.9 18.6L95.2 18L88.4 18.3L81.6 18.5L74.8 18.5L68 18.9L61.2 18.7L54.4 18.6L47.6 18.5L40.8 18.4L35.2 18.5L35.8 14.5L35.1 10.4L40.8 10.4L40.8 7.6L32.9 7.6L32.2 14.5L32.8 21.5L40.8 21.6L47.6 21.5L54.4 21.4L61.2 21.3L68 21.1L74.8 21.5L81.6 21.5L88.4 21.7L95.2 22L103.1 21.4L103.7 14.5L102.8 8L95.2 7.7L88.4 7.8L81.6 7.7L74.8 7.3L68 7.3L61.2 7.2L54.4 7.3L47.6 7.6L40.8 7.7L34 7.9Z"/><path class="k" d="M34 117L102 117L102 128L34 128Z"/><path class="k" d="M34 118.4L40.8 118.3L47.6 118.1L54.4 118.2L61.2 118.5L68 118.7L74.8 118.8L81.6 118.9L88.4 118.5L95.2 118.2L101.3 117.8L100.9 122.5L101.2 127L95.2 126.4L88.4 126.4L81.6 126.3L74.8 126.3L68 126.6L61.2 126.8L54.4 126.8L47.6 126.7L40.8 126.5L35 126.8L35.7 122.5L35.1 118.3L40.8 118.7L40.8 115.3L32.9 115.7L32.3 122.5L33 129.2L40.8 129.5L47.6 129.3L54.4 129.2L61.2 129.2L68 129.4L74.8 129.7L81.6 129.7L88.4 129.6L95.2 129.6L102.8 129L103.1 122.5L102.7 116.2L95.2 115.8L88.4 115.5L81.6 115.1L74.8 115.2L68 115.3L61.2 115.5L54.4 115.8L47.6 115.9L40.8 115.7L34 115.6Z"/></svg><div class="grow"><h3>Pomodoro</h3><p class="cap">Tập trung 25 phút</p></div><span class="ib"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M8 5.500v13l10.500-6.500z"/></svg></span></span></a></main><div class="dock">
+
+<nav class="nav" aria-label="Điều hướng chính"><a href="s02-hom-nay.html" aria-current="page"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15.500" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2.200 2.200L15 13.500"/></svg><span>Hôm nay</span></a><a href="s03-tu-vung.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19.500V5.500A2.500 2.500 0 0 1 7.500 3H19v18H6.500A1.500 1.500 0 0 1 5 19.500 2.500 2.500 0 0 1 7.500 17H19M10 3v7l2.500-2L15 10V3"/></svg><span>Từ vựng</span></a><a href="#"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3.500" width="12" height="14" rx="2.500"/><path d="M5 7.500 4 8a2 2 0 0 0-1 2.300l2 8.500A2 2 0 0 0 7.500 20.500l6-.7"/></svg><span>Luyện tập</span></a><a href="s13-trinh-doc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v13.500M12 7c-1.500-2-4-2.500-9-2.500v13.500c5 0 7.500.5 9 2.500 1.500-2 4-2.500 9-2.500V4.500c-5 0-7.500.5-9 2.500z"/></svg><span>Đọc</span></a></nav><div class="gest" aria-hidden="true"></div></div></div></body></html>

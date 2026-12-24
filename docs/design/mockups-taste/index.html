@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wordnote, bản mockup thứ hai</title>
+<script>/* Đặt trước khi dựng trang để các quy tắc theo cỡ chữ đúng ngay từ đầu */
+(q=>{const r=document.documentElement;r.dataset.theme=q.get('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(q.get('font'))r.style.fontSize=16*q.get('font')+'px'})(new URLSearchParams(location.search))</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Noto+Sans:wght@400&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body><div class="app" id="app">
+<section class="screen" id="s-hom-nay"></section>
+<section class="screen" id="s-tu-vung" hidden></section>
+<section class="screen" id="s-them" hidden></section>
+<section class="screen" id="s-on" hidden></section>
+<section class="screen" id="s-doc" hidden></section>
+<section class="screen" id="s-pomodoro" hidden></section>
+<div id="over"></div><p class="toast" id="toast" role="status" hidden></p>
+</div><script src="data.js"></script><script src="app.js"></script></body></html>
