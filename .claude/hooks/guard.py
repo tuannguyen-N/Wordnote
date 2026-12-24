@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""PreToolUse: chặn những việc sai vai trò. Thoát 2 = chặn, stderr là lý do gửi cho agent.
+"""PreToolUse: block actions outside an agent's role. Exit 2 blocks; stderr is the reason sent to the agent.
 
-Đây là rào chắn chống nhầm lẫn, không phải hàng rào bảo mật: lệnh shell vẫn có thể ghi file.
+This guards against mistakes. It is not a security boundary: a shell command can still write files.
 """
 import json
 import os
@@ -27,9 +27,9 @@ def main():
     if event.get("tool_name") == "Bash":
         for sub in GIT.findall(args.get("command", "")):
             if sub == "push":
-                deny("Dự án chỉ dùng Git trên máy. Không push.")
+                deny("This project uses Git locally only. Do not push.")
             if agent in TEAM and sub not in READ_ONLY_GIT:
-                deny(f"{agent} không được chạy 'git {sub}'. Quản lý là người commit và gộp nhánh.")
+                deny(f"{agent} may not run 'git {sub}'. The manager commits and merges.")
         return
 
     if agent not in TEAM:
@@ -38,10 +38,10 @@ def main():
     path = os.path.realpath(os.path.join(root, args.get("file_path") or ""))
     if agent == "tester":
         if not re.search(r"/app/src/(test|androidTest)/", path):
-            deny("tester chỉ sửa file trong app/src/test và app/src/androidTest. Lỗi trong mã app thì báo lại cho quản lý.")
-    # Worktree nằm trong .claude/worktrees/<tên>/, nên bỏ phần đó trước khi xét.
+            deny("tester may only edit files in app/src/test and app/src/androidTest. Report bugs in app code to the manager.")
+    # Worktrees live in .claude/worktrees/<name>/, so drop that part before checking.
     elif re.search(r"/(docs|\.claude)/|/CLAUDE\.md$", re.sub(r"/\.claude/worktrees/[^/]+", "", path)):
-        deny("Dev không sửa docs, .claude hay CLAUDE.md. Ghi đề xuất vào báo cáo cuối, quản lý sẽ cập nhật.")
+        deny("Devs may not edit docs, .claude or CLAUDE.md. Put suggestions in your final report for the manager.")
 
 
 if __name__ == "__main__":

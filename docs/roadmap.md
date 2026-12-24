@@ -1,49 +1,49 @@
 # Wordnote: roadmap
 
-Nơi duy nhất ghi **tiến độ** dự án. Quản lý cập nhật sau mỗi việc. Nội dung và điều kiện hoàn thành của từng bước lấy từ [mục 12 của đặc tả](wordnote-spec.md#12-thứ-tự-xây-dựng), không chép lại ở đây.
+The only place that records project **progress**. The manager updates it after every task. The content and "Done when" of each step come from [section 12 of the spec](wordnote-spec.md#12-build-order) and are not repeated here.
 
-**Đang ở:** Bước 1, chờ chủ dự án duyệt [kế hoạch](plans/step-1.md).
+**Now:** Step 1, waiting for the owner to approve the [plan](plans/step-1.md).
 
-## Tiến độ
+## Progress
 
-Trạng thái: Chưa bắt đầu, Chờ duyệt kế hoạch, Đang làm, Chờ nghiệm thu, Xong.
+Statuses: Not started, Awaiting plan approval, In progress, Awaiting acceptance, Done.
 
-| Bước | Kết quả người dùng thấy | Chức năng | Phụ thuộc | Trạng thái |
+| Step | What the user gets | Features | Depends on | Status |
 |---|---|---|---|---|
-| 0 | Quy trình, tài liệu, agent sẵn sàng | – | – | Xong, [báo cáo](reports/step-0.md) |
-| 1 | Lưu, tìm, sửa từ và bộ từ | F-01, F-04, F-05 | 0 | Chờ duyệt kế hoạch |
-| 2 | Ôn hôm nay, Flashcard, Gõ chữ, luyện thêm | F-06 đến F-09 | 1 | Chưa bắt đầu |
-| 3 | Gõ từ là có định nghĩa, nghe phát âm | F-02, F-03 | 1 | Chưa bắt đầu |
-| 4 | Đọc bài và lưu từ ngay trong bài | F-10, F-11 | 3 | Chưa bắt đầu |
-| 5 | Pomodoro | F-12 | 1 | Chưa bắt đầu |
-| 6 | Khởi đầu, cài đặt, sẵn sàng phát hành | F-13, F-14 | 2 đến 5 | Chưa bắt đầu |
+| 0 | Workflow, documents and agents ready | – | – | Done, [report](reports/step-0.md) |
+| 1 | Save, find and edit words and decks | F-01, F-04, F-05 | 0 | Awaiting plan approval |
+| 2 | Today's review, Flashcard, Typing, extra practice | F-06 to F-09 | 1 | Not started |
+| 3 | Type a word and get its definition, hear it spoken | F-02, F-03 | 1 | Not started |
+| 4 | Read a passage and save words from it | F-10, F-11 | 3 | Not started |
+| 5 | Pomodoro | F-12 | 1 | Not started |
+| 6 | Onboarding, settings, ready to publish | F-13, F-14 | 2 to 5 | Not started |
 
-## Cần chuẩn bị trước mỗi bước
+## Preparation for each step
 
-| Bước | Màn hình chưa có thiết kế | Bạn sẽ hiểu thêm về |
+| Step | Screens without a design | What the owner will learn |
 |---|---|---|
 | 1 | S-04, S-05 | Room, Hilt, Navigation, StateFlow |
-| 2 | S-08, S-10, S-11, B-01 | Thuật toán thuần Kotlin, viết test trước, quản lý phiên học |
-| 3 | Trạng thái đang tra và lỗi mạng của S-06 | Retrofit, xử lý lỗi mạng, giọng đọc của máy |
-| 4 | S-12, S-14, cách tra từ bằng TalkBack | Chữ có định dạng và chạm được trong Compose |
-| 5 | Xin quyền và thông báo hết chặng | Chạy nền, thông báo, giới hạn của Android |
-| 6 | S-01, S-07, S-16 | DataStore, ký app, phát hành |
+| 2 | S-08, S-10, S-11, B-01 | Algorithms in plain Kotlin, test-first work, managing a study session |
+| 3 | Lookup-in-progress and network-error states of S-06 | Retrofit, network errors, the device's text-to-speech |
+| 4 | S-12, S-14, looking up a word with TalkBack | Styled, tappable text in Compose |
+| 5 | Permission request and end-of-phase notification | Background work, notifications, Android limits |
+| 6 | S-01, S-07, S-16 | DataStore, app signing, publishing |
 
-Màn hình chưa thiết kế dùng lại thành phần có sẵn trong [tài liệu thiết kế](design/wordnote-design.md) và [mockup 0.3](design/mockups/THAY-DOI.md). Bố cục được ghi trong kế hoạch của bước để bạn duyệt trước khi viết mã.
+Screens without a design reuse components from the [design document](design/wordnote-design.md) and [mockup 0.3](design/mockups/THAY-DOI.md). Their layout is written into the step's plan for approval before any code.
 
-## Quyết định đang chờ
+## Pending decisions
 
-| Mã | Câu hỏi | Cần trước |
+| Code | Question | Needed before |
 |---|---|---|
-| RM-01 | Tên gói chính thức thay cho `com.example.wordnote`? Google Play không nhận tên bắt đầu bằng `com.example`, và sau khi phát hành thì không đổi được | T1-01, đổi lúc này là rẻ nhất |
-| RM-02 | Mockup 0.3 bỏ nút "Ôn bằng Gõ chữ" ở Hôm nay, còn FL-03 trong đặc tả vẫn có. Gõ chữ chỉ vào từ tab Luyện tập phải không? | Bước 2 |
-| RM-03 | Mockup 0.3 hiện định nghĩa Anh ở B-03 khi từ thiếu nghĩa Việt, còn BR-08 yêu cầu ghi "Chưa có nghĩa tiếng Việt". Theo bên nào? | Bước 2 |
-| RM-04 | Mockup 0.3 thay thanh Pomodoro nhỏ bằng nút tròn ở góc trên, còn BR-53 vẫn ghi thanh nhỏ ở cả 4 tab. Theo bên nào? | Bước 5 |
-| OD-07 | Quyền dùng FreeDictionaryAPI.com khi phát hành | Bước 6 |
-| OD-05 | Đồng bộ | Sau MVP |
+| RM-01 | What is the real package name, replacing `com.example.wordnote`? Google Play rejects names starting with `com.example`, and the name cannot change after publishing | T1-01, when changing it is cheapest |
+| RM-02 | Mockup 0.3 drops the "Ôn bằng Gõ chữ" button from Today, but FL-03 in the spec still has it. Is Typing reached only from the Practice tab? | Step 2 |
+| RM-03 | In B-03, mockup 0.3 shows the English definition when a word has no Vietnamese meaning, but BR-08 requires "Chưa có nghĩa tiếng Việt". Which one? | Step 2 |
+| RM-04 | Mockup 0.3 replaces the small Pomodoro bar with a round button in the top corner, but BR-53 still describes a bar on all 4 tabs. Which one? | Step 5 |
+| OD-07 | Permission to use FreeDictionaryAPI.com in a published app | Step 6 |
+| OD-05 | Sync | After the MVP |
 
-## Nhật ký thay đổi roadmap
+## Roadmap changes
 
-| Ngày | Thay đổi |
+| Date | Change |
 |---|---|
-| 24/12/2026 | Tạo roadmap, hoàn thành bước 0 |
+| 24/12/2026 | Created the roadmap, finished step 0 |

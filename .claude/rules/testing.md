@@ -4,11 +4,11 @@ paths:
   - "app/src/androidTest/**"
 ---
 
-# Kiểm thử
+# Tests
 
-- Tên test bắt đầu bằng mã quy tắc nếu có: `br01_sameWordDifferentCase_opensExisting`.
-- Kiểm tra hành vi thấy được từ bên ngoài, không kiểm tra hàm nội bộ được gọi mấy lần.
-- Dùng bản giả tự viết cho kho dữ liệu thay vì mock.
-- Giờ và số ngẫu nhiên được truyền vào. Không `Thread.sleep`, không phụ thuộc ngày chạy test.
-- Mỗi lỗi được sửa có một test đỏ trước khi sửa.
-- Xóa `ExampleUnitTest` và `ExampleInstrumentedTest` khi đã có test thật thay thế.
+- Start the test name with the rule code when there is one: `br01_sameWordDifferentCase_opensExisting`.
+- Check behaviour visible from the outside, not how many times an internal function was called.
+- Use hand-written fakes for repositories instead of mocks.
+- Pass in the time and the random source. No `Thread.sleep`, and no dependence on the date the test runs.
+- Every bug fix comes with a test that failed before the fix.
+- Delete `ExampleUnitTest` and `ExampleInstrumentedTest` once real tests replace them.

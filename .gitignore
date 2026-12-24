@@ -14,17 +14,17 @@
 .cxx
 local.properties
 
-# Kotlin, ký app
+# Kotlin, app signing
 .kotlin/
 *.jks
 *.keystore
 
-# Claude Code: chỉ giữ cấu hình dùng chung
+# Claude Code: keep only shared configuration
 .claude/logs/
 .claude/worktrees/
 .claude/settings.local.json
 CLAUDE.local.md
 
-# Skill cài từ ngoài, khôi phục bằng skills-lock.json
+# Third-party skill, listed in skills-lock.json
 .agents/
 .claude/skills/design-taste-frontend

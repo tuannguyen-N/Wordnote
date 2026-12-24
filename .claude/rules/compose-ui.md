@@ -4,13 +4,13 @@ paths:
   - "app/src/main/res/**"
 ---
 
-# Giao diện Compose
+# Compose UI
 
-- Mỗi màn hình có hai phần: hàm nối với ViewModel, và hàm thuần nhận `UiState` cùng các callback để xem trước và kiểm thử.
-- ViewModel phát một `StateFlow<UiState>`. Màn hình đọc bằng `collectAsStateWithLifecycle`.
-- Màu và chữ lấy từ `WordnoteTheme`. Không ghi mã màu hay cỡ chữ trong màn hình. Không dùng màu động.
-- Chuỗi nằm trong `strings.xml`. Câu có số lượng dùng `plurals`.
-- Icon có nghĩa thì có nhãn cho TalkBack. Hình trang trí để `contentDescription = null`.
-- Vùng chạm tối thiểu 48dp. Bố cục phải dùng được khi chữ 200%.
-- Có `@Preview` cho giao diện sáng và tối.
-- Tham số `modifier` đứng đầu trong các tham số không bắt buộc.
+- Each screen has two parts: a function connected to the ViewModel, and a stateless function that takes `UiState` and callbacks, for previews and tests.
+- The ViewModel exposes one `StateFlow<UiState>`. The screen reads it with `collectAsStateWithLifecycle`.
+- Take colours and type from `WordnoteTheme`. No colour codes or text sizes inside screens. No dynamic colour.
+- UI text is Vietnamese and lives in `strings.xml`. Use `plurals` for text with a count.
+- Icons that carry meaning have a TalkBack label. Decorative images use `contentDescription = null`.
+- Touch targets are at least 48dp. Layouts must still work with 200% text.
+- Provide `@Preview` for both light and dark themes.
+- `modifier` is the first optional parameter.

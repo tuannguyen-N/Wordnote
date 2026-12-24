@@ -1,54 +1,58 @@
 # Wordnote
 
-Ứng dụng Android giúp người Việt lưu và ghi nhớ từ vựng tiếng Anh. Kotlin, Jetpack Compose, một module `:app`, dữ liệu lưu trên máy.
+Android app that helps Vietnamese speakers save and remember English vocabulary. Kotlin, Jetpack Compose, a single `:app` module, data stored on the device.
 
-## Đọc gì trước khi làm
+## What to read first
 
-| Cần biết | File |
+| You need | File |
 |---|---|
-| Đang ở bước nào, còn chờ quyết định gì | `docs/roadmap.md` |
-| App phải hoạt động thế nào (mã `F-`, `BR-`, `FL-`, `S-`) | `docs/wordnote-spec.md` |
-| Mã nằm ở đâu, vì sao | `docs/architecture.md` |
-| Giao diện trông thế nào | `docs/design/mockups/THAY-DOI.md` (0.3), rồi `docs/design/wordnote-design.md` (0.2) |
-| Việc đang làm | `docs/plans/step-<n>.md` |
+| Current step, pending decisions | `docs/roadmap.md` |
+| How the app must behave (`F-`, `BR-`, `FL-`, `S-` codes) | `docs/wordnote-spec.md` |
+| Where code goes and why | `docs/architecture.md` |
+| How the UI looks | `docs/design/mockups/THAY-DOI.md` (0.3), then `docs/design/wordnote-design.md` (0.2) |
+| The current tasks | `docs/plans/step-<n>.md` |
 
-Đặc tả dài: tìm theo mã rồi đọc đúng mục cần, không đọc cả file. Về giao diện, mockup 0.3 thắng tài liệu 0.2. Về hành vi, đặc tả thắng thiết kế; thấy hai bên khác nhau thì báo, không tự chọn.
+The spec is long: search it by code and read only the section you need. For visuals, mockup 0.3 wins over document 0.2. For behaviour, the spec wins over the design. When they disagree, report it; do not pick a side yourself.
 
-## Lệnh
+## Commands
 
-Chạy từ thư mục gốc, dùng `./gradlew`:
+Run from the project root:
 
 - Build: `./gradlew assembleDebug`
-- Unit test: `./gradlew testDebugUnitTest`
-- Một lớp test: `./gradlew testDebugUnitTest --tests "*TênLớpTest"`
-- Lint: `./gradlew lintDebug`, kết quả ở `app/build/reports/lint-results-debug.txt`
-- Test trên máy ảo: `./gradlew connectedDebugAndroidTest`, cần máy ảo đang chạy
+- Unit tests: `./gradlew testDebugUnitTest`
+- One test class: `./gradlew testDebugUnitTest --tests "*ClassNameTest"`
+- Lint: `./gradlew lintDebug`, results in `app/build/reports/lint-results-debug.txt`
+- Device tests: `./gradlew connectedDebugAndroidTest`, needs a running emulator
 
-Đường dẫn dự án có dấu cách, luôn đặt trong dấu nháy.
+The project path contains spaces, so always quote it.
 
-## Đội ngũ
+## Team
 
-| Vai trò | Ai | Phạm vi |
+| Role | Who | Owns |
 |---|---|---|
-| Quản lý | Phiên chính | Kế hoạch, giao việc, duyệt mã, commit, `docs/`, `.claude/` |
+| Manager | Main session | Plans, delegation, code review, commits, `docs/`, `.claude/` |
 | `dev-data` | Subagent | `domain`, `data`, `di`, Gradle, manifest |
 | `dev-ui` | Subagent | `ui`, `res` |
 | `tester` | Subagent | `app/src/test`, `app/src/androidTest` |
 
-Nếu bạn là subagent, làm theo file vai trò của mình và bỏ qua phần dưới dành cho quản lý.
+If you are a subagent, follow your own role file and skip the manager section.
 
-### Dành cho quản lý
+### For the manager
 
-- Không tự viết mã app. Giao cho đúng dev, trừ khi chủ dự án yêu cầu khác.
-- Chỉ dùng ba subagent trên. Không dùng các agent `android-*` cài ở máy. Không truyền `model` khi giao việc, để cấu hình `sonnet` có hiệu lực.
-- Mỗi bước của roadmap đi qua ba skill: `/plan-step`, `/run-task`, `/finish-step`.
-- Dừng chờ chủ dự án ở hai điểm: duyệt kế hoạch đầu bước và nghiệm thu cuối bước. Giữa chừng chỉ dừng khi gặp mục **[Mở]**, mâu thuẫn tài liệu, hoặc cần thư viện ngoài `docs/architecture.md`.
-- Mỗi việc xong phải có báo cáo trong `docs/reports/`, không chỉ có mã chạy được. Chủ dự án muốn hiểu mã, không chỉ xem kết quả.
-- Commit trên máy sau khi tester báo đạt, mỗi việc một commit, tiêu đề dạng `T1-02: mô tả ngắn`. Không push.
+- Do not write app code yourself. Delegate to the right dev unless the owner asks otherwise.
+- Use only the three subagents above, not the `android-*` agents installed on this machine. Do not pass `model` when delegating, so that the configured `sonnet` applies.
+- Every roadmap step goes through three skills: `/plan-step`, `/run-task`, `/finish-step`.
+- Stop for the owner at two points: plan approval at the start of a step and acceptance at the end. In between, stop only for an **[Open]** item, a conflict between documents, or a library missing from `docs/architecture.md`.
+- Every finished task needs a report in `docs/reports/`. The owner wants to understand the code, not only see that it works.
+- Commit locally once the tester passes the task, one commit per task, titled `T1-02: short description`. Never push.
 
-## Quy tắc chung
+## Language
 
-- Tên trong mã dùng tiếng Anh theo mục 3 của đặc tả. Chữ hiện trên giao diện dùng tiếng Việt và nằm trong `strings.xml`.
-- Không đổi phiên bản AGP, Kotlin, Compose BOM, `minSdk`, `targetSdk`.
-- Nói đúng kết quả: test lỗi hay chưa chạy được thì ghi rõ kèm thông báo lỗi.
-- Tài liệu và báo cáo viết tiếng Việt, câu ngắn, giải thích thuật ngữ ở lần đầu.
+- **Vietnamese:** everything in `docs/reports/`, all text shown in the app, and replies to the owner. Write short sentences and explain a technical term the first time it appears.
+- **English:** every other `.md` file, code, comments and commit messages.
+
+## Rules
+
+- Name things in code after section 3 of the spec. UI text lives in `strings.xml`.
+- Do not change the versions of AGP, Kotlin or the Compose BOM, nor `minSdk` or `targetSdk`.
+- Report results truthfully. If a test fails or could not run, say so and include the error.

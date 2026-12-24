@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""PostToolUse, PostToolUseFailure: ghi mỗi lần dùng công cụ thành một dòng JSON.
+"""PostToolUse, PostToolUseFailure: log each tool call as one JSON line.
 
-Chỉ ghi tên file hoặc lệnh, không ghi nội dung. Xem lại bằng .claude/scripts/tool_report.py.
+Logs only the file name or the start of the command, never results. Read it with .claude/scripts/tool_report.py.
 """
 import json
 import os
@@ -15,7 +15,7 @@ LOGS = Path(os.environ.get("CLAUDE_PROJECT_DIR", ".")) / ".claude" / "logs"
 def main():
     event = json.load(sys.stdin)
     args = event.get("tool_input") or {}
-    agent = event.get("agent_type") or "quan-ly"
+    agent = event.get("agent_type") or "manager"
     try:
         tasks = json.loads((LOGS / "current.json").read_text())
     except (OSError, ValueError):
@@ -37,5 +37,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except Exception as error:  # Ghi nhật ký hỏng thì không được cản công việc.
+    except Exception as error:  # A logging failure must never block the work.
         print(f"log_tool: {error}", file=sys.stderr)

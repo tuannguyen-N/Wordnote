@@ -1,551 +1,551 @@
-# Wordnote: đặc tả sản phẩm
+# Wordnote: product spec
 
 | | |
 |---|---|
-| Phiên bản | 0.4 |
-| Cập nhật | 24/12/2026 |
-| Trạng thái | Chờ chủ dự án duyệt. Chưa có mã nguồn. |
-| Phạm vi | Chức năng, luồng nghiệp vụ, dữ liệu, màn hình, điều hướng |
-| Ngoài phạm vi | Thiết kế hình ảnh, kiến trúc mã nguồn, lựa chọn thư viện |
+| Version | 0.5, translated to English with no change in behaviour |
+| Updated | 24/12/2026 |
+| Status | Awaiting the owner's approval |
+| Covers | Features, business flows, data, screens, navigation |
+| Does not cover | Visual design ([design](design/wordnote-design.md)), code structure and libraries ([architecture.md](architecture.md)) |
 
-## 1. Cách dùng tài liệu này
+## 1. How to use this document
 
-Đây là nguồn chính thức về **hành vi** của Wordnote. Mỗi điều được gắn một trong ba nhãn:
+This is the official source for how Wordnote **behaves**. Each point carries one of three labels:
 
-- **[Chốt]**: chủ dự án đã quyết định. Không đổi nếu chưa hỏi lại.
-- **[Đề xuất]**: giá trị mặc định do người viết tài liệu chọn. Có thể làm theo ngay, nhưng chủ dự án có quyền đổi.
-- **[Mở]**: chưa có quyết định, xem [mục 11](#11-các-việc-od). Phải hỏi trước khi làm phần phụ thuộc vào nó.
+- **[Decided]**: the owner has decided. Do not change it without asking.
+- **[Proposed]**: a default chosen by the author. You may build it now, but the owner can change it.
+- **[Open]**: no decision yet, see [section 11](#11-od-items). Ask before building anything that depends on it.
 
-Nội dung không có nhãn được hiểu là [Đề xuất].
+Anything without a label is [Proposed]. The Vietnamese design documents use [Chốt], [Đề xuất] and [Mở] for the same three labels.
 
-Quy ước cho agent:
+For agents:
 
-- Dùng tên tiếng Anh ở [mục 3](#3-thuật-ngữ) khi đặt tên trong mã nguồn.
-- Trích dẫn mã khi làm việc: `F-xx` (chức năng), `BR-xx` (quy tắc), `FL-xx` (luồng), `S-xx` (màn hình), `OD-xx` (việc cần quyết định).
-- Khi yêu cầu mới mâu thuẫn với tài liệu, hỏi chủ dự án rồi cập nhật tài liệu trước khi viết mã.
+- Use the names in [section 3](#3-terms) in code.
+- Cite codes as you work: `F-xx` (feature), `BR-xx` (rule), `FL-xx` (flow), `S-xx` and `B-xx` (screen, sheet or dialog), `OD-xx` (owner decision).
+- When a new request contradicts this document, ask the owner and update the document before writing code.
+- Text in Vietnamese quotation marks or in brackets after a name is the wording shown in the app.
 
-## 2. Tổng quan
+## 2. Overview
 
-Wordnote là ứng dụng Android giúp người Việt lưu từ vựng tiếng Anh và ghi nhớ lâu dài. Vòng lặp cốt lõi:
+Wordnote is an Android app that helps Vietnamese speakers save English words and remember them for the long term. The core loop:
 
-> Gặp từ mới → lưu lại kèm nghĩa → ôn đúng lúc sắp quên → gặp lại từ trong bài đọc.
+> Meet a new word → save it with its meaning → review it just before forgetting → meet it again while reading.
 
-### Các quyết định đã chốt
+### Decisions made
 
-| Chủ đề | Quyết định |
+| Topic | Decision |
 |---|---|
-| Ngôn ngữ học | Anh → Việt |
-| Định nghĩa từ | Tự động tra qua FreeDictionaryAPI.com và điền sẵn, người dùng sửa được hoặc nhập tay. App cảnh báo khi không có nghĩa tiếng Việt |
-| Hướng tương lai | Có thể phát hành cho người học Anh – Anh, nên định nghĩa tiếng Anh luôn được lưu cùng nghĩa Việt |
-| Lưu trữ | Trên máy, không cần tài khoản. Dữ liệu thiết kế sẵn để thêm đồng bộ sau |
-| Nguồn đoạn văn | Người dùng dán vào, và thư viện có sẵn trong app |
-| Cách ôn | Lặp lại ngắt quãng |
-| Trò chơi bản đầu | Chỉ Flashcard và Gõ chữ |
-| Pomodoro | Công cụ độc lập, không biết người dùng đang học gì |
-| Nhóm từ | Một từ thuộc được nhiều bộ, chỉ có một tiến độ học |
-| Từ chưa có nghĩa Việt | Vẫn được ôn nếu có định nghĩa Anh |
-| Từ nhiều nghĩa | Một thẻ cho mỗi từ, người dùng chọn nghĩa chính |
-| Kết quả luyện tập | Từ đến hạn thì cập nhật lịch ôn. Từ chưa đến hạn chỉ đổi tần suất xuất hiện trong ngày |
-| Điều hướng | 4 tab: Hôm nay, Từ vựng, Luyện tập, Đọc |
-| Phát hành | Google Play, cho người dùng phổ thông |
+| Languages | English → Vietnamese |
+| Definitions | Looked up automatically through FreeDictionaryAPI.com and filled in. The user can edit them or type their own. The app warns when there is no Vietnamese meaning |
+| Future direction | May be published for people learning English through English, so the English definition is always saved alongside the Vietnamese meaning |
+| Storage | On the device, no account. The data is designed so that sync can be added later |
+| Passages | Pasted by the user, and a library built into the app |
+| Review method | Spaced repetition |
+| Games in the first version | Flashcard and Typing only |
+| Pomodoro | A separate tool that does not know what the user is studying |
+| Grouping | A word can belong to several decks but has only one learning progress |
+| Words without a Vietnamese meaning | Still reviewed if they have an English definition |
+| Words with several meanings | One card per word. The user picks the primary meaning |
+| Practice results | A due word updates its review schedule. A word that is not due only changes how often it appears that day |
+| Navigation | 4 tabs: Today (Hôm nay), Vocabulary (Từ vựng), Practice (Luyện tập), Reading (Đọc) |
+| Release | Google Play, for the general public |
 
-## 3. Thuật ngữ
+## 3. Terms
 
-| Tiếng Việt | Tên trong mã | Ý nghĩa |
+| Term | In the app | Name in code | Meaning |
+|---|---|---|---|
+| Word | Từ | `Word` | An English word or phrase the user has saved |
+| Meaning | Nghĩa | `Meaning` | One sense of a word: part of speech, Vietnamese meaning, English definition, examples |
+| Primary meaning | Nghĩa chính | `primaryMeaning` | The meaning shown on the card during review. Each word has exactly one |
+| Deck | Bộ từ | `Deck` | A group of words named by the user |
+| Progress | Tiến độ | `WordProgress` | How well a word is remembered, and its review schedule |
+| Due date | Lịch ôn | `dueDate` | The date a word must be reviewed again |
+| Due | Đến hạn | `isDue` | A new word not yet studied, or a word whose `dueDate` ≤ today |
+| Scheduled review | Ôn chính thức | `ScheduledReview` | An answer that changes the review schedule |
+| Extra practice | Luyện thêm | `ExtraPractice` | An answer that does **not** change the review schedule |
+| Daily weight | Trọng số ngày | `dailyWeight` | How likely a word is to appear, valid for that day only |
+| Rating | Mức nhớ | `Rating` | `FORGOT` (Quên), `VAGUE` (Mơ hồ), `REMEMBERED` (Nhớ) |
+| Study day | Ngày học | `studyDate` | From 04:00 to 03:59 the next day in device time, so late-night study counts for the previous day |
+| Passage | Đoạn văn | `Passage` | A text to read, from the library or pasted by the user |
+| Study session | Phiên học | `StudySession` | One run of Flashcard or Typing, from start to the results screen |
+| Focus session | Phiên tập trung | `FocusSession` | One focus phase of the Pomodoro |
+
+A study session and a focus session are separate concepts and never refer to each other.
+
+## 4. Features
+
+### 4.1. First version (MVP)
+
+| Code | Feature | Description |
 |---|---|---|
-| Từ | `Word` | Một từ hoặc cụm từ tiếng Anh người dùng đã lưu |
-| Nghĩa | `Meaning` | Một nghĩa của từ, gồm loại từ, nghĩa Việt, định nghĩa Anh, ví dụ |
-| Nghĩa chính | `primaryMeaning` | Nghĩa hiện trên thẻ khi ôn. Mỗi từ có đúng một |
-| Bộ từ | `Deck` | Nhóm từ do người dùng đặt tên |
-| Tiến độ | `WordProgress` | Trạng thái ghi nhớ và lịch ôn của một từ |
-| Lịch ôn | `dueDate` | Ngày từ cần được ôn lại |
-| Đến hạn | `isDue` | Từ mới chưa học, hoặc có `dueDate` ≤ hôm nay |
-| Ôn chính thức | `ScheduledReview` | Lượt trả lời làm thay đổi lịch ôn |
-| Luyện thêm | `ExtraPractice` | Lượt trả lời **không** thay đổi lịch ôn |
-| Trọng số ngày | `dailyWeight` | Độ ưu tiên xuất hiện của một từ, chỉ có hiệu lực trong ngày |
-| Mức nhớ | `Rating` | `FORGOT` (Quên), `VAGUE` (Mơ hồ), `REMEMBERED` (Nhớ) |
-| Ngày học | `studyDate` | Tính từ 04:00 đến 03:59 hôm sau theo giờ máy, để học khuya vẫn tính vào ngày cũ |
-| Đoạn văn | `Passage` | Bài đọc, từ thư viện hoặc do người dùng dán vào |
-| Phiên học | `StudySession` | Một lượt Flashcard hoặc Gõ chữ, từ lúc bắt đầu đến màn hình kết quả |
-| Phiên tập trung | `FocusSession` | Một chặng tập trung của Pomodoro |
+| F-01 | Save words | Add, edit and delete words. No duplicates. A word can be saved before it has a meaning |
+| F-02 | Look up definitions | Fills in the English definition, the Vietnamese meaning if there is one, phonetic spelling, part of speech and examples, when adding a word or tapping one in a passage |
+| F-03 | Pronunciation | Uses the device's English text-to-speech, because the dictionary API has no audio |
+| F-04 | Decks | Create, rename and delete decks. Add words to a deck or remove them |
+| F-05 | Search and filter | Search by word or meaning. Filter by deck, status, no meaning at all, no Vietnamese meaning |
+| F-06 | Today's review | Due words plus new words within the daily limit. Look back at the words reviewed that day |
+| F-07 | Flashcard | See the word, flip the card, rate your own memory |
+| F-08 | Typing | See the meaning, type the English word, the app grades it |
+| F-09 | Extra practice | Choose words to practise at any time, including words that are not due |
+| F-10 | Read passages | Read a text with saved words marked. Tap a word to look it up and save it |
+| F-11 | Manage passages | Browse the built-in library. Paste, edit and delete your own texts |
+| F-12 | Pomodoro | Focus and break timer that keeps running outside the app |
+| F-13 | Onboarding | Short introduction, daily number of new words, add the sample deck |
+| F-14 | Settings | New-word limit, Pomodoro lengths, light or dark theme, data credits, privacy policy |
 
-"Phiên học" và "phiên tập trung" là hai khái niệm tách biệt, không tham chiếu lẫn nhau.
+### 4.2. After the first version
 
-## 4. Chức năng
+Do not build these in the MVP, but do not block them either:
 
-### 4.1. Bản đầu tiên (MVP)
+- More games: multiple choice, matching, listen and choose.
+- Saving a word by selecting text in another app.
+- Daily review reminders by notification.
+- Statistics: study streak, words mastered, focus time.
+- Export and import to a file.
+- English-only mode that shows only English definitions.
+- Passages grouped by level and topic.
+- Accounts and sync between devices, possibly with Firebase (OD-05).
 
-| Mã | Chức năng | Mô tả |
-|---|---|---|
-| F-01 | Lưu từ | Thêm, sửa, xóa từ. Chống trùng. Lưu được cả khi chưa có nghĩa |
-| F-02 | Tra định nghĩa | Tự điền định nghĩa Anh, nghĩa Việt nếu có, phiên âm, loại từ, ví dụ khi thêm từ hoặc chạm vào từ trong bài đọc |
-| F-03 | Phát âm | Dùng giọng đọc tiếng Anh của máy, vì API từ điển không có âm thanh |
-| F-04 | Bộ từ | Tạo, đổi tên, xóa bộ. Thêm hoặc gỡ từ khỏi bộ |
-| F-05 | Tìm và lọc | Tìm theo từ hoặc nghĩa. Lọc theo bộ, trạng thái, thiếu nghĩa, chưa có nghĩa Việt |
-| F-06 | Ôn hôm nay | Danh sách từ đến hạn và từ mới trong hạn mức ngày. Xem lại các từ đã ôn trong ngày |
-| F-07 | Flashcard | Xem từ, lật thẻ, tự chấm mức nhớ |
-| F-08 | Gõ chữ | Xem nghĩa, gõ từ tiếng Anh, app chấm |
-| F-09 | Luyện thêm | Chọn nguồn từ để luyện bất cứ lúc nào, kể cả từ chưa đến hạn |
-| F-10 | Đọc đoạn văn | Đọc bài, từ đã lưu được đánh dấu, chạm từ để tra và lưu |
-| F-11 | Quản lý đoạn văn | Xem thư viện có sẵn. Dán, sửa, xóa bài của mình |
-| F-12 | Pomodoro | Đồng hồ tập trung và nghỉ, chạy cả khi rời app |
-| F-13 | Khởi đầu | Giới thiệu ngắn, chọn số từ mới mỗi ngày, thêm bộ từ mẫu |
-| F-14 | Cài đặt | Hạn mức từ mới, thời lượng Pomodoro, giao diện sáng/tối, ghi nguồn dữ liệu, chính sách riêng tư |
-
-### 4.2. Sau bản đầu tiên
-
-Không xây trong MVP, nhưng thiết kế không được chặn các hướng này:
-
-- Trò chơi mới: trắc nghiệm, nối từ, nghe và chọn.
-- Lưu từ bằng cách bôi đen văn bản trong ứng dụng khác.
-- Nhắc ôn hằng ngày bằng thông báo.
-- Màn hình thống kê: chuỗi ngày học, số từ đã thuộc, thời gian tập trung.
-- Xuất và nhập dữ liệu ra file.
-- Chế độ học Anh – Anh, chỉ hiện định nghĩa tiếng Anh.
-- Phân bài đọc theo trình độ và chủ đề.
-- Tài khoản và đồng bộ nhiều thiết bị, có thể dùng Firebase (OD-05).
-
-## 5. Mối quan hệ giữa các chức năng
+## 5. How the features relate
 
 ```mermaid
 flowchart LR
-    Dict["Tra định nghĩa F-02"]
-    Read["Đọc đoạn văn F-10"]
-    Vocab["Từ vựng và bộ từ F-01, F-04"]
-    Prog["Tiến độ và lịch ôn"]
-    Today["Ôn hôm nay F-06"]
-    Extra["Luyện thêm F-09"]
-    Modes["Flashcard F-07, Gõ chữ F-08"]
+    Dict["Definition lookup F-02"]
+    Read["Reading F-10"]
+    Vocab["Words and decks F-01, F-04"]
+    Prog["Progress and schedule"]
+    Today["Today's review F-06"]
+    Extra["Extra practice F-09"]
+    Modes["Flashcard F-07, Typing F-08"]
     Pomo["Pomodoro F-12"]
 
-    Dict -->|điền nghĩa| Vocab
-    Read -->|tra từ được chạm| Dict
-    Read -->|lưu từ kèm câu gốc| Vocab
-    Vocab -->|đánh dấu từ đã lưu| Read
-    Vocab -->|từ mới| Prog
-    Prog -->|từ đến hạn| Today
-    Prog -->|trọng số ngày| Extra
+    Dict -->|fills in meanings| Vocab
+    Read -->|looks up the tapped word| Dict
+    Read -->|saves the word with its sentence| Vocab
+    Vocab -->|marks saved words| Read
+    Vocab -->|new words| Prog
+    Prog -->|due words| Today
+    Prog -->|daily weight| Extra
     Today --> Modes
     Extra --> Modes
-    Modes -->|mức nhớ| Prog
+    Modes -->|rating| Prog
     Pomo
 ```
 
-Bốn điểm chi phối toàn bộ thiết kế:
+Four points shape the whole design:
 
-1. **Từ vựng là trung tâm.** Bài đọc và từ điển đưa từ vào. Luyện tập lấy từ ra.
-2. **Tiến độ chỉ thay đổi qua luyện tập.** Đọc bài, xem chi tiết từ hay sửa nghĩa không đổi lịch ôn.
-3. **Flashcard và Gõ chữ là hai giao diện của cùng một cơ chế.** Cả hai chỉ trả về một `Rating`. Trò chơi mới sau này cũng tuân theo điều này.
-4. **Pomodoro đứng riêng.** Nó không đọc hay ghi dữ liệu từ vựng.
+1. **Vocabulary is the centre.** Reading and the dictionary bring words in. Practice takes words out.
+2. **Only practice changes progress.** Reading a passage, viewing a word or editing a meaning never changes the schedule.
+3. **Flashcard and Typing are two faces of one mechanism.** Both return only a `Rating`. Future games follow the same rule.
+4. **Pomodoro stands alone.** It neither reads nor writes vocabulary data.
 
-### Quyền đọc và ghi dữ liệu
+### Who reads and writes what
 
-| Chức năng | Từ, nghĩa | Bộ từ | Tiến độ | Đoạn văn | Phiên tập trung |
+| Feature | Words, meanings | Decks | Progress | Passages | Focus sessions |
 |---|---|---|---|---|---|
-| Lưu từ | Ghi | Ghi | Tạo mới | – | – |
-| Bộ từ | Đọc | Ghi | Đọc | – | – |
-| Ôn hôm nay, Luyện thêm | Đọc | Đọc | Ghi | Đọc | – |
-| Đọc đoạn văn | Đọc, ghi qua Lưu từ | Đọc | – | Ghi trạng thái đã đọc | – |
-| Pomodoro | – | – | – | – | Ghi |
+| Save words | Write | Write | Create | – | – |
+| Decks | Read | Write | Read | – | – |
+| Today's review, extra practice | Read | Read | Write | Read | – |
+| Reading | Read; write through Save words | Read | – | Write the read status | – |
+| Pomodoro | – | – | – | – | Write |
 
-## 6. Mô hình dữ liệu
+## 6. Data model
 
-Đây là mô hình khái niệm, chưa phải lược đồ cơ sở dữ liệu.
+This is a conceptual model, not the database schema.
 
 ```mermaid
 erDiagram
-    WORD ||--o{ MEANING : "có"
-    WORD }o--o{ DECK : "thuộc"
-    WORD ||--|| WORD_PROGRESS : "có"
-    WORD ||--o{ REVIEW_LOG : "ghi lại"
-    WORD ||--o{ DAILY_PRACTICE : "theo ngày"
-    WORD ||--o{ WORD_CONTEXT : "gặp trong"
-    PASSAGE |o--o{ WORD_CONTEXT : "chứa"
+    WORD ||--o{ MEANING : "has"
+    WORD }o--o{ DECK : "belongs to"
+    WORD ||--|| WORD_PROGRESS : "has"
+    WORD ||--o{ REVIEW_LOG : "logs"
+    WORD ||--o{ DAILY_PRACTICE : "per day"
+    WORD ||--o{ WORD_CONTEXT : "met in"
+    PASSAGE |o--o{ WORD_CONTEXT : "contains"
     FOCUS_SESSION
 ```
 
-| Thực thể | Thuộc tính chính |
+| Entity | Main attributes |
 |---|---|
-| `Word` | `text`, `normalizedText` (duy nhất), `ipa`, `forms`, `note`, `sourceUrl` |
+| `Word` | `text`, `normalizedText` (unique), `ipa`, `forms`, `note`, `sourceUrl` |
 | `Meaning` | `partOfSpeech`, `meaningVi`, `definitionEn`, `examples`, `isPrimary`, `order` |
 | `Deck` | `name`, `description` |
 | `WordProgress` | `status`, `dueDate`, `intervalDays`, `ease`, `streak`, `lapses` |
 | `ReviewLog` | `mode`, `rating`, `isScheduled`, `answeredAt`, `studyDate` |
 | `DailyPractice` | `studyDate`, `dailyWeight`, `lastRating`, `answerCount` |
 | `Passage` | `title`, `content`, `origin` (`LIBRARY`/`USER`), `readAt` |
-| `WordContext` | `sentence`, tham chiếu tới từ và đoạn văn |
+| `WordContext` | `sentence`, references to the word and the passage |
 | `FocusSession` | `startedAt`, `endedAt`, `plannedMinutes`, `completed` |
 
-Để thêm đồng bộ sau này mà không phải làm lại dữ liệu, mọi thực thể do người dùng tạo có: `id` dạng UUID sinh trên máy, `createdAt`, `updatedAt`, và `deletedAt` (đánh dấu xóa thay vì xóa hẳn). **[Đề xuất]**
+So that sync can be added later without reworking the data, every entity the user creates has: an `id` that is a UUID generated on the device, `createdAt`, `updatedAt`, and `deletedAt` (marked as deleted instead of removed). **[Proposed]**
 
-## 7. Quy tắc nghiệp vụ
+## 7. Business rules
 
-### 7.1. Từ và bộ từ
+### 7.1. Words and decks
 
-- **BR-01. Chống trùng.** `normalizedText` là văn bản đã bỏ khoảng trắng thừa và chuyển về chữ thường. Thêm từ đã có thì mở từ cũ và cho phép bổ sung bộ hoặc nghĩa, không tạo bản thứ hai.
-- **BR-02. Điều kiện để học.** **[Chốt]** Một từ học được khi nghĩa chính có nghĩa Việt **hoặc** định nghĩa Anh. Từ chưa có cả hai vẫn lưu được nhưng không vào danh sách ôn. Từ vựng có hai bộ lọc: "Thiếu nghĩa" (chưa có cả hai) và "Chưa có nghĩa Việt".
-- **BR-03. Nghĩa chính.** Nghĩa đầu tiên là nghĩa chính. Xóa nghĩa chính thì nghĩa kế tiếp thay thế.
-- **BR-04. Tôn trọng dữ liệu người dùng.** Kết quả tra từ không bao giờ tự ghi đè nội dung người dùng đã nhập.
-- **BR-05. Bộ từ.** Một từ thuộc không, một hoặc nhiều bộ. Xóa bộ không xóa từ bên trong.
-- **BR-06. Xóa từ.** Xóa từ thì từ biến mất khỏi mọi bộ và danh sách ôn. Có nút Hoàn tác ngay sau khi xóa.
-- **BR-07. Sửa từ.** Sửa nghĩa, ghi chú hay bộ không đặt lại tiến độ.
+- **BR-01. No duplicates.** `normalizedText` is the text with extra spaces removed and converted to lower case. Adding a word that already exists opens the existing word and lets the user add decks or meanings. It never creates a second copy.
+- **BR-02. What can be studied.** **[Decided]** A word can be studied when its primary meaning has a Vietnamese meaning **or** an English definition. A word with neither can be saved but never enters a review. Vocabulary has two filters: "Thiếu nghĩa" (has neither) and "Chưa có nghĩa Việt" (no Vietnamese meaning).
+- **BR-03. Primary meaning.** The first meaning is the primary one. If it is deleted, the next one takes its place.
+- **BR-04. Respect the user's data.** A lookup result never overwrites what the user has typed.
+- **BR-05. Decks.** A word belongs to zero, one or several decks. Deleting a deck does not delete its words.
+- **BR-06. Deleting a word.** A deleted word disappears from every deck and review list. An Undo button appears right after deleting.
+- **BR-07. Editing a word.** Editing a meaning, note or deck does not reset progress.
 
-### 7.2. Tra từ
+### 7.2. Definition lookup
 
-Nguồn: `GET https://freedictionaryapi.com/api/v1/entries/en/{từ}?translations=true`. **[Chốt, tạm thời]**
+Source: `GET https://freedictionaryapi.com/api/v1/entries/en/{word}?translations=true`. **[Decided, for now]**
 
-- **BR-08. Cảnh báo thiếu nghĩa Việt. [Chốt]** Nghĩa Việt gắn với từng nghĩa, không gắn với cả từ. Nghĩa nào không có thì ghi "Chưa có nghĩa tiếng Việt" ngay tại nghĩa đó. Nếu nghĩa chính đang thiếu, hiện cảnh báo kèm ô để người dùng tự nhập, nhưng không chặn việc lưu.
-- **BR-09. Chọn nghĩa.** Giữ thứ tự của từ điển, hiện 5 nghĩa đầu của mỗi loại từ và nút xem thêm (*run* có 70 nghĩa). Không tự đẩy nghĩa có tiếng Việt lên đầu, vì đó có thể là nghĩa phụ: *run* chỉ có "chảy", ứng với nghĩa "to flow".
+- **BR-08. Missing Vietnamese warning. [Decided]** Vietnamese belongs to each meaning, not to the whole word. A meaning without it shows "Chưa có nghĩa tiếng Việt" right there. If the primary meaning lacks it, show a warning with a field for the user to type one, but never block saving.
+- **BR-09. Choosing a meaning.** Keep the dictionary's order. Show the first 5 meanings of each part of speech and a button for more (*run* has 70 meanings). Do not move meanings that have Vietnamese to the top, because they may be minor ones: *run* has only "chảy", which matches the sense "to flow".
 
-Hành vi của API cần xử lý, kiểm tra ngày 24/12/2026:
+API behaviour to handle, checked on 24/12/2026:
 
-| Hành vi | Cách xử lý |
+| Behaviour | Handling |
 |---|---|
-| Từ không tồn tại vẫn trả mã 200, với `entries` rỗng | Coi `entries` rỗng là không tìm thấy |
-| Phân biệt hoa thường: *Happy* ra tên người | Tra dạng chữ thường trước, không có mới tra dạng người dùng gõ |
-| Dạng biến đổi có mục riêng, ghi "present participle and gerund of run" | Nhận ra dạng gốc từ mẫu câu này và đề xuất lưu dạng gốc |
-| `forms` liệt kê các dạng của từ (*runs*, *running*) | Lưu lại để đánh dấu từ trong bài đọc |
-| Không có âm thanh | Dùng giọng đọc của máy |
-| Giới hạn 1.000 lượt mỗi giờ cho một IP, vượt thì trả mã 429 | Chỉ tra khi người dùng xác nhận từ, không tra theo từng phím gõ. Gặp 429 thì báo thử lại sau |
+| An unknown word still returns status 200, with empty `entries` | Treat empty `entries` as not found |
+| It is case-sensitive: *Happy* returns a person's name | Look up the lower-case form first, then the form the user typed |
+| Inflected forms have their own entry, such as "present participle and gerund of run" | Recognise the base form from this pattern and suggest saving the base form |
+| `forms` lists the word's forms (*runs*, *running*) | Save them, to mark the word in passages |
+| There is no audio | Use the device's text-to-speech |
+| The limit is 1,000 requests per hour per IP address; beyond it the status is 429 | Look up only when the user confirms the word, not on every keystroke. On 429, tell the user to try again later |
 
-Bộ phận tra từ phải nằm sau một giao diện chung để đổi nguồn mà không ảnh hưởng phần còn lại.
+Lookup must sit behind a common interface so that the source can change without affecting the rest.
 
-### 7.3. Lịch ôn
+### 7.3. Review schedule
 
-Nguyên tắc **[Chốt]**. Các con số được duyệt làm giá trị khởi đầu và có thể chỉnh sau, nên đặt chúng ở một chỗ duy nhất trong mã nguồn.
+The principles are **[Decided]**. The numbers are approved as starting values and may be tuned later, so keep them in a single place in the code.
 
-- **BR-10. Khi nào là ôn chính thức.** Lượt trả lời là ôn chính thức nếu từ đang đến hạn ngay trước khi trả lời, dù chơi Flashcard hay Gõ chữ, từ tab nào. Mọi lượt khác là luyện thêm.
-- **BR-11. Tối đa một lần mỗi ngày.** Sau lượt chính thức, `dueDate` luôn từ ngày mai trở đi. Từ đó xuất hiện lại trong ngày là luyện thêm.
-- **BR-12. Tính lịch mới.** `dueDate` = hôm nay + `intervalDays`. Giá trị ban đầu: `ease` 2,5; `streak` 0; `intervalDays` 0.
+- **BR-10. When an answer is a scheduled review.** It is a scheduled review if the word was due just before the answer, in either Flashcard or Typing, from any tab. Every other answer is extra practice.
+- **BR-11. At most once a day.** After a scheduled review, `dueDate` is always tomorrow or later. If the word appears again that day, it is extra practice.
+- **BR-12. Computing the next date.** `dueDate` = today + `intervalDays`. Starting values: `ease` 2.5, `streak` 0, `intervalDays` 0.
 
-| Mức nhớ | `streak` | `intervalDays` mới | `ease` mới |
+| Rating | `streak` | New `intervalDays` | New `ease` |
 |---|---|---|---|
-| Quên | về 0 | 1 | giảm 0,2 (tối thiểu 1,3) |
-| Mơ hồ | giữ nguyên | lớn hơn giữa 1 và `intervalDays` × 1,2 | giảm 0,15 (tối thiểu 1,3) |
-| Nhớ | tăng 1 | `streak` mới = 1: 1 ngày; = 2: 3 ngày; từ 3: lớn hơn giữa `intervalDays` + 1 và `intervalDays` × `ease` cũ | tăng 0,05 (tối đa 2,5) |
+| Forgot (Quên) | reset to 0 | 1 | minus 0.2 (minimum 1.3) |
+| Vague (Mơ hồ) | unchanged | the larger of 1 and `intervalDays` × 1.2 | minus 0.15 (minimum 1.3) |
+| Remembered (Nhớ) | plus 1 | new `streak` = 1: 1 day; = 2: 3 days; from 3 on: the larger of `intervalDays` + 1 and `intervalDays` × old `ease` | plus 0.05 (maximum 2.5) |
 
-Làm tròn đến số nguyên gần nhất, 0,5 làm tròn lên. Khoảng cách tối đa 365 ngày. `lapses` tăng 1 khi quên một từ không còn ở trạng thái Mới.
+Round to the nearest whole number, with 0.5 rounded up. The longest interval is 365 days. `lapses` goes up by 1 when a word that is no longer New is forgotten.
 
-Ví dụ một từ luôn được nhớ: ôn lại sau 1, 3, 8, 20, 50, 125, 313 ngày.
+Example of a word that is always remembered: reviewed again after 1, 3, 8, 20, 50, 125 and 313 days.
 
-- **BR-13. Trạng thái.** Suy ra từ tiến độ, người dùng không tự đặt:
+- **BR-13. Status.** Derived from progress; the user never sets it. In the app: NEW is "Mới", LEARNING is "Đang học", MASTERED is "Đã thuộc".
 
 ```mermaid
 stateDiagram-v2
-    [*] --> NEW: Lưu từ
-    NEW --> LEARNING: Lượt ôn chính thức đầu tiên
-    LEARNING --> MASTERED: Khoảng cách từ 21 ngày
-    MASTERED --> LEARNING: Khoảng cách dưới 21 ngày
+    [*] --> NEW: Word saved
+    NEW --> LEARNING: First scheduled review
+    LEARNING --> MASTERED: Interval of 21 days or more
+    MASTERED --> LEARNING: Interval under 21 days
 ```
 
-- **BR-14. Hạn mức từ mới.** Danh sách Ôn hôm nay chỉ thêm tối đa 10 từ mới mỗi ngày (đổi được trong Cài đặt). Từ mới học qua Luyện thêm cũng tính vào hạn mức nhưng không bị chặn, vì người dùng chủ động chọn.
-- **BR-15. Thứ tự ôn hôm nay.** Từ quá hạn lâu nhất trước, rồi tới từ mới theo thứ tự lưu. Mỗi phiên tối đa 20 từ, hết phiên thì mời học tiếp.
+- **BR-14. New-word limit.** Today's review adds at most 10 new words a day (can be changed in Settings). New words studied through extra practice also count towards the limit but are never blocked, because the user chose them.
+- **BR-15. Order of today's review.** The most overdue words first, then new words in the order they were saved. A session has at most 20 words; when it ends, offer to continue.
+- **BR-16. Looking back at today's words. [Decided]** The "từ đã ôn hôm nay" card opens dialog B-03. The details below are **[Proposed]**:
+  - A word counts when it has at least one answer in the current study day, including extra practice. Each word counts once.
+  - The rating shown is `DailyPractice.lastRating`. Order: Forgot, Vague, Remembered.
+  - The dialog is for viewing only and changes neither the schedule nor the daily weight. Tapping a word opens Word detail.
+  - Hide the card when no word has been reviewed that day.
 
-- **BR-16. Xem lại từ đã ôn hôm nay. [Chốt]** Thẻ "từ đã ôn hôm nay" mở hộp thoại B-03. **[Đề xuất]** các chi tiết sau:
-  - Một từ được tính khi có ít nhất một lượt trả lời trong ngày học hiện tại, kể cả luyện thêm. Mỗi từ tính một lần.
-  - Mức nhớ hiển thị là `DailyPractice.lastRating`. Thứ tự: Quên, Mơ hồ, Nhớ.
-  - Hộp thoại chỉ để xem, không đổi lịch ôn hay trọng số ngày. Chạm một từ thì mở Chi tiết từ.
-  - Chưa ôn từ nào trong ngày thì ẩn thẻ.
+### 7.4. How often a word appears during the day
 
-### 7.4. Tần suất xuất hiện trong ngày
+The principle is **[Decided]**: practising a word that is not due never shifts its schedule, but remembering or forgetting it decides whether it appears less or more often in the rest of that day's practice. The numbers are also starting values that may be tuned later.
 
-Nguyên tắc **[Chốt]**: từ chưa đến hạn không bị lệch lịch khi luyện, nhưng kết quả nhớ hay quên quyết định từ đó xuất hiện nhiều hay ít hơn trong các lần ôn còn lại của ngày. Các con số cũng là giá trị khởi đầu, có thể chỉnh sau.
+- **BR-20. Weight.** Every word starts the study day with `dailyWeight` = 1. After **every** answer, including scheduled reviews:
 
-- **BR-20. Trọng số.** Mỗi từ bắt đầu ngày học với `dailyWeight` = 1. Sau **mọi** lượt trả lời, kể cả lượt chính thức:
-
-| Mức nhớ | Trọng số | Kết quả |
+| Rating | Weight | Effect |
 |---|---|---|
-| Quên | × 2 | Xuất hiện nhiều hơn |
-| Mơ hồ | × 1,5 | Xuất hiện nhiều hơn một chút |
-| Nhớ | × 0,5 | Xuất hiện ít hơn |
+| Forgot | × 2 | Appears more often |
+| Vague | × 1.5 | Appears slightly more often |
+| Remembered | × 0.5 | Appears less often |
 
-  Giới hạn từ 0,25 đến 4, nên không từ nào biến mất hẳn hoặc chiếm hết phiên.
+  Limited to between 0.25 and 4, so no word disappears completely or takes over a session.
 
-- **BR-21. Chọn từ để luyện thêm.** Rút ngẫu nhiên, xác suất tỉ lệ với `dailyWeight`. Một từ không được chọn hai lần khi lập danh sách ban đầu.
-- **BR-22. Lặp lại trong phiên.** Từ bị Quên hoặc Mơ hồ quay lại sau ít nhất 3 thẻ khác, tối đa 3 lần mỗi phiên, dừng khi trả lời Nhớ. Nếu không đủ 3 thẻ thì đặt cuối phiên.
-- **BR-23. Hết ngày.** Sang ngày học mới, trọng số trở về 1. Việc luyện thêm hôm nay không để lại ảnh hưởng nào cho ngày mai.
+- **BR-21. Picking words for extra practice.** Draw at random, with probability proportional to `dailyWeight`. A word is not picked twice when the initial list is built.
+- **BR-22. Repeating within a session.** A word rated Forgot or Vague returns after at least 3 other cards, at most 3 times per session, and stops once it is rated Remembered. If fewer than 3 cards remain, put it at the end of the session.
+- **BR-23. End of the day.** On a new study day, weights return to 1. Extra practice today has no effect on tomorrow.
 
-**Ví dụ.** Từ *reluctant* có hạn ôn vào thứ Sáu. Hôm nay là thứ Ba, người dùng luyện thêm và chọn Quên. Hạn ôn vẫn là thứ Sáu. Trọng số tăng từ 1 lên 2, nên từ này dễ xuất hiện gấp đôi trong lần luyện tiếp theo của thứ Ba. Lần đó người dùng chọn Nhớ, trọng số về 1. Sáng thứ Tư mọi thứ bắt đầu lại.
+**Example.** The word *reluctant* is due on Friday. Today is Tuesday, and the user does extra practice and chooses Forgot. It is still due on Friday. Its weight rises from 1 to 2, so it is twice as likely to appear in Tuesday's next practice. That time the user chooses Remembered, and the weight goes back to 1. On Wednesday morning everything starts afresh.
 
-### 7.5. Chấm điểm
+### 7.5. Grading
 
-- **BR-30. Flashcard.** Mặt trước: từ, phiên âm, nút phát âm. Mặt sau: nghĩa Việt của nghĩa chính, định nghĩa Anh, ví dụ, các nghĩa khác thu gọn. Không có nghĩa Việt thì định nghĩa Anh thế chỗ. Ba nút Quên, Mơ hồ, Nhớ chỉ hiện sau khi lật thẻ.
-- **BR-31. Gõ chữ.** Hiện nghĩa Việt của nghĩa chính, không có thì hiện định nghĩa Anh, cùng loại từ và số chữ cái. Nếu định nghĩa hay ví dụ chứa chính từ đó hoặc dạng biến đổi của nó thì thay bằng "____" để không lộ đáp án. So khớp không phân biệt hoa thường và khoảng trắng thừa.
+- **BR-30. Flashcard.** Front: the word, phonetic spelling, pronunciation button. Back: the Vietnamese of the primary meaning, the English definition, examples, and the other meanings collapsed. Without a Vietnamese meaning, the English definition takes its place. The three buttons Quên, Mơ hồ and Nhớ appear only after the card is flipped.
+- **BR-31. Typing.** Show the Vietnamese of the primary meaning, or the English definition if there is none, with the part of speech and the number of letters. If the definition or an example contains the word itself or one of its forms, replace it with "____" so that the answer is not revealed. Matching ignores letter case and extra spaces.
 
-| Kết quả gõ | Mức nhớ |
+| Typed answer | Rating |
 |---|---|
-| Đúng ngay lần đầu, không dùng gợi ý | Nhớ |
-| Đúng ở lần thứ hai, hoặc có dùng gợi ý | Mơ hồ |
-| Sai hai lần, hoặc bấm "Không nhớ" | Quên |
+| Correct on the first try, no hint | Remembered |
+| Correct on the second try, or with a hint | Vague |
+| Wrong twice, or the user taps "Không nhớ" | Forgot |
 
-- **BR-32. Từ đồng nghĩa.** Nếu người dùng gõ một từ khác họ đã lưu có cùng nghĩa chính, app báo "Đúng nghĩa, nhưng đang cần một từ khác" và không tính là sai.
-- **BR-33. Lưu ngay.** Mỗi câu trả lời được lưu tức thì. Thoát giữa chừng không mất phần đã làm.
+- **BR-32. Synonyms.** If the user types a different saved word that has the same primary meaning, the app says "Đúng nghĩa, nhưng đang cần một từ khác" and does not count it as wrong.
+- **BR-33. Save immediately.** Every answer is saved at once. Leaving midway loses nothing already done.
 
-### 7.6. Đọc
+### 7.6. Reading
 
-- **BR-40.** Chạm vào từ thì tra đúng dạng đang có trong bài, không thấy thì tra dạng gốc (*running* → *run*). Khi lưu, đề xuất dạng gốc và người dùng đổi được.
-- **BR-41.** Lưu từ khi đọc thì lưu kèm câu chứa từ đó. Câu này hiện trong Chi tiết từ.
-- **BR-42.** Từ đã lưu, gồm các dạng biến đổi nhận ra được, được đánh dấu trong bài bằng cả màu và gạch chân.
-- **BR-43.** Đọc bài không đổi lịch ôn hay trọng số ngày.
-- **BR-44.** **[Chốt]** Bản đầu có 1–2 bài thư viện để thử luồng, chưa phân trình độ hay chủ đề.
-- **BR-45.** Bài thư viện chỉ đọc. Bài người dùng dán vào thì sửa và xóa được, tối đa 20.000 ký tự. Xóa bài không xóa từ và câu gốc đã lưu.
+- **BR-40.** Tapping a word looks up the exact form in the text, then the base form if nothing is found (*running* → *run*). When saving, suggest the base form and let the user change it.
+- **BR-41.** A word saved while reading keeps the sentence that contained it. The sentence appears in Word detail.
+- **BR-42.** Saved words, including the inflected forms that can be recognised, are marked in the text with both colour and underline.
+- **BR-43.** Reading never changes the schedule or the daily weight.
+- **BR-44.** **[Decided]** The first version has 1–2 library passages to try out the flow, with no levels or topics.
+- **BR-45.** Library passages are read-only. Passages pasted by the user can be edited and deleted, up to 20,000 characters. Deleting a passage does not delete saved words or their sentences.
 
 ### 7.7. Pomodoro
 
-- **BR-50.** Mặc định tập trung 25 phút, nghỉ ngắn 5 phút, nghỉ dài 15 phút sau 4 chặng. Đổi được trong Cài đặt, áp dụng từ chặng kế tiếp.
-- **BR-51.** Hết chặng thì báo và chờ người dùng bấm bắt đầu chặng sau.
-- **BR-52.** Chỉ có một đồng hồ. Đồng hồ vẫn đúng khi rời app, tắt màn hình hoặc app bị hệ thống đóng. Thời gian còn lại phải tính từ mốc kết thúc, không đếm lùi trong bộ nhớ.
-- **BR-53.** Khi đồng hồ chạy hoặc tạm dừng, thanh nhỏ hiện phía trên thanh điều hướng ở cả 4 tab. Trong phiên học và khi đọc bài thì ẩn thanh này, hết chặng chỉ có thông báo, không ngắt việc đang làm.
-- **BR-54.** Chỉ chặng tập trung chạy hết mới tính là hoàn thành.
+- **BR-50.** By default, 25 minutes of focus, a 5-minute short break, and a 15-minute long break after 4 phases. Can be changed in Settings and applies from the next phase.
+- **BR-51.** When a phase ends, notify the user and wait for them to start the next one.
+- **BR-52.** There is only one timer. It stays correct when the user leaves the app, turns off the screen, or the system closes the app. Compute the remaining time from the end time; do not count down in memory.
+- **BR-53.** While the timer runs or is paused, a small bar sits above the navigation bar on all 4 tabs. During a study session or while reading, hide it; the end of a phase only sends a notification and never interrupts the user.
+- **BR-54.** Only a focus phase that runs to the end counts as completed.
 
-## 8. Luồng nghiệp vụ
+## 8. Business flows
 
-### FL-01. Lần đầu mở app
+### FL-01. First launch
 
-1. Giới thiệu ngắn về Wordnote.
-2. Chọn số từ mới mỗi ngày: 5, 10, 15 hoặc 20. Mặc định 10.
-3. Thêm bộ từ mẫu, hoặc bỏ qua.
-4. Vào tab Hôm nay. Có từ mẫu thì ôn được ngay; nếu không, màn hình hướng dẫn thêm từ đầu tiên.
+1. A short introduction to Wordnote.
+2. Choose the number of new words a day: 5, 10, 15 or 20. The default is 10.
+3. Add the sample deck, or skip it.
+4. Go to the Today tab. With the sample deck, the user can review right away; otherwise the screen explains how to add the first word.
 
-Không yêu cầu tài khoản, không xin quyền nào ở bước này.
+No account is required and no permission is requested here.
 
-### FL-02. Thêm từ
+### FL-02. Add a word
 
 ```mermaid
 flowchart TD
-    A["Bấm nút thêm, gõ từ"] --> B{"Từ đã có?"}
-    B -->|Có| C["Mở từ cũ, cho bổ sung bộ hoặc nghĩa"]
-    B -->|Chưa| D["Tra định nghĩa"]
-    D --> E{"Kết quả?"}
-    E -->|Nghĩa chính có tiếng Việt| F["Điền sẵn, người dùng chọn nghĩa"]
-    E -->|Nghĩa chính chỉ có tiếng Anh| G["Điền định nghĩa Anh, cảnh báo thiếu nghĩa Việt"]
-    E -->|Không thấy hoặc lỗi mạng| H["Nhập tay hoặc thử lại"]
-    F --> I["Chọn bộ, lưu"]
+    A["Tap add, type a word"] --> B{"Already saved?"}
+    B -->|Yes| C["Open the existing word, allow adding decks or meanings"]
+    B -->|No| D["Look up the definition"]
+    D --> E{"Result?"}
+    E -->|Primary meaning has Vietnamese| F["Fill it in, user picks meanings"]
+    E -->|Primary meaning is English only| G["Fill in the English definition, warn that Vietnamese is missing"]
+    E -->|Not found or network error| H["Type it by hand or retry"]
+    F --> I["Choose decks, save"]
     G --> I
     H --> I
-    I --> J{"Có nghĩa Việt hoặc định nghĩa Anh?"}
-    J -->|Có| K["Trạng thái Mới, chờ học"]
-    J -->|Chưa| L["Nằm trong bộ lọc Thiếu nghĩa"]
+    I --> J{"Has Vietnamese or an English definition?"}
+    J -->|Yes| K["Status New, ready to study"]
+    J -->|No| L["Listed under the filter Thiếu nghĩa"]
 ```
 
-Tra từ không được chặn việc lưu: nút Lưu luôn dùng được khi đã có văn bản của từ.
+Lookup must never block saving: the Save button works as soon as the word has text.
 
-### FL-03. Ôn hôm nay
+### FL-03. Today's review
 
-1. Tab Hôm nay hiện số từ đến hạn và số từ mới.
-2. Bấm **Ôn ngay** để dùng Flashcard, hoặc chọn **Gõ chữ**.
-3. App lập danh sách theo BR-14 và BR-15.
-4. Mỗi câu trả lời được xử lý như sau:
+1. The Today tab shows the number of due words and new words.
+2. Tap **Ôn ngay** to use Flashcard, or choose **Gõ chữ** for Typing.
+3. The app builds the list from BR-14 and BR-15.
+4. Each answer is handled as follows:
 
 ```mermaid
 flowchart TD
-    A["Người dùng trả lời"] --> B["Quy ra mức nhớ"]
-    B --> C{"Từ đang đến hạn?"}
-    C -->|Có| D["Cập nhật lịch ôn, BR-12"]
-    C -->|Không| E["Giữ nguyên lịch ôn"]
-    D --> F["Cập nhật trọng số ngày, BR-20"]
+    A["User answers"] --> B["Convert to a rating"]
+    B --> C{"Is the word due?"}
+    C -->|Yes| D["Update the schedule, BR-12"]
+    C -->|No| E["Keep the schedule"]
+    D --> F["Update the daily weight, BR-20"]
     E --> F
-    F --> G["Lưu nhật ký ôn"]
-    G --> H{"Quên hoặc Mơ hồ?"}
-    H -->|Có| I["Xếp lại vào phiên, BR-22"]
-    H -->|Không| J["Từ tiếp theo hoặc kết quả"]
+    F --> G["Save to the review log"]
+    G --> H{"Forgot or Vague?"}
+    H -->|Yes| I["Put it back in the session, BR-22"]
+    H -->|No| J["Next word or results"]
     I --> J
 ```
 
-5. Kết quả hiện số từ theo từng mức nhớ và danh sách từ đã quên. Còn từ thì mời học tiếp, hết thì mời luyện thêm.
+5. The results show the number of words at each rating and list the forgotten ones. If words remain, offer to continue; if not, offer extra practice.
 
-### FL-04. Luyện thêm
+### FL-04. Extra practice
 
-1. Vào từ tab Luyện tập, từ một bộ, từ một bài đọc hoặc từ màn hình kết quả.
-2. Chọn kiểu chơi, nguồn từ (tất cả, một bộ, từ của một bài đọc) và số lượng.
-3. App rút từ theo BR-21. Danh sách có thể lẫn từ đến hạn và chưa đến hạn.
-4. Mỗi câu trả lời dùng đúng sơ đồ ở FL-03.
+1. Start from the Practice tab, a deck, a passage or the results screen.
+2. Choose the game, the source (all words, one deck, the words of one passage) and the number of words.
+3. The app draws words using BR-21. The list may mix due and not-due words.
+4. Each answer follows the same diagram as FL-03.
 
-Nguồn không có từ nào học được thì nút Bắt đầu bị khóa kèm lý do, ví dụ "3 từ trong bộ này chưa có nghĩa".
+If the source has no word that can be studied, the Start button is disabled and gives the reason, for example "3 từ trong bộ này chưa có nghĩa".
 
-### FL-05. Học từ qua đoạn văn
+### FL-05. Learn words from a passage
 
-1. Mở bài từ thư viện, hoặc dán bài mới.
-2. Từ đã lưu được đánh dấu sẵn.
-3. Chạm một từ, bảng tra hiện từ dưới lên mà không rời bài.
-4. Từ mới thì chọn nghĩa, chọn bộ và lưu. Từ đã có thì hiện nghĩa đã lưu và trạng thái.
-5. Bấm **Đã đọc xong**. Nếu bài có từ đã lưu, app mời **Luyện các từ trong bài**, dẫn sang FL-04.
+1. Open a library passage, or paste a new one.
+2. Saved words are already marked.
+3. Tap a word and the lookup sheet slides up without leaving the passage.
+4. For a new word, choose the meaning and decks, then save. For a saved word, show its saved meaning and status.
+5. Tap **Đã đọc xong**. If the passage has saved words, the app offers **Luyện các từ trong bài**, which leads to FL-04.
 
 ### FL-06. Pomodoro
 
 ```mermaid
 stateDiagram-v2
     [*] --> Idle
-    Idle --> Focus: Bắt đầu
-    Focus --> FocusPaused: Tạm dừng
-    FocusPaused --> Focus: Tiếp tục
-    Focus --> FocusDone: Hết giờ
-    FocusDone --> Break: Bắt đầu nghỉ
-    FocusDone --> Focus: Bỏ qua nghỉ
-    Break --> BreakDone: Hết giờ
-    Break --> Focus: Bỏ qua nghỉ
-    BreakDone --> Focus: Chặng tiếp theo
-    Focus --> Idle: Dừng
-    FocusPaused --> Idle: Dừng
-    FocusDone --> Idle: Kết thúc
-    Break --> Idle: Dừng
-    BreakDone --> Idle: Kết thúc
+    Idle --> Focus: Start
+    Focus --> FocusPaused: Pause
+    FocusPaused --> Focus: Resume
+    Focus --> FocusDone: Time is up
+    FocusDone --> Break: Start break
+    FocusDone --> Focus: Skip break
+    Break --> BreakDone: Time is up
+    Break --> Focus: Skip break
+    BreakDone --> Focus: Next phase
+    Focus --> Idle: Stop
+    FocusPaused --> Idle: Stop
+    FocusDone --> Idle: Finish
+    Break --> Idle: Stop
+    BreakDone --> Idle: Finish
 ```
 
-Lần đầu bấm Bắt đầu, app giải thích rồi mới xin quyền thông báo. Bị từ chối thì đồng hồ vẫn chạy, chỉ không báo được khi app ở nền, và màn hình nói rõ điều đó.
+The first time the user taps Start, the app explains why before asking for notification permission. If it is refused, the timer still runs but cannot notify in the background, and the screen says so.
 
-### FL-07. Quản lý bộ từ
+### FL-07. Manage decks
 
-1. Tạo bộ với tên, hoặc cài thêm bộ từ mẫu.
-2. Thêm từ: tạo từ mới trong bộ, hoặc chọn từ đã có.
-3. Xóa bộ: hộp thoại nói rõ "Từ trong bộ vẫn được giữ lại".
+1. Create a deck with a name, or install the sample deck.
+2. Add words: create a new word in the deck, or pick existing ones.
+3. Delete a deck: the dialog states "Từ trong bộ vẫn được giữ lại".
 
-Cài bộ mẫu sẽ chép từ vào kho của người dùng ở trạng thái Mới. Từ đã có thì chỉ gắn thêm bộ, giữ nguyên nghĩa và tiến độ.
+Installing the sample deck copies its words into the user's vocabulary with status New. Words the user already has are only linked to the deck; their meanings and progress stay as they are.
 
-## 9. Màn hình và điều hướng
+## 9. Screens and navigation
 
-### 9.1. Sơ đồ điều hướng
+### 9.1. Navigation map
 
 ```mermaid
 flowchart TD
-    ON["S-01 Khởi đầu"] --> T1
-    subgraph Tabs["4 tab chính"]
-        T1["S-02 Hôm nay"]
-        T2["S-03 Từ vựng"]
-        T3["S-08 Luyện tập"]
-        T4["S-12 Đọc"]
+    ON["S-01 Onboarding"] --> T1
+    subgraph Tabs["4 main tabs"]
+        T1["S-02 Today"]
+        T2["S-03 Vocabulary"]
+        T3["S-08 Practice"]
+        T4["S-12 Reading"]
     end
     T1 --> POMO["S-15 Pomodoro"]
-    T1 --> SET["S-16 Cài đặt"]
+    T1 --> SET["S-16 Settings"]
     T1 --> FC["S-09 Flashcard"]
-    T1 --> TY["S-10 Gõ chữ"]
-    T1 --> ADD["S-06 Thêm, sửa từ"]
-    T1 --> RV["B-03 Từ đã ôn hôm nay"]
+    T1 --> TY["S-10 Typing"]
+    T1 --> ADD["S-06 Add or edit word"]
+    T1 --> RV["B-03 Words reviewed today"]
     RV --> WD
     T2 --> ADD
-    T2 --> WD["S-05 Chi tiết từ"]
-    T2 --> DK["S-04 Chi tiết bộ"]
-    T2 --> SMP["S-07 Bộ từ mẫu"]
+    T2 --> WD["S-05 Word detail"]
+    T2 --> DK["S-04 Deck detail"]
+    T2 --> SMP["S-07 Sample decks"]
     DK --> WD
     DK --> ADD
     WD --> ADD
-    DK --> PS["B-01 Thiết lập luyện tập"]
+    DK --> PS["B-01 Practice setup"]
     T3 --> PS
     PS --> FC
     PS --> TY
-    FC --> RES["S-11 Kết quả"]
+    FC --> RES["S-11 Results"]
     TY --> RES
-    T4 --> RD["S-13 Trình đọc"]
-    T4 --> PE["S-14 Thêm, sửa bài"]
-    RD --> LK["B-02 Bảng tra từ"]
+    T4 --> RD["S-13 Reader"]
+    T4 --> PE["S-14 Add or edit passage"]
+    RD --> LK["B-02 Lookup sheet"]
     LK --> WD
     RD --> PS
 ```
 
-### 9.2. Danh sách màn hình
+### 9.2. Screen list
 
-| Mã | Màn hình | Nội dung chính | Hành động chính |
+| Code | Screen | Main content | Main action |
 |---|---|---|---|
-| S-01 | Khởi đầu | Giới thiệu, hạn mức từ mới, bộ mẫu | Bắt đầu học |
-| S-02 | Hôm nay | Thẻ ôn tập, thẻ từ đã ôn hôm nay, thẻ Pomodoro | Ôn ngay |
-| S-03 | Từ vựng | Hai phần Từ và Bộ từ, tìm kiếm, bộ lọc | Thêm từ |
-| S-04 | Chi tiết bộ | Danh sách từ, số từ theo trạng thái | Luyện bộ này |
-| S-05 | Chi tiết từ | Các nghĩa, phát âm, câu đã gặp, bộ, lịch ôn kế tiếp | Sửa |
-| S-06 | Thêm, sửa từ | Ô nhập từ, kết quả tra, các nghĩa, bộ, ghi chú | Lưu |
-| S-07 | Bộ từ mẫu | Bộ mẫu, số từ, xem trước | Thêm vào kho |
-| S-08 | Luyện tập | Hai kiểu chơi, bộ luyện gần đây | Chọn kiểu chơi |
-| S-09 | Flashcard | Thẻ, tiến trình phiên | Lật, chấm mức nhớ |
-| S-10 | Gõ chữ | Nghĩa, ô nhập, gợi ý, tiến trình phiên | Kiểm tra |
-| S-11 | Kết quả | Số từ theo mức nhớ, từ đã quên | Học tiếp hoặc xong |
-| S-12 | Đọc | Hai phần Thư viện và Của tôi | Mở bài |
-| S-13 | Trình đọc | Bài đọc, từ được đánh dấu, cỡ chữ | Chạm từ để tra |
-| S-14 | Thêm, sửa bài | Tiêu đề, nội dung | Lưu |
-| S-15 | Pomodoro | Đồng hồ, chặng hiện tại, số chặng hôm nay | Bắt đầu, tạm dừng |
-| S-16 | Cài đặt | Học tập, Pomodoro, giao diện, thông tin và ghi nguồn | – |
-| B-01 | Thiết lập luyện tập (bảng dưới) | Kiểu chơi, nguồn từ, số lượng | Bắt đầu |
-| B-02 | Bảng tra từ (bảng dưới) | Phiên âm, nghĩa, cảnh báo thiếu nghĩa Việt, trạng thái, chọn bộ | Lưu từ |
-| B-03 | Từ đã ôn hôm nay (hộp thoại) | Các từ đã ôn trong ngày, nghĩa, mức nhớ (BR-16) | Đóng |
+| S-01 | Onboarding (Khởi đầu) | Introduction, new-word limit, sample deck | Start studying |
+| S-02 | Today (Hôm nay) | Review card, words-reviewed-today card, Pomodoro card | Review now |
+| S-03 | Vocabulary (Từ vựng) | Two sections, Words and Decks; search; filters | Add word |
+| S-04 | Deck detail (Chi tiết bộ) | Word list, number of words by status | Practise this deck |
+| S-05 | Word detail (Chi tiết từ) | Meanings, pronunciation, saved sentences, decks, next review date | Edit |
+| S-06 | Add or edit word (Thêm, sửa từ) | Word field, lookup result, meanings, decks, note | Save |
+| S-07 | Sample decks (Bộ từ mẫu) | Sample deck, number of words, preview | Add to vocabulary |
+| S-08 | Practice (Luyện tập) | The two games, recently practised decks | Choose a game |
+| S-09 | Flashcard | Card, session progress | Flip, rate |
+| S-10 | Typing (Gõ chữ) | Meaning, input field, hint, session progress | Check |
+| S-11 | Results (Kết quả) | Words by rating, forgotten words | Continue or finish |
+| S-12 | Reading (Đọc) | Two sections, Library (Thư viện) and Mine (Của tôi) | Open a passage |
+| S-13 | Reader (Trình đọc) | Passage, marked words, text size | Tap a word to look it up |
+| S-14 | Add or edit passage (Thêm, sửa bài) | Title, content | Save |
+| S-15 | Pomodoro | Timer, current phase, phases completed today | Start, pause |
+| S-16 | Settings (Cài đặt) | Study, Pomodoro, appearance, information and credits | – |
+| B-01 | Practice setup (bottom sheet) | Game, source, number of words | Start |
+| B-02 | Lookup sheet (bottom sheet) | Phonetic spelling, meanings, missing-Vietnamese warning, status, deck choice | Save word |
+| B-03 | Words reviewed today (dialog) | Words reviewed that day, meaning, rating (BR-16) | Close |
 
-### 9.3. Quy tắc điều hướng
+### 9.3. Navigation rules
 
-- **Tab khởi đầu** là Hôm nay. Mỗi tab giữ ngăn xếp và vị trí cuộn riêng. Chạm lại tab đang mở thì về gốc của tab.
-- **Nút Back** ở gốc của tab khác thì về Hôm nay, ở Hôm nay thì thoát app.
-- **Thanh điều hướng** hiện ở 4 tab, Chi tiết bộ, Chi tiết từ và Bộ từ mẫu. Ẩn ở các màn hình còn lại vì chúng cần tập trung hoặc toàn màn hình.
-- **Nút thêm từ (+)** có ở Hôm nay, Từ vựng và Chi tiết bộ. Mở từ Chi tiết bộ thì bộ đó được chọn sẵn. Ở tab Đọc, nút này là thêm bài.
-- **Cài đặt** mở từ biểu tượng trên thanh đầu của Hôm nay.
-- **Phiên học**: màn hình Kết quả thay thế phiên học, nên Back từ Kết quả về nơi đã bắt đầu chứ không quay lại câu hỏi. Thoát giữa phiên không cần xác nhận vì mọi câu trả lời đã được lưu.
-- **Thêm, sửa từ và bài**: Back khi có thay đổi chưa lưu thì hỏi xác nhận.
-- **Thông báo Pomodoro** mở S-15, Back từ đó về Hôm nay.
+- **Start tab** is Today. Each tab keeps its own back stack and scroll position. Tapping the current tab again returns to its root.
+- **Back** at the root of another tab goes to Today; at Today it leaves the app.
+- **The navigation bar** shows on the 4 tabs, Deck detail, Word detail and Sample decks. It is hidden on every other screen, because those need focus or the full screen.
+- **The add-word button (+)** is on Today, Vocabulary and Deck detail. Opened from Deck detail, that deck is already selected. On the Reading tab, the button adds a passage.
+- **Settings** opens from the icon in Today's header.
+- **Study session**: the Results screen replaces the session, so Back from Results goes to where the session started and never returns to a question. Leaving midway needs no confirmation because every answer is already saved.
+- **Adding or editing a word or passage**: Back asks for confirmation when there are unsaved changes.
+- **The Pomodoro notification** opens S-15; Back from there goes to Today.
 
-### 9.4. Trạng thái đặc biệt
+### 9.4. Special states
 
-| Màn hình | Tình huống | Hiển thị |
+| Screen | Situation | Show |
 |---|---|---|
-| Hôm nay | Chưa có từ nào | Mời thêm từ đầu tiên hoặc chọn bộ mẫu |
-| Hôm nay | Đã ôn xong | Báo hoàn thành, mời luyện thêm, cho biết ngày ôn kế tiếp |
-| Từ vựng | Không có kết quả tìm | Mời thêm chính từ vừa gõ |
-| Thêm từ, Bảng tra từ | Đang tra | Báo đang tra, vẫn nhập tay và lưu được |
-| Thêm từ, Bảng tra từ | Mất mạng | Báo rõ, cho nhập tay và thử lại |
-| Thêm từ, Bảng tra từ | Nghĩa chính không có tiếng Việt | Cảnh báo, hiện định nghĩa Anh, ô nhập nghĩa Việt không bắt buộc |
-| Đọc, phần Của tôi | Chưa có bài | Mời dán bài đầu tiên |
+| Today | No words yet | Invite the user to add the first word or choose the sample deck |
+| Today | Review finished | Say it is complete, offer extra practice, give the next review date |
+| Vocabulary | Search finds nothing | Offer to add the word just typed |
+| Add word, Lookup sheet | Looking up | Show progress; typing by hand and saving still work |
+| Add word, Lookup sheet | No network | Say so clearly; allow typing by hand and retrying |
+| Add word, Lookup sheet | Primary meaning has no Vietnamese | Warning, English definition, optional field for a Vietnamese meaning |
+| Reading, Mine section | No passages | Invite the user to paste the first one |
 
-## 10. Yêu cầu chung
+## 10. General requirements
 
-- **Ngoại tuyến.** Mọi chức năng chạy được khi không có mạng, trừ tra từ. Từ đã lưu thì xem và ôn được không cần mạng.
-- **Riêng tư.** Khi tra từ online, app chỉ gửi đúng từ cần tra. Đoạn văn, ghi chú và tiến độ không rời khỏi máy. Màn hình Cài đặt có chính sách riêng tư.
-- **Ghi nguồn.** Chi tiết từ và Bảng tra từ có liên kết tới trang Wiktionary gốc (`sourceUrl`). Cài đặt và trang Google Play ghi nguồn FreeDictionaryAPI.com và giấy phép CC BY-SA 4.0.
-- **Quyền.** Chỉ xin quyền thông báo, vào lúc bắt đầu Pomodoro lần đầu.
-- **Đổi máy.** Bật sao lưu tự động của Android để giảm nguy cơ mất dữ liệu khi chưa có đồng bộ.
-- **Trợ năng.** Vùng chạm tối thiểu 48dp, hỗ trợ TalkBack và cỡ chữ lớn, không truyền đạt thông tin chỉ bằng màu.
-- **Ngôn ngữ giao diện.** Tiếng Việt. Mọi chuỗi đặt trong tài nguyên để dịch được sau này.
+- **Offline.** Everything works without a network except lookup. Saved words can be viewed and reviewed offline.
+- **Privacy.** An online lookup sends only the word itself. Passages, notes and progress never leave the device. Settings has a privacy policy.
+- **Credits.** Word detail and the Lookup sheet link to the original Wiktionary page (`sourceUrl`). Settings and the Google Play page credit FreeDictionaryAPI.com and the CC BY-SA 4.0 licence.
+- **Permissions.** Only the notification permission is requested, the first time a Pomodoro starts.
+- **Changing devices.** Turn on Android's automatic backup to lower the risk of losing data while there is no sync.
+- **Accessibility.** Touch targets of at least 48dp, support for TalkBack and large text, and no information conveyed by colour alone.
+- **Interface language.** Vietnamese. Every string is a resource, so it can be translated later.
 
-## 11. Các việc OD
+## 11. OD items
 
-| Mã | Nội dung | Trạng thái |
+| Code | Topic | Status |
 |---|---|---|
-| OD-01 | Nguồn định nghĩa | **[Chốt, tạm thời]** FreeDictionaryAPI.com, có cảnh báo khi thiếu nghĩa Việt |
-| OD-02 | Nội dung thư viện | **[Chốt]** 1–2 bài mẫu, chưa phân trình độ. **[Đề xuất]** Tương tự, 1 bộ từ mẫu khoảng 20 từ có sẵn nghĩa Việt. Tất cả tự viết |
-| OD-03 | Các con số của lịch ôn và trọng số | **[Chốt]** Dùng giá trị hiện tại, chỉnh sau khi dùng thử |
-| OD-04 | Công nghệ | **[Chốt]** Chủ dự án tự cấu hình trong Android Studio. Agent làm theo cấu hình Gradle có sẵn, không tự đổi phiên bản. Thư viện thêm vào: Room, Hilt, Navigation Compose, Retrofit. Chi tiết ở [architecture.md](architecture.md) |
-| OD-05 | Tài khoản và đồng bộ | **[Mở]** Tính sau khi hoàn thành app, có thể dùng Firebase. Không thêm Firebase vào MVP |
-| OD-06 | Từ chỉ có định nghĩa Anh có được đưa vào ôn không? | **[Chốt]** Có, xem BR-02. Thẻ hiện định nghĩa Anh thay cho nghĩa Việt |
-| OD-07 | FreeDictionaryAPI.com có cho phép dùng trong app phát hành công khai không? | **[Mở]** Trang của họ không nói rõ về dùng thương mại. Cần hỏi họ trước khi phát hành |
+| OD-01 | Source of definitions | **[Decided, for now]** FreeDictionaryAPI.com, with a warning when Vietnamese is missing |
+| OD-02 | Library content | **[Decided]** 1–2 sample passages, no levels. **[Proposed]** Likewise, 1 sample deck of about 20 words with Vietnamese meanings included. All written by us |
+| OD-03 | Schedule and weight numbers | **[Decided]** Use the current values, tune after real use |
+| OD-04 | Technology | **[Decided]** The owner configures it in Android Studio. Agents follow the existing Gradle configuration and never change versions. Libraries to add: Room, Hilt, Navigation Compose, Retrofit. Details in [architecture.md](architecture.md) |
+| OD-05 | Accounts and sync | **[Open]** To consider after the app is finished, possibly with Firebase. Do not add Firebase to the MVP |
+| OD-06 | Can a word with only an English definition be reviewed? | **[Decided]** Yes, see BR-02. The card shows the English definition in place of the Vietnamese meaning |
+| OD-07 | Does FreeDictionaryAPI.com allow use in a published app? | **[Open]** Their site does not clearly address commercial use. Ask them before release |
 
-### Lưu ý về OD-01
+### Note on OD-01
 
-Thử với 20 từ thông dụng ngày 24/12/2026, chỉ 11 từ có ít nhất một nghĩa Việt, và nghĩa đó không phải lúc nào cũng là nghĩa phổ biến nhất. Vì vậy cảnh báo sẽ xuất hiện thường xuyên, không phải trường hợp hiếm.
+In a test of 20 common words on 24/12/2026, only 11 had at least one Vietnamese meaning, and it was not always the most common one. The warning will therefore appear often; it is not a rare case.
 
-Nếu sau này cần thêm nghĩa Việt, phương án đã khảo sát là đóng gói dữ liệu từ [bản trích vi.wiktionary của Kaikki](https://kaikki.org/viwiktionary/rawdata.html). vi.wiktionary có mục từ cho cả 20 từ thử. Phải kiểm tra giấy phép dữ liệu trước khi dùng.
+If more Vietnamese meanings are needed later, the option already explored is to bundle data from [Kaikki's extract of vi.wiktionary](https://kaikki.org/viwiktionary/rawdata.html). vi.wiktionary had an entry for all 20 test words. Check the data licence before using it.
 
-## 12. Thứ tự xây dựng
+## 12. Build order
 
-Mỗi bước cho ra một phần dùng được và chỉ phụ thuộc các bước trước. Tiến độ và danh sách việc nằm ở [roadmap.md](roadmap.md).
+Each step delivers something usable and depends only on earlier steps. Progress and task lists are in [roadmap.md](roadmap.md).
 
-| Bước | Nội dung | Hoàn thành khi |
+| Step | Content | Done when |
 |---|---|---|
-| 1 | Khung 4 tab trên dự án Android Studio có sẵn (OD-04), F-01, F-04, F-05, nhập nghĩa bằng tay | Lưu, tìm, sửa, xóa từ và bộ khi không có mạng |
-| 2 | Lịch ôn, F-06, F-07, F-08, F-09 | Mọi quy tắc BR-10 đến BR-33 có kiểm thử tự động |
-| 3 | F-02, F-03 | Thêm một từ thông dụng không cần gõ định nghĩa, và có cảnh báo khi thiếu nghĩa Việt |
-| 4 | F-10, F-11 | Đi trọn FL-05 với bài dán vào và 1–2 bài mẫu |
-| 5 | F-12 | Đồng hồ đúng giờ khi tắt màn hình và khi app bị đóng |
-| 6 | F-13, F-14, chuẩn bị phát hành | Đủ trạng thái ở mục 9.4, ghi nguồn và chính sách riêng tư. Cần OD-07 |
+| 1 | 4-tab frame on the existing Android Studio project (OD-04), F-01, F-04, F-05, meanings typed by hand | Words and decks can be saved, found, edited and deleted without a network |
+| 2 | Review schedule, F-06, F-07, F-08, F-09 | Every rule from BR-10 to BR-33 has an automated test |
+| 3 | F-02, F-03 | A common word can be added without typing a definition, with a warning when Vietnamese is missing |
+| 4 | F-10, F-11 | FL-05 works from start to finish with a pasted passage and with 1–2 sample passages |
+| 5 | F-12 | The timer stays correct with the screen off and with the app closed |
+| 6 | F-13, F-14, release preparation | Every state in section 9.4, the credits and the privacy policy exist. Needs OD-07 |
 
-Bước 5 độc lập, có thể làm song song với bất kỳ bước nào sau bước 1.
+Step 5 is independent and can run in parallel with any step after step 1.
 
-### Trường hợp kiểm thử bắt buộc cho lịch ôn
+### Required tests for the review schedule
 
-1. Từ đến hạn, Gõ chữ đúng ngay: `dueDate` lùi về sau và `dailyWeight` = 0,5.
-2. Từ chưa đến hạn, chọn Quên: `dueDate`, `intervalDays`, `ease` không đổi và `dailyWeight` = 2.
-3. Từ đến hạn được trả lời hai lần trong ngày: chỉ lần đầu đổi lịch.
-4. Từ thuộc hai bộ, ôn ở bộ này: bộ kia thấy cùng tiến độ.
-5. Trả lời lúc 01:00: tính vào ngày học hôm trước.
-6. Sang ngày học mới: mọi `dailyWeight` về 1, `dueDate` giữ nguyên.
-7. Từ không có cả nghĩa Việt lẫn định nghĩa Anh: không xuất hiện trong bất kỳ phiên nào.
-8. Từ chỉ có định nghĩa Anh: ôn được, và Gõ chữ không để lộ đáp án trong định nghĩa.
+1. A due word typed correctly at once: `dueDate` moves later and `dailyWeight` = 0.5.
+2. A word that is not due, rated Forgot: `dueDate`, `intervalDays` and `ease` do not change and `dailyWeight` = 2.
+3. A due word answered twice in one day: only the first answer changes the schedule.
+4. A word in two decks, reviewed in one: the other deck shows the same progress.
+5. An answer at 01:00 counts for the previous study day.
+6. On a new study day, every `dailyWeight` returns to 1 and `dueDate` stays the same.
+7. A word with neither a Vietnamese meaning nor an English definition never appears in any session.
+8. A word with only an English definition can be reviewed, and Typing does not reveal the answer in the definition.
 
-### Trường hợp kiểm thử bắt buộc cho tra từ
+### Required tests for lookup
 
-1. API trả `entries` rỗng: báo không tìm thấy, vẫn lưu được từ.
-2. Gõ *Happy*: ra tính từ *happy*, không ra tên người.
-3. Từ không có nghĩa Việt: hiện cảnh báo và vẫn lưu được.
-4. Mất mạng hoặc mã 429: nội dung người dùng đã nhập còn nguyên.
+1. The API returns empty `entries`: say nothing was found; the word can still be saved.
+2. Typing *Happy* returns the adjective *happy*, not a person's name.
+3. A word without Vietnamese shows the warning and can still be saved.
+4. With no network or status 429, everything the user typed is still there.

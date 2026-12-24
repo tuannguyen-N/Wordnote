@@ -1,3 +1,5 @@
+<!-- The report is written in Vietnamese. Keep these headings and replace the hints. -->
+
 # <Mã việc>: <tên việc>
 
 | | |

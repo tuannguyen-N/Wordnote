@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Gắn agent với mã việc và tổng hợp nhật ký công cụ thành Markdown.
+"""Tag agents with a task code and summarise the tool log as Markdown.
 
-  tool_report.py start T1-02 dev-data   từ giờ dev-data làm việc T1-02
-  tool_report.py show T1-02             bảng tổng hợp để dán vào báo cáo
+  tool_report.py start T1-02 dev-data   dev-data now works on T1-02
+  tool_report.py show T1-02             summary to paste into the report
+
+The output is Vietnamese because it goes into docs/reports/.
 """
 import json
 import re

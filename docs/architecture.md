@@ -1,48 +1,48 @@
-# Wordnote: kiến trúc mã nguồn
+# Wordnote: code architecture
 
-Tài liệu này trả lời câu hỏi "đoạn mã này nên đặt ở đâu và vì sao". Hành vi của app nằm ở [wordnote-spec.md](wordnote-spec.md). Giải thích từng thư viện nằm ở [reports/cong-cu.md](reports/cong-cu.md).
+This document answers "where should this code go, and why". App behaviour is in [wordnote-spec.md](wordnote-spec.md). Each library is explained, in Vietnamese, in [reports/cong-cu.md](reports/cong-cu.md).
 
-## 1. Ba lớp
+## 1. Three layers
 
 ```mermaid
 flowchart TD
-    UI["ui: màn hình Compose và ViewModel"] --> D["domain: mô hình, quy tắc, interface kho dữ liệu"]
+    UI["ui: Compose screens and ViewModels"] --> D["domain: models, rules, repository interfaces"]
     DATA["data: Room, Retrofit, DataStore"] --> D
-    DI["di: Hilt nối interface với bản cài đặt"] --> DATA
+    DI["di: Hilt binds interfaces to implementations"] --> DATA
     DI --> D
 ```
 
-- `domain` là Kotlin thuần, không import Android, Room, Retrofit hay Compose. Vì vậy các quy tắc ôn tập kiểm thử được trong vài giây, không cần máy ảo.
-- `ui` và `data` không biết nhau. Cả hai chỉ biết `domain`.
-- Muốn đổi nguồn từ điển (OD-01) thì chỉ sửa `data`.
+- `domain` is plain Kotlin and does not import Android, Room, Retrofit or Compose. The review rules can therefore be tested in seconds, without an emulator.
+- `ui` and `data` do not know about each other. Both know only `domain`.
+- Changing the dictionary source (OD-01) touches only `data`.
 
-App giữ **một module** `:app`. Dự án còn nhỏ, chia nhiều module lúc này chỉ thêm việc cấu hình.
+The app stays a **single module**, `:app`. The project is small, and more modules would only add configuration work for now.
 
-## 2. Thư mục
+## 2. Folders
 
-Gốc: `app/src/main/java/com/example/wordnote/`
+Root: `app/src/main/java/com/example/wordnote/`
 
-| Thư mục | Nội dung | Người phụ trách |
+| Folder | Contents | Owner |
 |---|---|---|
-| `domain/model` | `Word`, `Meaning`, `Deck`, `Rating`... theo tên ở mục 3 đặc tả | dev-data |
-| `domain/repository` | Interface kho dữ liệu, là hợp đồng giữa hai dev | dev-data |
-| `domain/study` | Lịch ôn, trọng số ngày, chọn từ (BR-10 đến BR-33) | dev-data |
-| `domain/time` | Ngày học bắt đầu lúc 04:00, nguồn giờ thay được khi kiểm thử | dev-data |
-| `data/local` | Entity, DAO, cơ sở dữ liệu Room | dev-data |
-| `data/remote` | Gọi FreeDictionaryAPI.com | dev-data |
-| `data/repository` | Bản cài đặt các interface | dev-data |
-| `di` | Module Hilt | dev-data |
-| `ui/theme`, `ui/component` | Màu, chữ, thành phần dùng chung theo tài liệu thiết kế | dev-ui |
-| `ui/navigation` | Tab, đường đi giữa các màn hình | dev-ui |
-| `ui/<tính năng>` | `today`, `vocabulary`, `word`, `deck`, `practice`, `reading`, `pomodoro`, `settings`, `onboarding` | dev-ui |
+| `domain/model` | `Word`, `Meaning`, `Deck`, `Rating` and so on, named as in section 3 of the spec | dev-data |
+| `domain/repository` | Repository interfaces, the contract between the two devs | dev-data |
+| `domain/study` | Review schedule, daily weight, word selection (BR-10 to BR-33) | dev-data |
+| `domain/time` | The study day that starts at 04:00, and a clock that tests can replace | dev-data |
+| `data/local` | Room entities, DAOs and database | dev-data |
+| `data/remote` | Calls to FreeDictionaryAPI.com | dev-data |
+| `data/repository` | Implementations of the interfaces | dev-data |
+| `di` | Hilt modules | dev-data |
+| `ui/theme`, `ui/component` | Colours, type and shared components from the design | dev-ui |
+| `ui/navigation` | Tabs and routes between screens | dev-ui |
+| `ui/<feature>` | `today`, `vocabulary`, `word`, `deck`, `practice`, `reading`, `pomodoro`, `settings`, `onboarding` | dev-ui |
 
-`app/src/main/res` thuộc dev-ui. File Gradle và `AndroidManifest.xml` thuộc dev-data. Test do dev viết kèm mã của mình, tester bổ sung.
+`app/src/main/res` belongs to dev-ui. Gradle files and `AndroidManifest.xml` belong to dev-data. Devs write tests for their own code and the tester adds more.
 
-Phân công theo lớp để hai dev ít khi sửa chung một file.
+Work is split by layer so that the two devs rarely edit the same file.
 
-## 3. Dữ liệu đi như thế nào
+## 3. How data flows
 
-Ví dụ người dùng lưu một từ:
+Example: the user saves a word.
 
 ```mermaid
 sequenceDiagram
@@ -50,36 +50,36 @@ sequenceDiagram
     participant V as WordEditViewModel
     participant R as WordRepository
     participant DB as Room
-    S->>V: Bấm Lưu
+    S->>V: Tap Save
     V->>R: saveWord(...)
-    R->>DB: Ghi từ, nghĩa, bộ, tiến độ trong một transaction
-    DB-->>R: Flow phát danh sách mới
-    R-->>V: Flow của domain model
-    V-->>S: StateFlow của UiState
+    R->>DB: Write word, meanings, decks and progress in one transaction
+    DB-->>R: Flow emits the new list
+    R-->>V: Flow of domain models
+    V-->>S: StateFlow of UiState
 ```
 
-- Màn hình chỉ vẽ `UiState` và gửi sự kiện lên ViewModel.
-- Dữ liệu đọc về là `Flow`, nên khi cơ sở dữ liệu đổi thì mọi màn hình tự cập nhật.
-- Entity của Room không đi ra ngoài `data`. Nó được đổi sang domain model trước.
+- The screen only draws `UiState` and sends events to the ViewModel.
+- Reads are `Flow`s, so every screen updates itself when the database changes.
+- Room entities never leave `data`. They are converted to domain models first.
 
-## 4. Quyết định kỹ thuật
+## 4. Technical decisions
 
-| Mã | Quyết định | Lý do |
+| Code | Decision | Reason |
 |---|---|---|
-| AD-01 | Room, Hilt, Navigation Compose, Retrofit **[Chốt]** | Chủ dự án chọn ngày 24/12/2026 |
-| AD-02 | kotlinx.serialization cho JSON và tham số điều hướng | Dùng chung một công cụ cho hai việc |
-| AD-03 | DataStore cho cài đặt | Vài giá trị đơn lẻ, không cần bảng dữ liệu |
-| AD-04 | `java.time` cho ngày giờ | Có sẵn từ minSdk 26, không cần thư viện |
-| AD-05 | Không tự nâng AGP, Kotlin, Compose BOM, minSdk, targetSdk | Chủ dự án cấu hình (OD-04). Thư viện mới phải chọn bản tương thích, nếu không có thì dừng và báo |
-| AD-06 | Các con số của lịch ôn nằm trong một file duy nhất ở `domain/study` | Đặc tả yêu cầu, để dễ chỉnh sau khi dùng thử |
+| AD-01 | Room, Hilt, Navigation Compose, Retrofit **[Decided]** | Chosen by the owner on 24/12/2026 |
+| AD-02 | kotlinx.serialization for JSON and navigation arguments | One tool for both jobs |
+| AD-03 | DataStore for settings | A few single values do not need a table |
+| AD-04 | `java.time` for dates and times | Built in from minSdk 26, no library needed |
+| AD-05 | Never upgrade AGP, Kotlin, the Compose BOM, minSdk or targetSdk on our own | The owner configures them (OD-04). A new library must have a compatible version; if there is none, stop and report |
+| AD-06 | The review-schedule numbers live in one file in `domain/study` | Required by the spec, so they are easy to tune after real use |
 
-Thêm thư viện ngoài danh sách này phải được quản lý ghi vào bảng trước.
+The manager must add any other library to this table before it is used.
 
-## 5. Kiểm thử
+## 5. Tests
 
-| Loại | Nằm ở | Dùng cho |
+| Type | Location | Used for |
 |---|---|---|
-| Unit test | `app/src/test` | `domain`, ViewModel, repository với bản giả |
-| Test trên máy ảo | `app/src/androidTest` | Room thật, luồng màn hình, trợ năng |
+| Unit tests | `app/src/test` | `domain`, ViewModels, repositories with fakes |
+| Device tests | `app/src/androidTest` | Real Room, screen flows, accessibility |
 
-Tên test chứa mã quy tắc để tra ngược được, ví dụ `br12_remembered_thirdTime_multipliesByEase`.
+Test names contain the rule code so they can be traced back, for example `br12_remembered_thirdTime_multipliesByEase`.

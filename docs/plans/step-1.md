@@ -1,27 +1,27 @@
-# Kế hoạch bước 1: từ vựng và bộ từ
+# Step 1 plan: vocabulary and decks
 
 | | |
 |---|---|
-| Trạng thái | Chờ chủ dự án duyệt |
-| Kết quả | Lưu, tìm, sửa, xóa từ và bộ khi không có mạng. Nghĩa nhập bằng tay |
-| Quy tắc áp dụng | BR-01 đến BR-07, FL-07 (trừ bộ từ mẫu), mục 9.3 |
-| Không làm | Tra từ điển, ôn tập, bộ từ mẫu, Cài đặt |
+| Status | Awaiting the owner's approval |
+| Result | Save, find, edit and delete words and decks without a network. Meanings are typed by hand |
+| Rules | BR-01 to BR-07, FL-07 (except sample decks), section 9.3 |
+| Not included | Dictionary lookup, reviews, sample decks, Settings |
 
-## Danh sách việc
+## Tasks
 
-| Mã | Việc | Người làm | Cần trước | Xong khi |
+| Code | Task | Who | Depends on | Done when |
 |---|---|---|---|---|
-| T1-01 | Thêm Room, Hilt, Navigation, DataStore, serialization | dev-data | RM-01 | Build, test, lint đều qua. App mở được trên máy ảo. Phiên bản và lý do chọn nằm trong báo cáo |
-| T1-02 | Mô hình và interface kho dữ liệu cho từ, nghĩa, bộ. Chuẩn hóa văn bản của từ | dev-data | T1-01 | Unit test cho BR-01, BR-02, BR-03 |
-| T1-03 | Cơ sở dữ liệu Room và bản cài đặt kho dữ liệu | dev-data | T1-02 | Test với Room thật cho BR-01 đến BR-07. Lược đồ được xuất ra file |
-| T1-04 | Màu, chữ, font, thành phần dùng chung | dev-ui | T1-01 | Khớp mockup 0.3, gồm bảng màu tối mới. Có bản xem trước sáng và tối |
-| T1-05 | Khung 4 tab, đường đi giữa màn hình, quy tắc Back | dev-ui | T1-04 | Đúng mục 9.3. Tab chưa làm hiện trạng thái trống |
-| T1-06 | S-03 Từ vựng: danh sách, tìm, lọc | dev-ui | T1-03, T1-05 | F-05. Tìm không thấy thì mời thêm từ vừa gõ |
-| T1-07 | S-06 Thêm, sửa từ và S-05 Chi tiết từ | dev-ui | T1-06 | F-01. Trùng thì mở từ cũ. Xóa có Hoàn tác. Hỏi khi thoát mà chưa lưu |
-| T1-08 | S-04 Chi tiết bộ, tạo, đổi tên, xóa bộ | dev-ui | T1-07 | F-04, FL-07 |
-| T1-09 | Kiểm tra cả bước trên máy ảo | tester | T1-08 | Đi trọn luồng khi tắt mạng, chữ 200%, giao diện sáng và tối, TalkBack đọc đủ nhãn |
+| T1-01 | Add Room, Hilt, Navigation, DataStore, serialization | dev-data | RM-01 | Build, tests and lint pass. The app opens on an emulator. The report states the versions and why they were chosen |
+| T1-02 | Models and repository interfaces for words, meanings and decks. Word text normalisation | dev-data | T1-01 | Unit tests for BR-01, BR-02, BR-03 |
+| T1-03 | Room database and repository implementations | dev-data | T1-02 | Tests against real Room for BR-01 to BR-07. The schema is exported to a file |
+| T1-04 | Colours, type, fonts, shared components | dev-ui | T1-01 | Matches mockup 0.3, including the new dark palette. Light and dark previews exist |
+| T1-05 | 4-tab frame, routes between screens, Back behaviour | dev-ui | T1-04 | Follows section 9.3. Unfinished tabs show an empty state |
+| T1-06 | S-03 Vocabulary: list, search, filters | dev-ui | T1-03, T1-05 | F-05. When nothing is found, it offers to add the word just typed |
+| T1-07 | S-06 Add/edit word and S-05 Word detail | dev-ui | T1-06 | F-01. A duplicate opens the existing word. Delete has Undo. Leaving with unsaved changes asks first |
+| T1-08 | S-04 Deck detail; create, rename and delete decks | dev-ui | T1-07 | F-04, FL-07 |
+| T1-09 | Check the whole step on an emulator | tester | T1-08 | The full flow works offline, with 200% text, in light and dark, and TalkBack reads every label |
 
-Mỗi việc từ T1-01 đến T1-08 đều qua tester trước khi commit.
+Tasks T1-01 to T1-08 each pass the tester before they are committed.
 
 ```mermaid
 flowchart LR
@@ -30,35 +30,35 @@ flowchart LR
     T6 --> T7[T1-07] --> T8[T1-08] --> T9[T1-09]
 ```
 
-Hai nhánh T1-02, T1-03 và T1-04, T1-05 chạy song song, mỗi dev trong một worktree riêng.
+The branches T1-02, T1-03 and T1-04, T1-05 run in parallel, each dev in its own worktree.
 
-## Bố cục cho hai màn hình chưa thiết kế
+## Layouts for the two screens without a design
 
-**S-05 Chi tiết từ**, từ trên xuống:
+**S-05 Word detail**, top to bottom:
 
-1. Đầu trang: nút lùi, nút Sửa, menu có Xóa.
-2. Từ cỡ `displaySmall`, phiên âm, trạng thái từ.
-3. Thẻ nghĩa chính: loại từ, nghĩa Việt, định nghĩa Anh, ví dụ. Thiếu nghĩa Việt thì hiện khối cảnh báo.
-4. Các nghĩa khác, mỗi nghĩa một thẻ thu gọn.
-5. Các bộ chứa từ, dạng chip. Ghi chú. Lịch ôn kế tiếp.
+1. Header: back button, Edit button, menu with Delete.
+2. The word in `displaySmall`, its phonetic spelling and its status.
+3. Primary meaning card: part of speech, Vietnamese meaning, English definition, examples. Shows the warning block when the Vietnamese meaning is missing.
+4. Other meanings, one collapsed card each.
+5. Decks containing the word, as chips. Note. Next review date.
 
-Nút phát âm và câu đã gặp được thêm ở bước 3 và 4.
+The pronunciation button and saved sentences arrive in steps 3 and 4.
 
-**S-04 Chi tiết bộ**, từ trên xuống:
+**S-04 Deck detail**, top to bottom:
 
-1. Đầu trang: nút lùi, menu có Đổi tên và Xóa bộ. Nút + là nút nổi, giống S-03.
-2. Hình bìa, tên bộ, số từ theo trạng thái.
-3. Danh sách từ, dùng lại dòng từ của S-03.
-4. Bộ trống thì mời thêm từ mới hoặc chọn từ đã có.
+1. Header: back button, menu with Rename and Delete deck. The + button floats, as in S-03.
+2. Cover image, deck name, number of words by status.
+3. Word list, reusing the word row from S-03.
+4. An empty deck offers to add a new word or pick an existing one.
 
-Nút "Luyện bộ này" được thêm ở bước 2.
+The "Practise this deck" button arrives in step 2.
 
-## Cần bạn cho phép kèm kế hoạch này
+## Permission needed with this plan
 
-T1-04 phải tải font để đóng gói vào app, từ kho chính thức `github.com/google/fonts`, giấy phép OFL:
+T1-04 downloads fonts to bundle in the app, from the official `github.com/google/fonts` repository, under the OFL licence:
 
-| File | Dung lượng |
+| File | Size |
 |---|---|
-| `BeVietnamPro-Regular.ttf`, `-Medium.ttf`, `-SemiBold.ttf`, `-Bold.ttf` | khoảng 135 KB mỗi file |
-| `NotoSans[wdth,wght].ttf` | 2 MB. Nếu cắt bớt còn ký tự phiên âm được thì nhẹ hơn nhiều |
-| `OFL.txt` của hai font | 4 KB mỗi file |
+| `BeVietnamPro-Regular.ttf`, `-Medium.ttf`, `-SemiBold.ttf`, `-Bold.ttf` | about 135 KB each |
+| `NotoSans[wdth,wght].ttf` | 2 MB. Much smaller if it can be cut down to phonetic characters |
+| `OFL.txt` for both fonts | 4 KB each |
