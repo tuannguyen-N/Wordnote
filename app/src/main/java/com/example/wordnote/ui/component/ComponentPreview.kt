@@ -8,12 +8,18 @@ import androidx.compose.ui.Modifier
 import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTheme
 
-/** Theme and screen background for component previews. */
 @Composable
 internal fun ComponentPreview(content: @Composable () -> Unit) {
     WordnoteTheme {
         Surface {
             Box(Modifier.padding(Spacing.screen)) { content() }
         }
+    }
+}
+
+@Composable
+internal fun ScreenPreview(content: @Composable () -> Unit) {
+    WordnoteTheme {
+        Surface(content = content)
     }
 }

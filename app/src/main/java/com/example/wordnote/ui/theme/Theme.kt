@@ -9,7 +9,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 
 private val LocalWordnoteColors = staticCompositionLocalOf { LightWordnoteColors }
 
-/** No dynamic colour: it would break the fixed palette of the design. */
 @Composable
 fun WordnoteTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

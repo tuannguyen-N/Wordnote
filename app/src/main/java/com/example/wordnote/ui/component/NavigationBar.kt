@@ -39,10 +39,6 @@ import com.example.wordnote.ui.theme.WordnoteTheme
 
 data class NavigationItem(val label: String, val icon: ImageVector)
 
-/**
- * The bottom bar of the four tabs. The current tab is bold and underlined, not only recoloured.
- * It handles the system navigation bar inset itself.
- */
 @Composable
 fun WordnoteNavigationBar(
     items: List<NavigationItem>,
@@ -68,7 +64,6 @@ fun WordnoteNavigationBar(
             .padding(start = Spacing.s, end = Spacing.s, top = Spacing.s)
             .selectableGroup(),
     ) {
-        // The design caps the label at 17dp, whatever the font scale.
         val labelStyle = MaterialTheme.typography.labelMedium
         val labelSize = with(LocalDensity.current) {
             if (labelStyle.fontSize.toDp() > 17.dp) 17.dp.toSp() else labelStyle.fontSize

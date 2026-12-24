@@ -21,13 +21,6 @@ import com.example.wordnote.R
 import com.example.wordnote.ui.theme.MinTouchTarget
 import com.example.wordnote.ui.theme.Spacing
 
-/**
- * One meaning of a word.
- *
- * The primary meaning is always open and, without Vietnamese, carries the BR-08 warning block.
- * Other meanings pass `expanded` and `onExpandedChange` to be collapsible; collapsed, they show
- * one line of the Vietnamese meaning or else of the English definition.
- */
 @Composable
 fun MeaningCard(
     partOfSpeech: String?,

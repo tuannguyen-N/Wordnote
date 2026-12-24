@@ -12,7 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.wordnote.ui.theme.Spacing
 
-/** A tab root that only has a title and an empty state. */
 @Composable
 internal fun EmptyTabScreen(
     title: String,

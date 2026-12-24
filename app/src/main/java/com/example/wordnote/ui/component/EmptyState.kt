@@ -15,7 +15,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.example.wordnote.ui.theme.Spacing
 
-/** Nothing to show yet. `actions` are buttons stacked under the text. */
 @Composable
 fun EmptyState(
     title: String,

@@ -2,10 +2,11 @@ package com.example.wordnote.ui.today
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.example.wordnote.R
 import com.example.wordnote.ui.component.EmptyTabScreen
+import com.example.wordnote.ui.component.ScreenPreview
 
-/** S-02. Reviews arrive in a later step; adding a word already works from here. */
 @Composable
 fun TodayScreen(onAddWord: () -> Unit) {
     EmptyTabScreen(
@@ -15,3 +16,7 @@ fun TodayScreen(onAddWord: () -> Unit) {
         onAdd = onAddWord,
     )
 }
+
+@PreviewLightDark
+@Composable
+private fun TodayScreenPreview() = ScreenPreview { TodayScreen(onAddWord = {}) }

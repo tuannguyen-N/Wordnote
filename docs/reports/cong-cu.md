@@ -23,7 +23,7 @@ Mỗi khi dự án dùng thêm thứ gì mới, nó được ghi vào đây. Phi
 | Navigation Compose | Quản lý chuyển màn hình và nút Back | 4 tab và 16 màn hình | [ui/navigation](../../app/src/main/java/com/example/wordnote/ui/navigation) |
 | kotlinx.serialization | Đổi qua lại giữa JSON và lớp Kotlin | Tham số điều hướng, dữ liệu từ điển | [ui/navigation](../../app/src/main/java/com/example/wordnote/ui/navigation) |
 | DataStore | Lưu vài giá trị đơn lẻ | Cài đặt | Đã thêm, chưa dùng |
-| Lifecycle cho Compose | Nối ViewModel và Flow với màn hình | Màn hình tự cập nhật và ngừng nghe khi bị ẩn | Đã thêm, dùng từ T1-06 |
+| Lifecycle cho Compose | Nối ViewModel và Flow với màn hình | Màn hình tự cập nhật và ngừng nghe khi bị ẩn | [VocabularyScreen.kt](../../app/src/main/java/com/example/wordnote/ui/vocabulary/VocabularyScreen.kt) |
 
 ## Đã chọn, chưa thêm vào dự án
 

@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import com.example.wordnote.R
 import com.example.wordnote.ui.theme.Spacing
 
-/** A deck in the horizontal row of the vocabulary screen. */
 @Composable
 fun DeckCard(
     deckId: String,
@@ -54,7 +53,6 @@ fun DeckCard(
     }
 }
 
-/** The framed cover drawing of a deck. Decorative, so screen readers skip it. */
 @Composable
 fun DeckCoverImage(deckId: String, modifier: Modifier = Modifier) {
     Image(

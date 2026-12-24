@@ -31,16 +31,12 @@ import androidx.navigation.createGraph
 import com.example.wordnote.ui.component.NavigationItem
 import com.example.wordnote.ui.component.WordnoteNavigationBar
 
-/**
- * The 4-tab frame. Every tab has its own NavController, so its back stack and state are kept
- * while another tab is shown.
- *
- * `graph` is a parameter only so that tests can get hold of the controllers.
- */
 @Composable
 fun WordnoteApp(
     modifier: Modifier = Modifier,
-    graph: NavGraphBuilder.(TopLevelTab, NavHostController) -> Unit = NavGraphBuilder::wordnoteGraph,
+    graph: NavGraphBuilder.(TopLevelTab, NavHostController) -> Unit = { tab, controller ->
+        wordnoteGraph(tab, controller)
+    },
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(TopLevelTab.Today) }
     val tabs = TopLevelTab.entries.map { rememberTabNavigation(it, graph) }
@@ -50,8 +46,6 @@ fun WordnoteApp(
     val atTabRoot = destination == null || destination.hasRoute(selectedTab.route::class)
     val stateHolder = rememberSaveableStateHolder()
 
-    // Back at the root of another tab goes to Today. Deeper screens are popped by their NavHost,
-    // and at the root of Today nothing handles Back, so it leaves the app.
     BackHandler(enabled = selectedTab != TopLevelTab.Today && atTabRoot) {
         selectedTab = TopLevelTab.Today
     }
@@ -83,7 +77,6 @@ fun WordnoteApp(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .consumeWindowInsets(innerPadding)
-                // Status bar, cutouts, system navigation bar and keyboard, for every screen.
                 .safeDrawingPadding(),
         ) {
             stateHolder.SaveableStateProvider(selectedTab.name) {
@@ -95,10 +88,7 @@ fun WordnoteApp(
 
 private class TabNavigation(val controller: NavHostController, val graph: NavGraph)
 
-/**
- * Sets the graph at once, not when the tab is first shown. A controller that is restored after the
- * activity is recreated but never gets a graph would lose its back stack at the next recreation.
- */
+// Set every graph up front: a restored controller without one loses its back stack.
 @Composable
 private fun rememberTabNavigation(
     tab: TopLevelTab,
@@ -118,9 +108,8 @@ private fun rememberTabNavigation(
     }
 }
 
-/** Section 9.3: the bar shows on the 4 tabs, Deck detail and Word detail, and nowhere else. */
 private fun NavDestination?.showsNavigationBar(): Boolean =
     this == null ||
         TopLevelTab.entries.any { hasRoute(it.route::class) } ||
-        hasRoute<DeckDetailRoute>() ||
-        hasRoute<WordDetailRoute>()
+        hasRoute<DeckDetailDestination>() ||
+        hasRoute<WordDetailDestination>()

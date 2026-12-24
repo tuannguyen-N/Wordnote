@@ -16,12 +16,12 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.navigation.NavHostController
 import com.example.wordnote.R
+import com.example.wordnote.ui.component.EmptyTabScreen
 import com.example.wordnote.ui.theme.WordnoteTheme
 import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 
-/** Section 9.3 of the spec. */
 class NavigationTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
@@ -34,7 +34,13 @@ class NavigationTest {
             WordnoteApp(
                 graph = { tab, controller ->
                     controllers[tab] = controller
-                    wordnoteGraph(tab, controller)
+                    wordnoteGraph(tab, controller) { onAddWord, _, _ ->
+                        EmptyTabScreen(
+                            title = string(R.string.tab_vocabulary),
+                            emptyTitle = string(R.string.screen_unfinished),
+                            onAdd = { onAddWord(null) },
+                        )
+                    }
                 },
             )
         }
@@ -50,14 +56,14 @@ class NavigationTest {
     )
 
     private fun back() {
-        // BackHandler is enabled by recomposition, so a tap just before must settle first.
+        // BackHandler is only enabled after recomposition, so wait before pressing Back.
         compose.waitForIdle()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.waitForIdle()
     }
 
     private fun openDeck(tab: TopLevelTab) {
-        compose.runOnUiThread { controllers.getValue(tab).navigate(DeckDetailRoute("deck")) }
+        compose.runOnUiThread { controllers.getValue(tab).navigate(DeckDetailDestination("deck")) }
         compose.waitForIdle()
     }
 

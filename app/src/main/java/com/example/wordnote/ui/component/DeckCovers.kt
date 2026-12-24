@@ -8,12 +8,7 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 import com.example.wordnote.ui.theme.WordnoteTheme
 
-/*
- * The four ink drawings used as deck covers, taken from mockup 0.3 (s03-tu-vung.html).
- * They are built in code, not as XML drawables, so their colours follow WordnoteTheme.
- */
 
-/** The cover of a deck. The same id always gives the same drawing. */
 @Composable
 internal fun deckCover(deckId: String): ImageVector {
     val colors = WordnoteTheme.colors

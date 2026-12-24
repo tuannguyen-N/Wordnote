@@ -25,12 +25,6 @@ import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTextStyles
 import com.example.wordnote.ui.theme.WordnoteTheme
 
-/**
- * BR-08 warning block for a primary meaning without Vietnamese.
- *
- * The explanation depends on the screen, so the caller gives it. `input` is the optional field
- * for typing the meaning, usually a [WordnoteTextField].
- */
 @Composable
 fun MissingVietnameseWarning(
     modifier: Modifier = Modifier,
@@ -70,7 +64,6 @@ fun MissingVietnameseWarning(
     }
 }
 
-/** Short inline note, shown right where a meaning is missing. */
 @Composable
 internal fun MissingMeaningNote(
     text: String,

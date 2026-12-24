@@ -27,12 +27,6 @@ import com.example.wordnote.R
 import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.theme.Spacing
 
-/**
- * A word in a list: the word, its status and the Vietnamese meaning of its primary meaning.
- *
- * When `vietnameseMeaning` is blank the row says why: "Chưa có nghĩa tiếng Việt" if there is an
- * English definition, "Thiếu nghĩa" if there is neither (BR-02).
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun WordRow(
@@ -78,7 +72,6 @@ fun WordRow(
     }
 }
 
-/** Marks text as English so that TalkBack reads it with an English voice. */
 internal fun englishText(text: String): AnnotatedString = buildAnnotatedString {
     withStyle(SpanStyle(localeList = LocaleList("en"))) { append(text) }
 }

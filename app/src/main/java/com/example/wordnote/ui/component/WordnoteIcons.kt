@@ -8,7 +8,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
-/** Lucide-style icons of the design: 24 viewport, stroked, round ends. Tinted by `Icon`. */
 object WordnoteIcons {
     val Search = icon("Search", "M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M20 20l-4-4")
     val Add = icon("Add", "M12 5v14M5 12h14")

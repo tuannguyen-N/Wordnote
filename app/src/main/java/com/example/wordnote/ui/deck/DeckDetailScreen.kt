@@ -8,14 +8,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.example.wordnote.R
 import com.example.wordnote.ui.component.AddButton
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.ScreenHeader
+import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.WordnoteIcons
 import com.example.wordnote.ui.theme.Spacing
 
-/** S-04. Placeholder until T1-08. */
 @Composable
 fun DeckDetailScreen(onBack: () -> Unit, onAddWord: () -> Unit) {
     Box(Modifier.fillMaxSize()) {
@@ -36,3 +37,7 @@ fun DeckDetailScreen(onBack: () -> Unit, onAddWord: () -> Unit) {
         )
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun DeckDetailScreenPreview() = ScreenPreview { DeckDetailScreen(onBack = {}, onAddWord = {}) }

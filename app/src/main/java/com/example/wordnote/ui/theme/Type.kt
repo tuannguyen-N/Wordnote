@@ -19,7 +19,6 @@ val BeVietnamPro = FontFamily(
     Font(R.font.be_vietnam_pro_bold, FontWeight.Bold),
 )
 
-/** Used only for phonetic spellings, so that one IPA string never mixes two fonts. */
 @OptIn(ExperimentalTextApi::class)
 val NotoSans = FontFamily(
     Font(
@@ -63,7 +62,6 @@ internal val WordnoteTypography = Typography(
     labelSmall = style(13, 16, FontWeight.Medium),
 )
 
-/** Styles from the mockups that have no Material 3 role. */
 object WordnoteTextStyles {
     val chip = style(15, 21, FontWeight.Medium)
     val screenTitle = style(18, 24, FontWeight.SemiBold)

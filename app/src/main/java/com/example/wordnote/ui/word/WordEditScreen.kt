@@ -5,12 +5,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.example.wordnote.R
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.ScreenHeader
+import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.WordnoteIcons
 
-/** S-06. Placeholder until T1-07, which also adds the unsaved-changes confirmation. */
 @Composable
 fun WordEditScreen(isEditing: Boolean, onClose: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
@@ -23,3 +24,11 @@ fun WordEditScreen(isEditing: Boolean, onClose: () -> Unit) {
         EmptyState(title = stringResource(R.string.screen_unfinished))
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun WordAddScreenPreview() = ScreenPreview { WordEditScreen(isEditing = false, onClose = {}) }
+
+@PreviewLightDark
+@Composable
+private fun WordEditScreenPreview() = ScreenPreview { WordEditScreen(isEditing = true, onClose = {}) }

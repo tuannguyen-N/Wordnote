@@ -5,13 +5,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.example.wordnote.R
 import com.example.wordnote.ui.component.CircleIconButton
 import com.example.wordnote.ui.component.EmptyState
 import com.example.wordnote.ui.component.ScreenHeader
+import com.example.wordnote.ui.component.ScreenPreview
 import com.example.wordnote.ui.component.WordnoteIcons
 
-/** S-05. Placeholder until T1-07. */
 @Composable
 fun WordDetailScreen(onBack: () -> Unit, onEdit: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
@@ -26,3 +27,7 @@ fun WordDetailScreen(onBack: () -> Unit, onEdit: () -> Unit) {
         EmptyState(title = stringResource(R.string.screen_unfinished))
     }
 }
+
+@PreviewLightDark
+@Composable
+private fun WordDetailScreenPreview() = ScreenPreview { WordDetailScreen(onBack = {}, onEdit = {}) }

@@ -38,7 +38,6 @@ import com.example.wordnote.ui.theme.MinTouchTarget
 import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTheme
 
-/** The single main action of a screen. */
 @Composable
 fun PrimaryButton(
     text: String,
@@ -77,7 +76,6 @@ fun SecondaryButton(
     )
 }
 
-/** A button without a background. */
 @Composable
 fun WordnoteTextButton(
     text: String,
@@ -98,7 +96,6 @@ fun WordnoteTextButton(
     }
 }
 
-/** Round icon button. Give `containerColor` in a tab header, leave it out elsewhere. */
 @Composable
 fun CircleIconButton(
     icon: ImageVector,
@@ -119,7 +116,6 @@ fun CircleIconButton(
     }
 }
 
-/** The floating add button: 60, placed 20 from the right and 16 above the navigation bar. */
 @Composable
 fun AddButton(
     onClick: () -> Unit,

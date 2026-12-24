@@ -6,7 +6,6 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-/** Colour roles that Material 3 does not have. */
 @Immutable
 data class WordnoteColors(
     val sessionHeader: Color,
@@ -14,13 +13,10 @@ data class WordnoteColors(
     val sessionTrack: Color,
     val warningContainer: Color,
     val onWarningContainer: Color,
-    /** Background of the floating add button. */
     val fab: Color,
     val fabShadow: Color,
-    /** Soft shadow under cards. Transparent in the dark theme. */
     val cardShadow: Color,
     val navigationShadow: Color,
-    /** The three colours of the ink illustrations. */
     val ink: Color,
     val paper: Color,
     val shade: Color,
@@ -84,10 +80,6 @@ internal val DarkColorScheme: ColorScheme = darkColorScheme().withWordnoteRoles(
     onError = Color(0xFF1E2029),
 )
 
-/**
- * Fills every Material role from the design roles, so that no default Material colour can show up
- * in dialogs, menus or snackbars.
- */
 private fun ColorScheme.withWordnoteRoles(
     surface: Color,
     surfaceContainerLowest: Color,

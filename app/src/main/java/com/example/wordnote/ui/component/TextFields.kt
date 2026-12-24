@@ -37,12 +37,6 @@ import com.example.wordnote.ui.theme.MinTouchTarget
 import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTextStyles
 
-/**
- * Outlined text field with its label above.
- *
- * `errorMessage` turns the border to the error colour and is shown under the field.
- * Pass [WordnoteTextStyles.headwordInput] as `textStyle` for the English word field.
- */
 @Composable
 fun WordnoteTextField(
     value: String,
@@ -131,7 +125,6 @@ fun WordnoteTextField(
     }
 }
 
-/** The pill-shaped search field of the vocabulary screen. */
 @Composable
 fun SearchField(
     query: String,

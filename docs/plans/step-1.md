@@ -16,7 +16,7 @@
 | T1-03 (done) | Room database and repository implementations | dev-data | T1-02 | Standard | Tests against real Room for BR-01 to BR-07. The schema is exported to a file |
 | T1-04 (done) | Colours, type, fonts, shared components | dev-ui | T1-01 | Light | Matches mockup 0.3, including the new dark palette. Light and dark previews exist |
 | T1-05 (done) | 4-tab frame, routes between screens, Back behaviour | dev-ui | T1-04 | Light | Follows section 9.3. Unfinished tabs show an empty state |
-| T1-06 | S-03 Vocabulary: list, search, filters | dev-ui | T1-03, T1-05 | Light | F-05. When nothing is found, it offers to add the word just typed |
+| T1-06 (done) | S-03 Vocabulary: list, search, filters | dev-ui | T1-03, T1-05 | Light | F-05. When nothing is found, it offers to add the word just typed |
 | T1-07 | S-06 Add/edit word and S-05 Word detail | dev-ui | T1-06 | Standard | F-01. A duplicate opens the existing word. Delete has Undo. Leaving with unsaved changes asks first |
 | T1-08 | S-04 Deck detail; create, rename and delete decks | dev-ui | T1-07 | Light | F-04, FL-07 |
 | T1-09 | Check the whole step on an emulator | tester | T1-08 | Standard | The full flow works offline, with 200% text, in light and dark, and TalkBack reads every label |

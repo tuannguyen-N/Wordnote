@@ -4,6 +4,7 @@
 
 | Báo cáo | Nội dung | Ngày | Kết luận |
 |---|---|---|---|
+| [T1-06](T1-06.md) | Màn hình Từ vựng | 24/12/2026 | Xong |
 | [T1-05](T1-05.md) | Khung 4 tab và chuyển màn hình | 24/12/2026 | Xong |
 | [T1-04](T1-04.md) | Màu, font và thành phần giao diện dùng chung | 24/12/2026 | Xong |
 | [T1-03](T1-03.md) | Database Room và phần lưu dữ liệu | 24/12/2026 | Xong |

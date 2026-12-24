@@ -28,7 +28,6 @@ import com.example.wordnote.ui.theme.MinTouchTarget
 import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTextStyles
 
-/** One choice among several filters. */
 @Composable
 fun FilterChip(
     label: String,
@@ -56,7 +55,6 @@ fun FilterChip(
     )
 }
 
-/** A deck that a word can belong to. Selection shows a tick, so it does not rely on colour. */
 @Composable
 fun DeckChip(
     label: String,
@@ -80,7 +78,6 @@ fun DeckChip(
     )
 }
 
-/** A chip that does something instead of being selected, such as "new deck" or a deck link. */
 @Composable
 fun ActionChip(
     label: String,

@@ -30,7 +30,6 @@ import com.example.wordnote.ui.theme.MinTouchTarget
 import com.example.wordnote.ui.theme.Spacing
 import com.example.wordnote.ui.theme.WordnoteTextStyles
 
-/** Large title at the top of a tab. The caller gives the screen margin and status bar inset. */
 @Composable
 fun TabHeader(
     title: String,
@@ -56,10 +55,6 @@ fun TabHeader(
     }
 }
 
-/**
- * Header of a screen outside the tabs: close or back button, optional title, actions.
- * It spans the full width and brings its own 8 margin.
- */
 @Composable
 fun ScreenHeader(
     navigationIcon: ImageVector,
@@ -91,7 +86,6 @@ fun ScreenHeader(
     }
 }
 
-/** Title of a section, with an optional count or link on the right. */
 @Composable
 fun SectionHeader(
     title: String,
@@ -129,7 +123,6 @@ fun SectionHeader(
 
 data class MenuAction(val label: String, val onClick: () -> Unit)
 
-/** The "more" button of a header and its menu. */
 @Composable
 fun OverflowMenu(actions: List<MenuAction>, modifier: Modifier = Modifier) {
     var open by rememberSaveable { mutableStateOf(false) }

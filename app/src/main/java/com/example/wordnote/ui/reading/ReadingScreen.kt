@@ -2,10 +2,11 @@ package com.example.wordnote.ui.reading
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.example.wordnote.R
 import com.example.wordnote.ui.component.EmptyTabScreen
+import com.example.wordnote.ui.component.ScreenPreview
 
-/** S-12. Not built in step 1. */
 @Composable
 fun ReadingScreen() {
     EmptyTabScreen(
@@ -13,3 +14,7 @@ fun ReadingScreen() {
         emptyTitle = stringResource(R.string.reading_unavailable_title),
     )
 }
+
+@PreviewLightDark
+@Composable
+private fun ReadingScreenPreview() = ScreenPreview { ReadingScreen() }

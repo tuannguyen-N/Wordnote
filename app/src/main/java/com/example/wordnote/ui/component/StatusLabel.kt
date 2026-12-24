@@ -24,7 +24,6 @@ import com.example.wordnote.R
 import com.example.wordnote.domain.model.WordStatus
 import com.example.wordnote.ui.theme.Spacing
 
-/** Shape and text together, so the state never depends on colour (empty, half, ticked circle). */
 @Composable
 fun StatusLabel(status: WordStatus, modifier: Modifier = Modifier) {
     Row(
@@ -52,7 +51,6 @@ private fun StatusIcon(status: WordStatus) {
     val color = MaterialTheme.colorScheme.onSurfaceVariant
     val tickColor = MaterialTheme.colorScheme.surfaceContainerLowest
     Canvas(Modifier.size(18.dp)) {
-        // Drawn on the 24-unit grid of the mockup.
         scale(size.width / 24f, pivot = Offset.Zero) {
             val topLeft = Offset(3.5f, 3.5f)
             val circle = Size(17f, 17f)
