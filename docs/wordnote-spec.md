@@ -74,6 +74,57 @@ A study session and a focus session are separate concepts and never refer to eac
 
 ## 4. Features
 
+### Use case diagram
+
+Who uses the app and for what. It only redraws the features in 4.1 and adds no behaviour; if the two differ, the table wins.
+
+```mermaid
+flowchart LR
+    U(("Learner"))
+
+    subgraph APP["Wordnote"]
+        subgraph VOC["Vocabulary"]
+            F01(["F-01 Save words"])
+            F04(["F-04 Decks"])
+            F05(["F-05 Search and filter"])
+            F03(["F-03 Pronunciation"])
+            F02(["F-02 Look up definitions"])
+        end
+        subgraph PRA["Practice"]
+            F06(["F-06 Today's review"])
+            F09(["F-09 Extra practice"])
+            F07(["F-07 Flashcard"])
+            F08(["F-08 Typing"])
+        end
+        subgraph REA["Reading"]
+            F10(["F-10 Read passages"])
+            F11(["F-11 Manage passages"])
+        end
+        subgraph OTH["Other"]
+            F12(["F-12 Pomodoro"])
+            F13(["F-13 Onboarding"])
+            F14(["F-14 Settings"])
+        end
+    end
+
+    API(("FreeDictionaryAPI.com"))
+    TTS(("Device text-to-speech"))
+
+    U --- F01 & F04 & F05 & F03
+    U --- F06 & F09
+    U --- F10 & F11
+    U --- F12 & F13 & F14
+
+    F01 & F10 -. can use .-> F02
+    F06 & F09 -. done with .-> F07 & F08
+    F02 --- API
+    F03 --- TTS
+```
+
+- **Circles** are actors: people or outside systems that interact with the app. There is one kind of user, because the app has no accounts.
+- **"can use"** marks an optional step ("extend" in UML): a word can be saved, or a passage read, without looking anything up.
+- **"done with"** means Flashcard and Typing are the two forms a review or practice session can take.
+
 ### 4.1. First version (MVP)
 
 | Code | Feature | Description |
