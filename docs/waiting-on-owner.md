@@ -23,6 +23,7 @@ Việc cần sớm nhất ở trên.
 | DS-03 | Trùm chỉ mất máu ở mức Nhớ: đúng ngay lần đầu, không dùng gợi ý. Mức khác thì từ quay lại theo BR-22 | 24/12/2026 | Spec: luật mới cho Đánh trùm |
 | DS-04 | Một trận có từ 3 đến 10 từ, từ có lần Quên đứng trước. Phần dư để trận sau | 24/12/2026 | Spec: luật mới cho Đánh trùm |
 | DS-05 | Vào trận từ Luyện tập (S-08), không qua B-01, và từ Kết quả (S-11) khi đã ôn xong hôm nay. Ở S-11, "Đánh trùm" là nút chính, "Để sau" để đóng | 24/12/2026 | Spec: FL-03, FL-04, danh sách màn hình (đề xuất mã S-17) |
+| DS-06 | Bản này chỉ dùng màn hình dọc, chặn xoay ngang. Lưu ý cho Dev: với `targetSdk` 37, Android bỏ qua việc chặn này trên màn hình lớn (cạnh ngắn từ 600 dp, như máy tính bảng), nên ở đó app vẫn có thể xoay | 25/12/2026 | Spec: mục 10. Manifest: khóa hướng dọc. Kế hoạch bước 2: bỏ "landscape with the keyboard" ở T2-09 |
 
 ## Cách dùng, dành cho các lead
 
