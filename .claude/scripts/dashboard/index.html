@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wordnote: tiến độ và việc cần duyệt</title>
+<style>
+@font-face{font-family:BVP;font-weight:400;src:url(/font/be_vietnam_pro_regular.ttf)}
+@font-face{font-family:BVP;font-weight:600;src:url(/font/be_vietnam_pro_semibold.ttf)}
+:root{color-scheme:light dark;--bg:#f1f1f4;--card:#fff;--soft:#e8e8ed;--track:#dcdce3;--ink:#232327;--dim:#5c5c64;--line:#7c7c86;--warn:#fbebcb;--onwarn:#5f3d00;--good:#24744a;--error:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#1e2029;--card:#2a343b;--soft:#3a464e;--track:#4f5b64;--ink:#dcd2c1;--dim:#bdb6aa;--line:#8a949b;--warn:#3f3420;--onwarn:#fbdfa6;--good:#8fe3aa;--error:#ffb3a3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 BVP,system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 20px 64px;display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}header,#problems{grid-column:1/-1}#lookup{position:sticky;top:20px;align-self:start}#results{max-height:calc(100vh - 220px);overflow:auto}}
+h1{font-size:28px;line-height:1.25;margin:0 0 4px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:24px 0 8px}
+p{margin:0}.dim{color:var(--dim);font-size:14px}[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--line);outline-offset:2px}
+.track{display:flex;gap:6px;margin-top:20px}.track div{flex:1;min-width:0;font-size:13px;color:var(--dim)}
+.track i{display:block;height:10px;border-radius:5px;background:var(--track);margin-bottom:6px}
+.track .done i{background:var(--ink)}.track .now i{background:var(--warn);border:2px solid var(--onwarn)}.track .now{color:var(--ink);font-weight:600}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:12px}
+.urgent{background:var(--warn);color:var(--onwarn)}.urgent .dim{color:inherit}
+.head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:6px}
+.proposal{margin-top:10px}.act{margin-top:14px;min-height:44px;padding:8px 18px;border:0;border-radius:22px;background:var(--ink);color:var(--card);font-weight:600}
+.urgent .act{background:var(--onwarn);color:var(--warn)}
+.code{border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;white-space:nowrap}
+details{background:var(--card);border-radius:20px;margin-bottom:10px}
+summary{padding:14px 20px;cursor:pointer;display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;list-style:none}summary::-webkit-details-marker{display:none}
+summary b{flex:1 1 220px}.st-done{color:var(--good)}
+ul.tasks{list-style:none;margin:0;padding:0 20px 14px}.tasks li{display:grid;grid-template-columns:62px 1fr auto;gap:4px 12px;padding:8px 0;border-top:1px solid var(--soft)}
+a{color:inherit;text-underline-offset:3px}
+.tools{display:flex;gap:8px;margin-bottom:12px}.tools input{flex:1;min-width:0}.tools input,.tools select{height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 14px}.tools select{max-width:46%}
+.hit{display:grid;grid-template-columns:62px 1fr;gap:12px;width:100%;text-align:left;border:0;background:none;padding:11px 6px;border-bottom:1px solid var(--track)}.hit:hover{background:var(--soft)}
+.tag{display:block;font-size:13px;color:var(--dim)}
+dialog{border:0;border-radius:24px;padding:24px;width:min(660px,calc(100vw - 32px));max-height:85vh;overflow:auto;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}
+dialog .source{background:var(--soft);border-radius:14px;padding:14px;margin:8px 0;font-size:14px;overflow:auto}.source p+p{margin-top:8px}
+table{border-collapse:collapse;margin:8px 0;font-size:13px}td{border:1px solid var(--line);padding:5px 8px;vertical-align:top}
+.alert{border:2px solid var(--error);border-radius:16px;padding:12px 16px;background:var(--card);margin-bottom:8px}
+code{font-size:.92em}
+</style>
+<div id="offline" class="alert" role="alert" style="margin:12px 20px" hidden></div>
+<main hidden>
+  <header><h1 id="now"></h1><p class="dim" id="updated"></p><div class="track" id="track"></div></header>
+  <div id="problems" hidden></div>
+  <div>
+    <section aria-labelledby="h-wait"><h2 id="h-wait">Cần bạn duyệt</h2><div id="waiting"></div></section>
+    <section aria-labelledby="h-steps" style="margin-top:40px"><h2 id="h-steps">Tiến độ từng bước</h2><div id="steps"></div></section>
+  </div>
+  <section id="lookup" aria-labelledby="h-codes"><h2 id="h-codes">Tra mã</h2>
+    <div class="tools"><input id="q" type="search" placeholder="BR-15, ôn hôm nay…" aria-label="Tìm mã hoặc nội dung"><select id="group" aria-label="Loại mã"></select></div>
+    <p class="dim" id="count" aria-live="polite"></p><div id="results"></div>
+  </section>
+</main>
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+<script>
+const GROUPS={F:"Tính năng",BR:"Quy tắc",FL:"Luồng sử dụng",S:"Màn hình",B:"Bảng và hộp thoại",H:"Hộp thoại nhỏ",T:"Công việc của Dev",OD:"Quyết định sản phẩm",RM:"Quyết định lộ trình",DV:"Câu hỏi của Dev",DS:"Câu hỏi của Design",MK:"Câu hỏi của Marketing",DD:"Quyết định thiết kế"};
+const STATUS={"Not started":"Chưa bắt đầu","Awaiting plan approval":"Chờ bạn duyệt kế hoạch","In progress":"Đang làm","Awaiting acceptance":"Chờ bạn nghiệm thu","Done":"Xong"};
+const $=id=>document.getElementById(id);
+let data,last="",loadedAt;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const groupOf=c=>c.startsWith("T")?"T":c.split("-")[0];
+const codeButton=c=>`<button class="code" data-code="${c}">${c}</button>`;
+const rich=s=>esc(s).replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,(m,t)=>/^docs\/[\w./-]+\.md$/.test(t)?docLink(t):`<code>${t}</code>`).replace(/(?<![\w/-])(?:BR|FL|OD|RM|DS|DV|MK|DD|F|S|B|H|T\d+)-\d{2}(?![\w-])/g,c=>data.codes.some(x=>x.code===c)?codeButton(c):c);
+const docLink=(p,label)=>`<a href="/doc?path=${encodeURIComponent(p)}" target="_blank">${esc(label||p)}</a>`;
+const status=s=>{const k=Object.keys(STATUS).find(k=>s.startsWith(k));return k?STATUS[k]:s.startsWith("Waiting")?"Chờ bạn cho phép":s};
+const time=d=>new Date(d).toLocaleString("vi-VN",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"2-digit"});
+function blocks(text){
+  let html="",table=[],fence=false;
+  const flush=()=>{if(table.length)html+=`<table>${table.filter(r=>!/^\|[\s:|-]+\|$/.test(r)).map(r=>`<tr>${r.slice(1,-1).split("|").map(c=>`<td>${rich(c.trim())}</td>`).join("")}</tr>`).join("")}</table>`;table=[]};
+  for(const raw of text.split("\n")){const l=raw.trim();
+    if(l.startsWith("```")){flush();if(!fence)html+="<p>(Có sơ đồ, xem trong tài liệu gốc)</p>";fence=!fence;continue}
+    if(fence)continue;
+    if(/^\|.*\|$/.test(l)){table.push(l);continue}
+    flush();if(l)html+=`<p>${rich(l)}</p>`}
+  flush();return html}
+function request(p){
+  return `<article class="card ${p.now?"urgent":""}"><div class="head">${codeButton(esc(p.code))}<span class="dim">${esc(p.from)} hỏi. Cần trước: ${esc(p.needed)}</span></div>
+  <p>${rich(p.question)}</p><p class="proposal"><b>Đề xuất:</b> ${rich(p.proposal)}</p>
+  ${/^Chưa có/.test(p.proposal)?"":`<button class="act" data-copy="${esc(p.code)}: duyệt theo đề xuất">Sao chép câu duyệt</button>`}</article>`}
+function render(){
+  const s=data.steps.find(s=>s.number===data.current);
+  $("now").textContent=s?`Bước ${s.number}: ${status(s.status).toLowerCase()}`:"Mọi bước đã xong";
+  $("updated").innerHTML=`${s?esc(s.vi||s.text)+". ":""}Tài liệu đổi lần cuối ${time(data.changed.time*1000)} (${docLink(data.changed.file)}).`;
+  $("track").innerHTML=data.steps.filter(x=>/^\d+$/.test(x.number)).map(x=>`<div class="${x.status.startsWith("Done")?"done":x===s?"now":""}"><i></i>Bước ${x.number}</div>`).join("");
+  $("problems").hidden=!data.problems.length;
+  $("problems").innerHTML=data.problems.map(p=>`<p class="alert"><b>Có phần không đọc được.</b> ${esc(p)}</p>`).join("");
+  const now=data.pending.filter(p=>p.now),later=data.pending.filter(p=>!p.now);
+  const asks=data.steps.filter(x=>x.status.startsWith("Awaiting acceptance"));
+  $("waiting").innerHTML=asks.map(x=>`<article class="card urgent"><b>Nghiệm thu bước ${esc(x.number)}</b><p>${esc(x.vi||x.text)}. Xem ${docLink(`docs/reports/step-${x.number}.md`,"báo cáo")}.</p></article>`).join("")
+   +(now.map(request).join("")||(asks.length?"":`<p class="card">${data.problems.length?"Chưa chắc chắn, vì có phần tài liệu không đọc được. Xem cảnh báo ở trên.":"Không có việc nào đang chặn tiến độ."}</p>`))
+   +(later.length?`<h3>Chưa gấp</h3>${later.map(request).join("")}`:"")
+   +(data.decided.length?`<details data-key="decided"><summary><b>Bạn đã quyết, chờ ghi vào tài liệu</b><span class="dim">${data.decided.length} việc</span></summary><ul class="tasks">${data.decided.map(d=>`<li>${codeButton(esc(d.code))}<span>${rich(d.decision)}</span></li>`).join("")}</ul></details>`:"");
+  const open=new Map([...document.querySelectorAll("#steps details")].map(d=>[d.dataset.key,d.open]));
+  $("steps").innerHTML=data.steps.map(x=>{const done=x.tasks.filter(t=>t.status==="done").length,key=x.number+x.text,numbered=/^\d+$/.test(x.number);
+    const title=`${numbered?`Bước ${x.number}. `:""}${esc(x.vi||x.text)}`,st=`<span class="${x.status.startsWith("Done")?"st-done":""}">${esc(status(x.status))}</span>`;
+    return `<details data-key="${esc(key)}" ${(open.has(key)?open.get(key):x===s)?"open":""}><summary><b>${title}</b><span class="dim">${x.tasks.length?`${done}/${x.tasks.length} việc`:""}</span>${st}</summary><ul class="tasks">${x.tasks.map(t=>{const c=data.codes.find(c=>c.code===t.code);return `<li>${codeButton(t.code)}<span>${esc(c?.vi||t.text)}<span class="tag">${esc(t.who)}</span></span><span>${t.status==="done"?(t.report?docLink(t.report,"Xong"):"Xong"):esc(t.status||"Chưa làm")}</span></li>`}).join("")||`<li style="display:block">${x.tasks.length||x.status.startsWith("Done")?"":"Chưa có kế hoạch chi tiết. "}Tính năng: ${rich(x.features)}</li>`}</ul></details>`}).join("");
+  const chosen=$("group").value;
+  $("group").innerHTML='<option value="">Mọi loại</option>'+Object.entries(GROUPS).filter(([g])=>data.codes.some(c=>groupOf(c.code)===g)).map(([g,n])=>`<option value="${g}">${g}: ${n}</option>`).join("");
+  $("group").value=chosen;search()}
+const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+function search(){
+  const q=plain($("q").value.trim()),g=$("group").value,compact=q.replace(/[\s-]/g,"");
+  const hits=data.codes.filter(c=>(!g||groupOf(c.code)===g)&&(!q||c.code.toLowerCase().replace("-","").startsWith(compact)||plain(c.vi+" "+(c.source?.text||"")).includes(q)))
+   .sort((a,b)=>(plain(b.code).replace("-","")===compact)-(plain(a.code).replace("-","")===compact));
+  $("count").textContent=hits.length?`${hits.length} mã`:"Không có mã nào khớp. Thử từ khác hoặc chọn Mọi loại.";
+  $("results").innerHTML=hits.map(c=>`<button class="hit" data-code="${c.code}"><b>${c.code}</b><span>${esc(c.vi||c.source?.text||"")}<span class="tag">${GROUPS[groupOf(c.code)]}${c.state==="pending"?". Đang chờ bạn quyết":""}${c.stale?". Tài liệu gốc đã đổi":""}</span></span></button>`).join("")}
+function show(code){
+  const c=data.codes.find(c=>c.code===code);if(!c)return;
+  $("detail").innerHTML=`<p class="dim">${GROUPS[groupOf(code)]}</p><h2 id="d-title">${code}</h2><p>${c.vi?rich(c.vi):"Mã mới, chưa có giải thích tiếng Việt. Xem tài liệu gốc bên dưới."}</p>
+   ${c.state==="pending"?'<p class="proposal"><b>Đang chờ bạn quyết.</b></p>':c.state==="decided"?'<p class="proposal"><b>Bạn đã quyết, chờ ghi vào tài liệu.</b></p>':""}
+   ${c.stale?'<p class="alert" style="margin-top:12px">Tài liệu gốc đã đổi sau khi viết câu tiếng Việt này. Hãy tin nội dung gốc bên dưới.</p>':""}
+   ${c.source?`<h3>Trong tài liệu</h3><div class="source">${blocks(c.source.text)}</div><p class="dim">${docLink(c.source.file)}</p>`:""}<button class="act" data-close>Đóng</button>`;
+  if(!$("detail").open)$("detail").showModal();$("detail").scrollTop=0}
+document.addEventListener("click",async e=>{
+  const code=e.target.closest("[data-code]"),copy=e.target.closest("[data-copy]");
+  if(code)show(code.dataset.code);
+  else if(copy){try{await navigator.clipboard.writeText(copy.dataset.copy);copy.textContent="Đã chép, dán vào phiên Claude"}catch{copy.textContent=copy.dataset.copy}}
+  else if(e.target.closest("[data-close]")||e.target===$("detail"))$("detail").close()});
+$("q").addEventListener("input",search);$("group").addEventListener("change",search);
+async function refresh(){
+  try{const r=await fetch("/data",{cache:"no-store"}),t=await r.text();if(!r.ok)throw Error("Không đọc được tài liệu: "+t);
+    loadedAt=Date.now();$("offline").hidden=true;if(t!==last){data=JSON.parse(t);render();last=t;document.querySelector("main").hidden=false}
+  }catch(e){$("offline").hidden=false;$("offline").textContent=(e instanceof TypeError?"Mất kết nối với script, trang không còn cập nhật. Hãy chạy lại script.":e.message)+(loadedAt?` Nội dung bên dưới là của lúc ${time(loadedAt)}.`:"")}}
+refresh();setInterval(refresh,3000);document.addEventListener("visibilitychange",()=>document.hidden||refresh());
+</script>
+</html>

@@ -45,6 +45,7 @@ If you are a subagent, follow your own role file and skip the sections for leads
 - Only the owner changes behaviour. Put proposals and questions in `docs/waiting-on-owner.md`, with your recommendation. When the owner asks what is waiting for them, answer from that file and the roadmap.
 - That file has one real copy, in the main checkout: the first path of `git worktree list`. Edit it there even when you work in a worktree, and commit it alone: `git commit -m "<title>" -- docs/waiting-on-owner.md`.
 - The Design and Marketing leads work in their own worktree. Once the owner approves the result, commit it there with a title starting `Design:` or `Marketing:`, then merge the branch into `main` from the main checkout. If Git refuses or reports a conflict, abort the merge and tell the owner.
+- The owner follows the project on a dashboard that reads `docs/` live (`.claude/scripts/dashboard/server.py`). Keep the headings and table columns of the roadmap, the plans and `waiting-on-owner.md`. The manager runs `server.py check` before committing a change to codes, updates the Vietnamese text in `codes.json`, then runs `server.py stamp <codes>`.
 - In the main checkout, stage files by name. Another lead may have unfinished work there.
 - Never push.
 
