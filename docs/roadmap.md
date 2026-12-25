@@ -2,7 +2,7 @@
 
 The only place that records project **progress**. The manager updates it after every task. The content and "Done when" of each step come from [section 12 of the spec](wordnote-spec.md#12-build-order) and are not repeated here.
 
-**Now:** Step 1 is done. The [plan for step 2](plans/step-2.md) awaits the owner's approval.
+**Now:** Step 2 is in progress, following [its plan](plans/step-2.md).
 
 ## Progress
 
@@ -12,11 +12,11 @@ Statuses: Not started, Awaiting plan approval, In progress, Awaiting acceptance,
 |---|---|---|---|---|
 | 0 | Workflow, documents and agents ready | – | – | Done, [report](reports/step-0.md) |
 | 1 | Save, find and edit words and decks | F-01, F-04, F-05 | 0 | Done, [report](reports/step-1.md) |
-| 2 | Today's review, Flashcard, Typing, extra practice | F-06 to F-09 | 1 | Awaiting plan approval |
+| 2 | Today's review, Flashcard, Typing, extra practice | F-06 to F-09 | 1 | In progress |
 | 3 | Type a word and get its definition, hear it spoken | F-02, F-03 | 1 | Not started |
 | 4 | Read a passage and save words from it | F-10, F-11 | 3 | Not started |
 | 5 | Pomodoro | F-12 | 1 | Not started |
-| – | Đánh trùm game | – | 2 | Waiting for the owner's go-ahead (MK-03) |
+| – | Đánh trùm game | F-15 | 2 | Waiting for the owner's go-ahead (MK-03) |
 | 6 | Onboarding, settings, ready to publish | F-13, F-14 | 2 to 5 | Not started |
 
 ## Preparation for each step
@@ -46,3 +46,4 @@ Moved to [waiting-on-owner.md](waiting-on-owner.md), shared by the three leads.
 | 24/12/2026 | Testing now depends on the risk of each task, at the owner's request |
 | 24/12/2026 | The owner accepted step 1. The Đánh trùm game joins the first version (MK-01), but is not planned or built until the owner says so (MK-03) |
 | 24/12/2026 | Team split into three leads, each in its own session: Dev, Design and Marketing. Pending decisions moved to their own file |
+| 25/12/2026 | Step 2 plan approved with its three rules. The Đánh trùm rules (DS-02 to DS-05) are in the spec as F-15, BR-60 to BR-63 and S-17; the game still waits for MK-03 |

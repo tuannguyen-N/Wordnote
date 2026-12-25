@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | Awaiting the owner's approval |
+| Status | Approved by the owner on 25/12/2026, including the three rules at the end |
 | Result | The user reviews due words with Flashcard, practises any words with Flashcard or Typing, and sees the result. Everything works offline |
 | Features | F-06, F-07, F-08, F-09 |
 | Rules | BR-10 to BR-16, BR-20 to BR-23, BR-30 to BR-33, FL-03, FL-04 |
@@ -18,13 +18,13 @@ Parts that belong to a later step are left out of the screens, never shown disab
 |---|---|---|---|---|---|
 | T2-01 | Study day, `Rating`, schedule, daily weight. Interface `PracticeRepository`. All numbers in one file | dev-data | – | Deep | Unit tests, written first, for BR-10 to BR-13, BR-20 and BR-23, including the 1, 3, 8, 20, 50, 125, 313 example, the limits of `ease` and weight, and 03:59 against 04:00 |
 | T2-02 | Building a session: due words, new-word limit, weighted draw, words that come back. Grading typed answers, synonyms, hiding the answer | dev-data | T2-01 | Standard | Unit tests for BR-14, BR-15, BR-21, BR-22, BR-31, BR-32. The random source is replaceable, so tests are repeatable |
-| T2-03 | Database version 2 with a migration. `RoomPracticeRepository` saves an answer in one transaction | dev-data | T2-02 | Deep | A device test migrates a version 1 database with no word, meaning, deck or date lost. The 8 required tests in section 12 pass on real Room |
+| T2-03 | Database version 2 with a migration. `RoomPracticeRepository` saves an answer in one transaction | dev-data | T2-02 | Deep | A device test migrates a version 1 database with no word, meaning, deck or date lost. The 8 required tests in section 12 pass on real Room. The manifest locks the app to portrait (DS-06) |
 | T2-04 | Shared study-session frame and S-09 Flashcard | dev-ui | T2-02 | Light | Matches `s09-*`. Rating buttons appear only after the flip. The session continues after the system closes the app |
 | T2-05 | S-10 Typing | dev-ui | T2-04 | Standard | Matches `s10-*`. The field, the message and the main button stay visible with the keyboard open, also at 200% text |
 | T2-06 | S-11 Results | dev-ui | T2-05 | Light | Matches `s11-*`. Back never returns to a question |
 | T2-07 | S-08 Practice, B-01 setup, "Luyện bộ này" on S-04 | dev-ui | T2-03, T2-06 | Light | Matches `s08-*` and `b01-*`. Start is locked with its reason when no word can be studied |
 | T2-08 | S-02 Today and B-03 | dev-ui | T2-07 | Light | Matches `s02-*` and `b03-*`, without the parts of later steps. Counts change after a session and on a new study day |
-| T2-09 | Check the whole step on an emulator | tester | T2-08 | Standard | Full flow offline: review, leave midway, reopen, results, extra practice. 200% text, small screen, light and dark, landscape with the keyboard |
+| T2-09 | Check the whole step on an emulator | tester | T2-08 | Standard | Full flow offline: review, leave midway, reopen, results, extra practice. 200% text, small screen, light and dark. Rotating a phone does not turn the screen |
 
 ```mermaid
 flowchart LR
@@ -57,11 +57,11 @@ These follow from the spec and are written down so that both devs read them the 
 - On S-11, "Ôn tiếp" starts the next session of today's review with the same game. "Luyện thêm" opens B-01.
 - The new-word limit stays 10 until Settings exists (step 6).
 
-## For the owner to approve with this plan
+## Rules approved with this plan
 
-The spec leaves three details open. The plan assumes the proposal in each row.
+Approved on 25/12/2026 and written into the spec (BR-31, BR-32, FL-04).
 
-| # | Question | Proposal | Why |
+| # | Question | Decision | Why |
 |---|---|---|---|
 | 1 | BR-32: when do two words have "the same primary meaning"? | Split the Vietnamese meaning at commas, semicolons and slashes. One shared part is enough | *happy* "vui, mừng" and *glad* "mừng" would otherwise be marked wrong |
 | 2 | BR-31: which forms of the word are hidden in examples before step 3 brings the real list of forms? | The word itself and its regular endings: *-s, -es, -ed, -ing, -er, -est, -ly*, with the usual spelling changes. Irregular forms such as *went* for *go* are not hidden until step 3 | Good enough without a word list |

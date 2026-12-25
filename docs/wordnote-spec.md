@@ -143,6 +143,7 @@ flowchart LR
 | F-12 | Pomodoro | Focus and break timer that keeps running outside the app |
 | F-13 | Onboarding | Short introduction, daily number of new words, add the sample deck |
 | F-14 | Settings | New-word limit, Pomodoro lengths, light or dark theme, data credits, privacy policy |
+| F-15 | Đánh trùm | A typing game to take back the words forgotten that day (BR-60 to BR-63). Waits for the owner's go-ahead (MK-03) |
 
 ### 4.2. After the first version
 
@@ -321,7 +322,7 @@ The principle is **[Decided]**: practising a word that is not due never shifts i
 ### 7.5. Grading
 
 - **BR-30. Flashcard.** Front: the word, phonetic spelling, pronunciation button. Back: the Vietnamese of the primary meaning, the English definition, examples, and the other meanings collapsed. Without a Vietnamese meaning, the English definition takes its place. The three buttons Quên, Mơ hồ and Nhớ appear only after the card is flipped.
-- **BR-31. Typing.** Show the Vietnamese of the primary meaning, or the English definition if there is none, with the part of speech and the number of letters. If the definition or an example contains the word itself or one of its forms, replace it with "____" so that the answer is not revealed. Matching ignores letter case and extra spaces.
+- **BR-31. Typing.** Show the Vietnamese of the primary meaning, or the English definition if there is none, with the part of speech and the number of letters. If the definition or an example contains the word itself or one of its forms, replace it with "____" so that the answer is not revealed. **[Decided]** The forms hidden are the word itself and its regular endings *-s, -es, -ed, -ing, -er, -est, -ly* with the usual spelling changes. Irregular forms, such as *went* for *go*, are hidden once lookup saves the word's `forms` (F-02). Matching ignores letter case and extra spaces.
 
 | Typed answer | Rating |
 |---|---|
@@ -329,7 +330,7 @@ The principle is **[Decided]**: practising a word that is not due never shifts i
 | Correct on the second try, or with a hint (the hint shows the first letter) | Vague |
 | Wrong twice, or the user taps "Không nhớ" | Forgot |
 
-- **BR-32. Synonyms.** If the user types a different saved word that has the same primary meaning, the app says "Đúng nghĩa, nhưng đang cần một từ khác" and does not count it as wrong.
+- **BR-32. Synonyms.** If the user types a different saved word that has the same primary meaning, the app says "Đúng nghĩa, nhưng đang cần một từ khác" and does not count it as wrong. **[Decided]** Two words have the same primary meaning when their Vietnamese meanings, split at commas, semicolons and slashes, share at least one part: *happy* "vui, mừng" and *glad* "mừng".
 - **BR-33. Save immediately.** Every answer is saved at once. Leaving midway loses nothing already done.
 
 ### 7.6. Reading
@@ -348,6 +349,15 @@ The principle is **[Decided]**: practising a word that is not due never shifts i
 - **BR-52.** There is only one timer. It stays correct when the user leaves the app, turns off the screen, or the system closes the app. Compute the remaining time from the end time; do not count down in memory.
 - **BR-53. [Decided]** While the timer runs or is paused, a round button in the top corner of Vocabulary, Practice and Reading shows its progress and opens S-15. Today shows the same state on its Pomodoro card. When a phase ends, the button stays and becomes a check mark on a dark disc until the user starts the next phase or finishes; the card on Today changes too. During a study session or while reading, hide the button; the end of a phase only sends a notification and never interrupts the user.
 - **BR-54.** Only a focus phase that runs to the end counts as completed.
+
+### 7.8. Đánh trùm
+
+**[Decided]** on 24/12/2026 (DS-02 to DS-05). Planning and building wait for MK-03. The look is in [design 0.6](design/design-v0.6.md).
+
+- **BR-60. Words the boss holds.** Every word rated Forgot or Vague at least once in the current study day, in any game. A word leaves when it is taken back in a fight, and returns if it is rated Forgot or Vague again after that. On a new study day the boss holds nothing.
+- **BR-61. Taking a word back.** Answers are graded as in Typing (BR-31, BR-32). Only Remembered, which means correct on the first try without a hint, takes the word back and costs the boss one health. After any other rating the word returns by BR-22.
+- **BR-62. Size of a fight.** From 3 to 10 words, those with a Forgot that day first. The rest wait for the next fight. With fewer than 3 words there is no fight.
+- **BR-63. Where a fight starts.** From S-08, without B-01, and from S-11 once today's review is finished and the boss holds enough words. On S-11, "Đánh trùm" is then the main button and "Để sau" closes the screen.
 
 ## 8. Business flows
 
@@ -403,13 +413,13 @@ flowchart TD
     I --> J
 ```
 
-5. The results show the number of words at each rating and list the forgotten ones. Each word counts once, by its **first** answer in the session. If words remain, offer to continue; if not, offer extra practice.
+5. The results show the number of words at each rating and list the forgotten ones. Each word counts once, by its **first** answer in the session. If words remain, offer to continue; if not, offer extra practice, or Đánh trùm when BR-63 applies.
 
 ### FL-04. Extra practice
 
-1. Start from the Practice tab, a deck, a passage or the results screen.
+1. Start from the Practice tab, a deck, a passage or the results screen. Đánh trùm skips steps 2 and 3, because the boss already decides the words (BR-60, BR-62).
 2. Choose the game, the source (all words, one deck, the words of one passage, or **Chờ ôn**) and the number of words: 5, 10, 20 or all, 10 by default.
-3. The app draws words using BR-21. The list may mix due and not-due words. **Chờ ôn** is different: it uses the list and order of today's review (BR-14, BR-15).
+3. The app draws words using BR-21. The list may mix due and not-due words. **Chờ ôn** is different: it uses the list and order of today's review (BR-14, BR-15). **[Decided]** With **Chờ ôn** and "all", a session still has at most 20 words, then S-11 offers to continue.
 4. Each answer follows the same diagram as FL-03.
 
 If the source has no word that can be studied, the Start button is disabled and gives the reason, for example "3 từ trong bộ này chưa có nghĩa".
@@ -486,6 +496,8 @@ flowchart TD
     PS --> TY
     FC --> RES["S-11 Results"]
     TY --> RES
+    T3 --> BOSS["S-17 Đánh trùm"]
+    RES --> BOSS
     T4 --> RD["S-13 Reader"]
     T4 --> PE["S-14 Add or edit passage"]
     RD --> LK["B-02 Lookup sheet"]
@@ -513,6 +525,7 @@ flowchart TD
 | S-14 | Add or edit passage (Thêm, sửa bài) | Title, content | Save |
 | S-15 | Pomodoro | Timer, current phase, phases completed today | Start, pause |
 | S-16 | Settings (Cài đặt) | Study, Pomodoro, appearance, information and credits | – |
+| S-17 | Đánh trùm | Boss, health bar, typing sheet, ending (BR-60 to BR-63) | Đánh |
 | B-01 | Practice setup (bottom sheet) | Game, source, number of words | Start |
 | B-02 | Lookup sheet (bottom sheet) | Phonetic spelling, meanings, missing-Vietnamese warning, status, deck choice | Save word |
 | B-03 | Words reviewed today (dialog) | Words reviewed that day, meaning, rating (BR-16) | Close |
@@ -548,6 +561,7 @@ flowchart TD
 - **Permissions.** Only the notification permission is requested, the first time a Pomodoro starts.
 - **Changing devices.** Turn on Android's automatic backup to lower the risk of losing data while there is no sync.
 - **Accessibility.** Touch targets of at least 48dp, support for TalkBack and large text, and no information conveyed by colour alone.
+- **Orientation. [Decided]** Portrait only (DS-06). From `targetSdk` 37, Android ignores this lock on large screens (smallest width 600 dp or more, such as tablets), so the app may still rotate there.
 - **Interface language.** Vietnamese. Every string is a resource, so it can be translated later.
 
 ## 11. OD items
